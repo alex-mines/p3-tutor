@@ -18,6 +18,15 @@ An example of a finished entry:
 - Kept in final: yes
 -->
 
+### teach
+
+- Kind: skill
+- Step added: c1-skills
+- Purpose: TODO
+- With and without: none in a round: teach ships in c0-baseline, so every run has it; reviews/c1-skills.md, Rounds 1 to 3 changed it, and Rounds 4 to 6 moved the tutor, quiz and grade jobs out of it
+- Review: TODO
+- Kept in final: TODO
+
 ### tutor
 
 - Kind: skill
