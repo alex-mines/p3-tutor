@@ -117,25 +117,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 3
 
 TODO
 
@@ -143,67 +143,67 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+Overall good but too many simple questions that are easy to answer
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+Good wording doesn't have unintentional ambiguity but does hint at the correct answer sometimes
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+Questions are on topic but do not directly asses the mission success criterion
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+The tutor provides enough information to guide the learner to the right answer after they put in some work on their own without just giving it to them
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 3
 
-TODO
+Met some of the high level preferences but not the structural or example style preferences at all
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+My preferences were met and the few misses stem from prioritizing some over othered where they conflict which is acceptable
 
 ### Compared with the previous step
 
@@ -217,4 +217,4 @@ By the bench scores, compared with my three full `c0-baseline` runs:
 
 ### What the next step should fix
 
-TODO
+The c2-review reviewers should check the following things. In the quiz, no stem may state the deciding rule, as q2 and q6 do, and at least one item should ask the learner to argue which part of the assistant should be a fixed workflow. In the lesson, every term the learner has not met must be defined before it is used and the check-yourself questions should not always put the obviously sensible option in the same position. The section times should add up to the minutes the lesson claims, and the lesson should mention prompt caching when it discusses cost. In the grading feedback, the summaries should follow PREFERENCES.md with hierarchical bullets of at most two sentences and an example from everyday life, which neither the s1 nor the s2 summary does.
