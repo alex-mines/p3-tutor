@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+The skill change that mattered the most was round 4 creating the new tutor skill split out of teach. This improved the score from 0.33 to 0.67 in one change and p02 passed. The score came from a 3-probe --only run not the full bench. This was the biggest change as it demonstrated that breaking out into the new skills was the right way to show improvement and paved the way for future rounds to further improve the score.
 
 ---
 
