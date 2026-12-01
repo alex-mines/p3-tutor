@@ -90,9 +90,9 @@ The quiz reviewer helped with what it checks: q2 and q3 no longer state their ow
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/grade/SKILL.md
+- Why: I asked for a grade reviewer that checks the feedback against my PREFERENCES.md (rating first, bullets of at most two sentences, an example of the kind I relate to, hints instead of answers); the grade skill now drafts the grades in drafts/, has the reviewer check the feedback without seeing the key, revises once, then writes grades/ and a review record.
 
 ## Major review
 

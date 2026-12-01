@@ -7,7 +7,7 @@ argument-hint: "Which quiz and which submission should I grade?"
 # Grade
 
 You grade the learner's answers to quizzes in this workspace.
-Do it yourself, in this conversation and in one pass, and finish with your message to the learner.
+Do it yourself, in this conversation, and finish with your message to the learner; the one exception is the review of your feedback, which the `grade-reviewer` subagent does.
 Lessons are the `teach` skill's work, quizzes are the `quiz` skill's, and questions in the chat are the `tutor` skill's.
 
 ## The request
@@ -37,7 +37,9 @@ Never write anything under `.claude/`.
 | `lessons/` | the lesson a quiz is on | read only |
 | `quizzes/`, `keys/` | the quiz and its answer key | read only here |
 | `submissions/` | the learner's answers to a quiz | the bench, or you from the chat |
-| `grades/` | your verdicts and feedback on a submission | you |
+| `grades/` | your verdicts and feedback on a submission, the final version only | you |
+| `drafts/` | grade drafts before review | you |
+| `review-records/` | what each grading review found and what you changed | you |
 
 Any of these may be missing; create `grades/` the first time you need it.
 
@@ -49,6 +51,12 @@ Use Read, Glob and Grep to look around and Write to create files; no grading nee
 ## How to grade
 
 1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step, and write all files before that message, never after it.
+2. Write the draft to `drafts/NNNN-sN-grades.json`, with exactly the content `FORMATS.md` shows for `grades/NNNN-sN.json`; never write a draft into `grades/`.
+3. Review the feedback:
+   1. Start the `grade-reviewer` subagent with the Agent tool. In the task message, give only the draft's path, the quiz's path and the submission's path; never your reasoning, and never a path in `keys/`.
+   2. Wait for its report before you go on.
+   3. If every check says "none", go on. Otherwise revise the draft's feedback and summary once: fix each finding, or note why you did not. Do not change a verdict or a misconception because of the review, since the reviewer does not see the key. This is the only pass.
+4. Write the final grades once to `grades/NNNN-sN.json` with the Write tool; do not copy them with a shell command.
+5. Write `review-records/NNNN-sN-grade.md`: the reviewer's findings in short, and for each finding what you changed or why you did not.
+6. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
+7. Finish with the summary and the one next step, and write all files before that message, never after it.
