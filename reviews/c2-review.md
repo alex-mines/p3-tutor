@@ -48,6 +48,20 @@ The pedagogy reviewer helped with what it checks: the review record shows the ch
 
 **What changed:**
 
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-facts-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: I asked for a facts reviewer with web search and checks from my c1 review (caching in any cost discussion, limits that name everything they count); it fact-checks claims against sources with a URL for each correction, and runs first in the teach skill's review loop so the pedagogy and length reviewers read corrected content.
+
+### Round 4
+
+**Run:** bench/runs/_live/20261201-185621-agent-architecture-m30-r1, an --only run of teach
+
+**My thoughts:**
+
+The facts reviewer helped with what it checks: caching went from 0 mentions to 4, with "pays for it" changed to "at full price or cheaper if cached" in three places, which closes my c1 finding, and it also corrected a worked-example number, rescaled a bar chart and qualified a provider-specific claim, while confirming every cited source. The review record does not say what it found on limits naming everything they count, so I cannot tell whether that check ran. It was the most expensive reviewer so far: the teach job went from 1.21M to 2.01M tokens and from 5.6 to 7.1 minutes. The length problem got worse rather than better: the quality reviewer estimated about 4,400 words and 29 minutes and changed nothing, while the bench counts 3,196 words, 21.3 minutes, so its estimate is now 38 percent high; I am still leaving the counting fix for a later round. Next I want the alignment reviewer for the lesson, with a checklist from the judge's notes and my c1 review: every term and step is pitched at what NOTES.md says the learner knows (the judge has called the lesson dense for 30 minutes in three runs, and named BM25, embeddings and path confinement as too quick), every section serves a decision the mission says the learner must make rather than how to implement it, and nothing the mission lists as out of scope is taught.
+
+**What changed:**
+
 - Kind: TODO
 - Files: TODO
 - Why: TODO

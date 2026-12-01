@@ -128,8 +128,11 @@ Run them one after another, in the order of this table, each on the draft as the
 
 | Order | Subagent | What it checks |
 |---|---|---|
-| 1 | `lesson-pedagogy-reviewer` | pedagogy: answer positions and guessable options in the practice questions, definitions of new terms, an example before each abstraction |
-| 2 | `lesson-quality-reviewer` | overall quality: the reading time and the section time labels against the requested minutes |
+| 1 | `lesson-facts-reviewer` | technical correctness: claims, figures, limits and costs against sources, and the arithmetic |
+| 2 | `lesson-pedagogy-reviewer` | pedagogy: answer positions and guessable options in the practice questions, definitions of new terms, an example before each abstraction |
+| 3 | `lesson-quality-reviewer` | overall quality: the reading time and the section time labels against the requested minutes |
+
+The facts check runs first, so the later reviewers read corrected content.
 
 The length check runs last, so it measures the lesson after every other revision.
 
