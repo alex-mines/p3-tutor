@@ -53,3 +53,12 @@ An example of a finished entry:
 - With and without: reviews/c1-skills.md, Round 6 (without) and Round 7 (with)
 - Review: TODO
 - Kept in final: TODO
+
+### lesson-quality-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- Purpose: TODO
+- With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
