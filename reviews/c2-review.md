@@ -76,6 +76,20 @@ The alignment reviewer helped with what it checks: it cut compaction and tool-re
 
 **What changed:**
 
+- Kind: new subagent
+- Files: tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/quiz/SKILL.md
+- Why: I asked for a quiz reviewer whose checklist bans stems that state their deciding rule and correct options that alone repeat the stem, and requires an item that argues a workflow decision; the quiz skill now drafts the quiz and key in drafts/, has the reviewer check them, revises once, then writes quizzes/ and keys/ and a review record.
+
+### Round 6
+
+**Run:** bench/runs/_live/20261201-194619-agent-architecture-m30-r1, an --only run of quiz and grade-s1
+
+**My thoughts:**
+
+The quiz reviewer helped with what it checks: q2 and q3 no longer state their own answers (q3 now describes the process instead of saying the steps never vary), and the new q5 asks me to name one part of the assistant to keep as a fixed workflow and give a reason, which is the mission criterion my c1 review said no item tested. Key agreement stayed at 1.00 with no ambiguous items, so the rewrite broke nothing the bench measures. It did not fix everything it found: the writer kept q6's correct option as the longest and most open-ended one and kept q3 and q6 testing the same distinction, and the reviewer did not flag that q1's correct option is the only one about who picks the next step. The quiz job went from 162k to 420k tokens and from about 1 to 2 minutes, which is cheap next to the lesson reviewers. Grading without a reviewer still matches every verdict (6 of 6, 3 of 3 misconceptions), but the s1 summary is still a six-sentence prose paragraph with no bullets and no everyday example, so next I want the grade reviewer, with a checklist from my c1 review: the feedback opens with the rating, the summary and item feedback follow PREFERENCES.md with hierarchical bullets of at most two sentences, at least one example comes from the kinds my PREFERENCES.md names, and every wrong or partial item gives a hint rather than the answer.
+
+**What changed:**
+
 - Kind: TODO
 - Files: TODO
 - Why: TODO
