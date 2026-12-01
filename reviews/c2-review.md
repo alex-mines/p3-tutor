@@ -62,6 +62,20 @@ The facts reviewer helped with what it checks: caching went from 0 mentions to 4
 
 **What changed:**
 
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-alignment-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: I asked for an alignment reviewer that checks the learner's level against NOTES.md, that every section serves a decision the mission names rather than implementation, and that nothing out of scope is taught; it runs second in the teach skill's review loop, after facts and before pedagogy.
+
+### Round 5
+
+**Run:** bench/runs/_live/20261201-192948-agent-architecture-m30-r1, an --only run of teach and quiz
+
+**My thoughts:**
+
+The alignment reviewer helped with what it checks: it cut compaction and tool-result clearing to one bullet, dropped two terms beyond my level, and added a line to four sections naming the mission decision each serves; BM25 and embeddings are gone, and the judge's note changed from calling those terms too quick to saying the lesson defines each term where it is first used, though level fit stayed at 4. It cost the lesson length again: the ratio fell from 0.71 to 0.634 (2,855 words), because the cuts removed more than the quality reviewer added back, and the quality reviewer's estimate ran about 40 percent high for the third time, so the counting fix is now the most important open problem in the teach loop. The four lesson reviewers took the teach job to about 2.29M tokens and 8.3 minutes, against about 520k and 2.8 minutes in c1-skills. The quiz, with no reviewer yet, scored key agreement 1.00 but still gives answers away in its stems: q3's only fixed-order option matches "fixed workflow" in the stem, and q4 ("always runs the same three steps in the same order") and q6 ("The steps never change") state their own answers, although q5 now asks me to choose which part should be a workflow. Next I want the quiz reviewer, with a checklist from my c1 review: no stem states the rule that decides its answer, no correct option is the only one that repeats a phrase from its stem, and at least one item asks the learner to argue which part of the assistant should be a fixed workflow.
+
+**What changed:**
+
 - Kind: TODO
 - Files: TODO
 - Why: TODO
