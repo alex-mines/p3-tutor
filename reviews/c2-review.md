@@ -34,6 +34,20 @@ The overall quality reviewer helped with what it checks and is good for now to m
 
 **What changed:**
 
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-pedagogy-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: I asked for a pedagogy reviewer with checks from my c1 review (answer positions, new terms defined where they first appear, example before abstraction); it now runs first in the teach skill's review loop, before the length reviewer, so the length check measures the lesson after the pedagogy revision.
+
+### Round 3
+
+**Run:** bench/runs/_live/20261201-181859-agent-architecture-m30-r1, an --only run of teach
+
+**My thoughts:**
+
+The pedagogy reviewer helped with what it checks: the review record shows the check-yourself answers moved from three of four in position 3 to positions 2, 2, 1 and 3, weak distractors were replaced with near-misses, eight undefined terms were defined or replaced, and the judge now says the lesson "defines tokens, embeddings and sessions", where embeddings were the term it called fast in Round 2. Level fit stayed at 4, and the judge's complaint moved to density, with too many techniques in one 30-minute lesson. The length got worse: the ratio fell from 0.77 to 0.67, because the quality reviewer estimated 24.7 minutes and passed the lesson after adding about 330 words, while the bench counts 2,991 words, 19.9 minutes; in both rounds the model's word estimate ran 20 to 25 percent high, so I will fix the counting in a later round rather than now. The cost held at 1.21M tokens and 5.6 minutes, the same as Round 2, with two reviewers instead of one. Next I want the facts reviewer for the lesson, with web search to check each claim against a source and a checklist from my c1 review: any discussion of cost mentions what caching does to repeated content, and every limit the lesson describes says everything it counts, which this run's judge noted for the model's own reply.
+
+**What changed:**
+
 - Kind: TODO
 - Files: TODO
 - Why: TODO

@@ -128,11 +128,14 @@ Run them one after another, in the order of this table, each on the draft as the
 
 | Order | Subagent | What it checks |
 |---|---|---|
-| 1 | `lesson-quality-reviewer` | overall quality: the reading time and the section time labels against the requested minutes |
+| 1 | `lesson-pedagogy-reviewer` | pedagogy: answer positions and guessable options in the practice questions, definitions of new terms, an example before each abstraction |
+| 2 | `lesson-quality-reviewer` | overall quality: the reading time and the section time labels against the requested minutes |
+
+The length check runs last, so it measures the lesson after every other revision.
 
 For each reviewer:
 
-1. Start it with the Agent tool. In the task message, give only the draft's path and the requested minutes; never your reasoning or your plan, because the point is a reading without them.
+1. Start it with the Agent tool. In the task message, give only the draft's path, and the requested minutes for `lesson-quality-reviewer`; never your reasoning or your plan, because the point is a reading without them.
 2. Wait for its report before you go on: do not revise, save or finish while a reviewer is still running.
 3. If every check says "none", go to the next reviewer.
    Otherwise revise the draft once: fix each finding, or note why you did not.
