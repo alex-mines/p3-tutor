@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The reviewer that did not earn its cost was the teach quality reviewer, because it about doubled the teach token cost (from ~520k to 1.17M, Round 2 --only run), and while it did fix the section times (38 to 30 minutes) it did not actually fix the issue of the length. The reviewer that did earn its cost was the quiz reviewer, which improved the question stems to not reveal the answers and removed the absurd distractors in two of the questions to improve the quality of incorrect answers. This reviewer only cost an additional 201k tokens, the lowest multiple of only 1.8x.
 
 ---
 
