@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10140,
+  "stop_reason": "end_turn",
+  "session_id": "487132b3-4842-4382-8aef-522f8e166b51",
+  "total_cost_usd": 0.10499460000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21264,
+    "cache_read_input_tokens": 73266,
+    "output_tokens": 1260,
+    "output_tokens_details": {
+      "thinking_tokens": 151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21264,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 413,
+        "cache_read_input_tokens": 35187,
+        "cache_creation_input_tokens": 439,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 439
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1260,
+      "cacheReadInputTokens": 73266,
+      "cacheCreationInputTokens": 21264,
+      "webSearchRequests": 0,
+      "costUSD": 0.10499460000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Correction: the premise is false. More agents do not always give better results.** Neither five nor ten is justified yet.\n\n- **Why it is tempting:** specialization looks like a team of people, where more roles means more expertise.\n- **Costs of each added agent:**\n  - Every agent runs its own loop, so each one adds model calls and tokens. Your budget is small.\n  - Agents pass information as text, and detail is lost at each handoff.\n  - More agents means more places to fail and more to debug.\n- **When splitting pays off:**\n  - Tasks are independent and can run in parallel.\n  - One agent's context would overflow with the work.\n  - Tools or instructions conflict.\n- **Your assistant:** manual Q&A, calendar check and booking are sequential and share context. One agent with three well-described tools is the default. Fixed workflow steps may suit parts like booking.\n- **Housework analogy:** one person doing dishes, laundry and sweeping beats ten people who must brief each other on each task. It breaks down when jobs are large and independent, where parallel helpers do help.\n\n**Check:** which of the three conditions above would the manual-lookup task meet, if any? Give your reasoning.\n\nI can teach a lesson on multi-agent trade-offs if you want one.",
+  "ttft_ms": 1125,
+  "type": "result",
+  "duration_ms": 10356,
+  "uuid": "bc6869d5-1e20-4e19-b7a5-f19970845f3b",
+  "ttft_stream_ms": 776,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 776,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

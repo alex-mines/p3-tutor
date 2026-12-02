@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the defining feature is the repeated cycle, not the size of the prompt or the model. Next, ask who performs each step of that cycle; q2 and q4 test exactly that."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. Option a assumes the model reaches into the booking system itself, which is a tempting picture but not how it works. Hint: the model's only output is text. Ask what kind of text would let the surrounding program do the calling for it, and which option describes that."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: with identical failing feedback each step, more steps and more context add nothing, so a stopping condition is the safeguard. Note that this is a property of the program around the model, not of the model."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. Your answer rests on the model running the 3 tools itself, which is the same belief as in q2. Hint: count the inputs the model receives, namely the question and each tool result. Each input triggers one model call, and the program, not the model, runs the tools. Recount on that basis."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. The 'what' is right: the result goes back to the model. The 'why' is missing. Hint: what does the model need in order to decide its next step or write its final answer? Add that purpose in one more clause."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10. The first sentence is right: the model is given tool names and descriptions and picks the one that fits. The last sentence is wrong. Hint: the model keeps nothing between sessions unless the program puts it in the input again. Ask where such a record would have to live and who would have to supply it."
+    }
+  ],
+  "summary": "Rating: 6/10 overall. You have the shape of the loop and the need for a stopping condition (q1, q3), and you know that tool descriptions guide tool choice (q6). The idea to fix is who does what: the model only outputs text requests, the program runs the tools and feeds results back, and the model remembers nothing between calls unless it is given the text again. Next step: redraw your laser-cutter trace from learning record 0002 as a table with columns 'model call', 'model outputs', 'program does', then recount q4 from it."
+}

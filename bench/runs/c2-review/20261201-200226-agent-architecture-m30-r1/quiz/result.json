@@ -1,0 +1,116 @@
+{
+  "duration_api_ms": 113432,
+  "stop_reason": "end_turn",
+  "session_id": "785721fa-a49a-4502-8481-952bf426b6ac",
+  "total_cost_usd": 0.36122233499999995,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 336,
+    "cache_read_input_tokens": 52820,
+    "output_tokens": 227,
+    "output_tokens_details": {
+      "thinking_tokens": 35
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 336,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 227,
+        "cache_read_input_tokens": 52820,
+        "cache_creation_input_tokens": 336,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 336
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 13454,
+      "cacheReadInputTokens": 363810,
+      "cacheCreationInputTokens": 51488,
+      "webSearchRequests": 0,
+      "costUSD": 0.357884,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4181,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3736,
+      "cacheReadInputTokens": 2806,
+      "cacheCreationInputTokens": 11535,
+      "webSearchRequests": 0,
+      "costUSD": 0.003338335,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2008,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is already finished, so there's nothing left to wait for. The quiz-reviewer's report came back and I applied its findings in one revision pass. I then wrote the final files:\n\n- `quizzes/0002.json`\n- `keys/0002.json`\n- `review-records/0002-quiz.md`\n\nI'm not reading the key back or editing it, as the skill requires. The scheduled wakeup fired after the work was done, so I'm not taking any further action. The two questions from my last message still stand. Do you want a lesson on O4 first, or would you rather take the quiz cold?",
+  "ttft_ms": 1020,
+  "type": "result",
+  "duration_ms": 2355,
+  "uuid": "8795705e-a488-4e79-b53f-bc21bd5f8199",
+  "ttft_stream_ms": 638,
+  "time_to_request_ms": 17,
+  "first_content_frame_ms": 638,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

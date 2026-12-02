@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the defining feature is the loop, not prompt length or window size.\n- Those two change what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the model's output is a structured request with the tool name and arguments.\n- Keep this in mind for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 1/10.\n- Your choice assumes the agent will succeed if left running.\n- Re-read the stem: all 40 steps are in context, and the same edit gets the same failure. Ask what new information step 41 would add.\n- Analogy: a washing machine with a blocked drain and no cycle timer. What would ever end its run?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10.\n- The count of 4 is correct, and the structure of three tool requests plus a final answer is right.\n- Your reasoning says the model 'runs' each tool. Compare that with your own q2 answer.\n- Hint: between two model calls, which component executes the tool? Restate your explanation with that in mind."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Both parts are present: the result goes back as the next input, so the model can decide its next step.\n- Your group-chat comparison holds: the model sees the reply only because it is placed in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10.\n- The name is part of the answer, but not all of it. The missing piece is text about the tool that the program supplies, not something the model infers.\n- Test: would a tool named run_job tell the model what it does or what to pass in?\n- Your first attempt (s1) listed more of what the model is given. Use it as a hint."
+    }
+  ],
+  "summary": "Overall rating: 7/10.\n- What you have:\n  - The loop structure, and that the model requests while something else acts (q1, q2, q5).\n  - Correct counting of model calls (q4).\n- Fix 1: who executes a tool.\n  - Your q4 explanation conflicts with your q2 answer. Decide which is right and why.\n- Fix 2: what ends a loop.\n  - q3 suggests you expect an agent to finish on its own. Compare a `while` loop with no break condition: what happens when its inputs never change?\n- Next step:\n  - Redraw the loop for the laser-cutter request. Label each arrow 'model' or 'program', then mark where the loop could end and what triggers it. Bring it back for checking."
+}

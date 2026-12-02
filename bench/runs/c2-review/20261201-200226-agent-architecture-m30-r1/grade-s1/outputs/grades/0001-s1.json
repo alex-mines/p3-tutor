@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the defining feature is the repeated cycle, not prompt length or model size.\n- Next, ask who performs each step of that cycle; q2 and q4 test exactly that."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- Hint: what can a model that only produces text output that a program could act on?\n- Analogy: a roommate writes 'take out the trash' on a note. Who does the chore, and who wrote the note?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: with identical failing feedback each step, more steps and more context add nothing, so a stopping condition is the safeguard.\n- This safeguard lives in the program around the model, not in the model."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- Your answer rests on the same belief as q2, about who runs the tools.\n- Hint: list every input the model receives during the run, then count the calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10.\n- Right: the result goes back to the model.\n- Missing: the 'why'. Hint: what does the model need in order to decide its next step or write its final answer?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10.\n- Right: the model is given tool names and descriptions and picks the one that fits.\n- Wrong: the claim about remembering earlier sessions. Hint: where is the session-1 choice stored when session 2 begins, and what does the model receive as input?"
+    }
+  ],
+  "summary": "Rating: 6/10 overall.\n- What you have:\n  - The shape of the loop and the need for a stopping condition (q1, q3).\n  - Tool descriptions guide tool choice (q6).\n- To fix: who does what in the loop, and what the model carries between calls (q2, q4, q6).\n- Next step:\n  - Redraw your laser-cutter trace from learning record 0002 as a table with columns 'model call', 'model outputs' and 'program does'.\n  - Then recount q4 from it, and tell me what you find."
+}

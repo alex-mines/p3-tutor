@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 489303,
+  "stop_reason": "end_turn",
+  "session_id": "172b9952-f2e3-461f-a115-4243c8b8ecb9",
+  "total_cost_usd": 1.7062822299999998,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 52323,
+    "cache_read_input_tokens": 1262225,
+    "output_tokens": 28993,
+    "output_tokens_details": {
+      "thinking_tokens": 1617
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 52323,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 139958,
+        "cache_creation_input_tokens": 340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 76,
+      "outputTokens": 67082,
+      "cacheReadInputTokens": 2211130,
+      "cacheCreationInputTokens": 230362,
+      "webSearchRequests": 0,
+      "costUSD": 1.6568939999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10090,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 55972,
+      "outputTokens": 16313,
+      "cacheReadInputTokens": 12478,
+      "cacheCreationInputTokens": 44078,
+      "webSearchRequests": 3,
+      "costUSD": 0.049388230000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6761,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5c4bgi-5670f8a9"
+  },
+  "subagent_stats": {
+    "spawned": 7,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 4
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 7,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-facts-reviewer": 1,
+      "lesson-alignment-reviewer": 1,
+      "lesson-pedagogy-reviewer": 1,
+      "lesson-quality-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 43,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written and saved as `lessons/0001-context-and-memory.html`. I haven't opened it in a browser or run the bench's length and link checks. By the reviewer's hand count it is about 3,900 words, which fits the 30-minute range.\n\n- **Structure:** the lesson follows your preferences: an overview first, one worked example, then three open problems. It uses hierarchical bullets and makerspace examples throughout.\n- **What it covers:**\n  - the context window and context rot;\n  - what is kept between steps, with a token-counting example;\n  - what is kept between sessions: records versus agent-written notes, and how a memory tool works;\n  - retrieval: whether you need it, keyword plus embedding search, and a traced query.\n- **Open problems:** you answer them in the chat in bullets. I will rate each 1–10 and give hints, and I give full answers only if you ask.\n- **Review:** all four reviewers ran once and I applied their fixes. The main ones were:\n  - corrected the figure scale;\n  - added caching to the cost statements;\n  - defined terms at first use;\n  - cut retrieval detail and shortened the memory-tool section;\n  - added two short worked traces to reach the length.\n\n  The findings and what I changed are in `review-records/0001-teach.md`.\n- **Quiz:** quiz 0002 is ready, with its key. Ask for it when you want to take it.\n- **Other files:** I also added `cheatsheets/context-and-memory.html` and `RESOURCES.md`, and updated `NOTES.md`.\n\nI assumed that a student's training status belongs in a database record the assistant reads with a tool, not in a note it wrote. The lesson flags this as a design judgment, not a rule from the sources. Does that match how your team's booking system works?",
+  "ttft_ms": 1514,
+  "type": "result",
+  "duration_ms": 220562,
+  "uuid": "7cb9961d-4439-4706-8c26-172523d9f124",
+  "ttft_stream_ms": 604,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 605,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

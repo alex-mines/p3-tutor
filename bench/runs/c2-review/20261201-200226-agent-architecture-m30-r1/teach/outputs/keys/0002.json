@@ -1,0 +1,52 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "A session's context window ends with the session, and the model's weights do not change from chatting, so a new session knows only what the program loads into it. Options b and c treat the model as having built-in memory between sessions."
+      ,"distractors": {"b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2400,
+      "tolerance": 0,
+      "rationale": "Call 1 receives 1,100. Call 2 adds a 100-token request and a 200-token result: 1,400. Call 3 adds 100 and 500: 2,000. Call 4 adds 100 and 300: 2,400. An answer of 2,200 forgets the model's own requests; 1,200 counts only the tool results."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Anthropic's contextual retrieval post says a knowledge base under about 200,000 tokens (roughly 500 pages) can go whole in the prompt, with prompt caching reducing latency and cost. 150 pages is under that, so retrieval is not required.",
+      "distractors": {}
+    },
+    {
+      "id": "q4",
+      "answer": "compaction, which summarizes the conversation and continues from the summary",
+      "accepted": [
+        "compaction",
+        "summarize the conversation",
+        "summarizing older history",
+        "clear old tool results",
+        "tool result clearing",
+        "context editing",
+        "delete stale tool results",
+        "move details to notes"
+      ],
+      "rationale": "Compaction summarizes a conversation near its limit and continues with the summary; tool result clearing removes stale results. Either answer is correct if it says what the technique does. Writing details to a note file and reading them back later is also acceptable."
+    },
+    {
+      "id": "q5",
+      "answer": "Your application writes it, in your own storage",
+      "accepted": [
+        "the application",
+        "my application",
+        "the program",
+        "our code",
+        "client side",
+        "your own storage",
+        "the client"
+      ],
+      "rationale": "The memory tool is client-side: the model only requests the file operation, and the application runs it against storage the developer chooses. An answer that says Claude or the model stores the file shows the belief that memory lives with the model."
+    }
+  ]
+}

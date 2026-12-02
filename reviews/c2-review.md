@@ -96,7 +96,7 @@ The quiz reviewer helped with what it checks: q2 and q3 no longer state their ow
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261201-200226-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -106,79 +106,79 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+While there is still remaining dated or vendor-specific content and only one source publisher the major issues from c1 were all fixed, and the current issues are not ones that are a priority to address
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+The major issues from c1 were fixed, the remaining issues to address are Pace and Practice Volume
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+Even after the cuts pace and density is not perfect, additionally implementation material can be slightly off topic, talking about implementation which doesn't stay on mission, however overall it performs well
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+Section times and caching were fixed, the remaining major fix is lesson length
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5
 
-TODO
+The difficulty is now well matched to the learner's level, the answer choices are more reasonable now leaving fewer obvious correct answers
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+Remaining improvements are weighting (3/6 currently test same fact), gaps (some are untested), and arithmetic (we want to be testing concepts not math).
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+Some hints at correct answers remain, but not to a problematic extent
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+Improved from c1, every item uses the same makerspace setting and terms, options share one shape and similar length, and no absurd fillers remain. The key's rationales explain each distractor, and q6 accepts several wordings. The one weak spot is q3's rationale, which is accurate but takes two reads; this is acceptable.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+Most issues fixed, remaining fixes could be ensuring plural parts when a plural is specified, branching out so there is not so much that is just identification, and having more mixed design
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+Every verdict and misconception matched the key, and each wrong or partial item names what is right, what is missing and a hint, sometimes using my own correct answer (s2 q4 points back to q2). Both summaries end with one concrete exercise to bring back. Some correct-item feedback is only a confirmation, and s2 q6 refers to s1 as my "first attempt", which may not hold but is acceptable for now.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+The issues from c1 of stated corrections and unnamed gaps were fixed
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+Structure and examples were improved compared to c1. Example coverage, hierarchy depth, and explanation order could still be improved.
 
 ### Compared with the previous step
 
@@ -186,4 +186,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The c3-split step should fix the following. In the lesson, the length is still a third short (ratio 0.67, about 20 of 30 minutes), because the quality reviewer's word estimate runs 20 to 40 percent high, so the length check needs a real count rather than the model's estimate. The pace and density are still too fast in the retrieval and cost material for a learner who has never called a model from code, some implementation detail strays from the mission's decisions, and four practice questions are too few for 30 minutes. In the quiz, three of six items test the same fact (who owns the control flow) while starting simple and adding autonomy only where tests show the need is untested, items should test concepts rather than arithmetic, and more items should ask for decisions, including mixed designs and more than one part of the assistant when the criterion says "parts", rather than identification. In the grading feedback, examples from my life should appear more often and across the kinds PREFERENCES.md names (outdoor activities never appear), item feedback should use the hierarchy PREFERENCES.md asks for, and the feedback should follow my preferred order of overview, worked example, then open examples. Additionally the remaining hints in the quiz and s2 q6's "first attempt" reference should be addressed if there is time and they are easy, but they are not a priority.

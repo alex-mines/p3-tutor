@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly separates an agent from a workflow?",
+      "options": [
+        {"id": "a", "text": "An agent may call tools, but a workflow never calls any tools at all"},
+        {"id": "b", "text": "An agent runs on a larger model, while a workflow runs on a smaller one"},
+        {"id": "c", "text": "An agent's model picks its own next step, while a workflow's code fixes the steps"},
+        {"id": "d", "text": "An agent remembers earlier sessions, while a workflow forgets every earlier session"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For every booking request, your Python code first calls check_calendar. If the slot is free, it then calls create_booking, and finally it asks the model to write a confirmation message. Who owns the control flow of this system?",
+      "options": [
+        {"id": "a", "text": "The Python code, because it fixes the order of every step in advance"},
+        {"id": "b", "text": "The model, because it writes the final confirmation message for the student"},
+        {"id": "c", "text": "The model, because the code calls the tools for it on each request"},
+        {"id": "d", "text": "Neither, because every tool call hands control over to the booking system"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code asks the model to label each student message as either \"booking\" or \"manual question\". The code then sends the message down one of two paths, and both paths are written in advance. The model supplies only the label. Which description fits this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which path runs next"},
+        {"id": "b", "text": "A workflow, because the code defines the paths and only uses the label to choose one"},
+        {"id": "c", "text": "An agent, because any system that calls a model at some step is an agent"},
+        {"id": "d", "text": "A workflow, because a labelling step can only be done without any model"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Booking a machine as a fixed workflow uses exactly 2 model calls per request. An agent version of the same task averages 5 model calls per request. Over 200 booking requests, how many more model calls does the agent version make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team wants to make only one part of the makerspace assistant an agent and keep the rest fixed. Which job gains the most from being an agent?",
+      "options": [
+        {"id": "a", "text": "Booking a slot by checking the calendar, creating the booking and confirming it"},
+        {"id": "b", "text": "Finding a machine's safety rules in its manual from the machine's name"},
+        {"id": "c", "text": "Tagging each new booking as laser cutter, 3D printer or mill use"},
+        {"id": "d", "text": "Diagnosing a failed print, where each check depends on the last result"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A task has the same known steps in the same order every time, and your team has a small model budget. In one sentence, why is a fixed workflow a better choice than an agent for it?"
+    }
+  ]
+}

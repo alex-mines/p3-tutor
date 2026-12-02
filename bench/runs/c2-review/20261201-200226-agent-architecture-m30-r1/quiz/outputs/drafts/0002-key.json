@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The distinction is who directs the control flow: in a workflow, predefined code paths orchestrate the model and tools; in an agent, the model dynamically directs its own process and tool use. Tool use (a), model size (b) and memory (d) do not separate the two."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the sequence (check, then book, then confirm) and the model is called only for one step inside it, so this is a workflow. Calling a model (b) or using tools (c) does not give the model control of the flow."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "This is the routing pattern: the paths are predefined and code uses the label to pick one, so control flow stays with the code and the system is a workflow. Using a model at some step does not make a system an agent (c), and routing can use a model (d)."
+    },
+    {
+      "id": "q4",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "The agent needs 5 - 2 = 3 extra calls per request, and 3 x 200 = 600. An answer of 400 is the workflow's total and 1000 is the agent's total. Both show a total reported instead of the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Agents fit open-ended problems where the steps cannot be predicted in advance and the next check depends on the last result, as in diagnosing a failed print. Booking (a), a lookup (b) and tagging (c) have known steps, so a fixed workflow handles them more cheaply and predictably."
+    },
+    {
+      "id": "q6",
+      "answer": "Because the steps are known, code can run them in a fixed order with fewer model calls, so it is cheaper and more predictable than an agent that decides each step.",
+      "accepted": [
+        "The steps are known in advance, so a workflow is cheaper and more predictable than paying a model to decide them.",
+        "A workflow needs fewer model calls and behaves predictably because the code fixes the path, while an agent adds cost and risk of wrong steps."
+      ],
+      "rationale": "Full credit names the fixed, known path and a benefit: lower cost (fewer model calls) or predictability and consistency. Naming only one benefit with the fixed-path reason is still correct. Saying an agent could not do the task, or that workflows are smarter, is wrong."
+    }
+  ]
+}

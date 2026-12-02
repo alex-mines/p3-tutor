@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday and says they prefer metric units. They open a new session on Thursday. Nothing was saved, and no memory tool or database is connected. What does the model know about the metric preference?",
+      "options": [
+        {"id": "a", "text": "Nothing, because the Monday context window did not carry over"},
+        {"id": "b", "text": "It, because the model learned it during Monday's conversation"},
+        {"id": "c", "text": "It, because the model keeps a hidden log of each student"},
+        {"id": "d", "text": "Part of it, because the system prompt keeps the last chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request makes four model calls. The system prompt and tool definitions take 1,000 tokens and the question 100. Each of the first three calls ends with a 100-token tool request, and the tool results are 200, 500 and 300 tokens, in that order. Every call receives the whole conversation so far, and nothing is cleared. How many input tokens does the fourth call receive in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's manuals total 150 pages, far under 500 pages. Which option best fits what Anthropic's guidance says about this case?",
+      "options": [
+        {"id": "a", "text": "Retrieval is required, because a window cannot hold any manual"},
+        {"id": "b", "text": "Retrieval is required, because whole manuals always cause context rot"},
+        {"id": "c", "text": "Putting them all in the prompt is an option, helped by caching"},
+        {"id": "d", "text": "Embeddings are required, because keyword search fails on manuals"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Over a long task, your agent's context is nearly full of old tool results. Name one technique that shrinks the context while the task continues, and say in one sentence what it does."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Using the memory tool, the model asks to write the file /memories/priya.md. Which part of the system actually writes that file, and where does the file live?"
+    }
+  ]
+}

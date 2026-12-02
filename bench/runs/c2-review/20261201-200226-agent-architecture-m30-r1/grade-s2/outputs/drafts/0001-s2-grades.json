@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the defining feature is the loop of choose action, run it, return result. Prompt length and window size change what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the model's output is only a structured request naming the tool and its arguments. Keep this separation in mind; it matters for the next item."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 1/10. Your choice assumes the agent will eventually succeed if left running. Consider the stem: all 40 steps are in context and the same edit gets the same failing test. Ask what new information a 41st step would add, and what the loop itself lacks that would end it. Compare with a washing machine that has no cycle timer: what stops it if the drain is blocked?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10. The count of 4 is correct, and the structure (three tool requests plus a final answer) is right. The reasoning is flawed: you wrote that the model 'runs' each tool. Revisit your own q2 answer, where you correctly said the model only outputs a request. Who executes the tool between two model calls? Restate your explanation with that in mind."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Both parts are present: the result goes back as the next input (what), so the model can decide its next step (why). The group-chat analogy holds, since the model has no memory of the result unless the program supplies it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. The name is part of the answer, but not all of it. Consider a tool named run_job: would the name alone tell the model what it does or what to pass in? Your first attempt listed more of what the model is given; think about what else accompanies a tool's name when the program sends it to the model."
+    }
+  ],
+  "summary": "Overall rating: 7/10. You have the loop structure and the model-requests, program-executes split in q2 and q5, and your tool-call counting is sound. Two points to work on. First, your q4 explanation says the model runs the tools, which contradicts your q2 answer; settle which component executes a tool. Second, q3 shows that you expect an agent to converge on its own; consider what ends a loop when feedback never changes. Next step: redraw the loop for the laser-cutter request, labelling for each arrow whether the model or the program acts, then mark where a stopping condition belongs."
+}
