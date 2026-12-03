@@ -57,7 +57,7 @@ One or two sentences: as the requested length grows from 10 to 60 minutes, which
 For example: "The single-agent `c1-skills` loses more than `final` as lessons get longer, because one context writing a 60-minute lesson drifts from the plan, so its `teach_facts_correct` falls further from 10 to 60 minutes, and `final` wins more of the blind pairs at 60 minutes than at 10."
 It should be something you could be wrong about.
 
-TODO: your hypothesis.
+I hypothesize that as the requested length grows from 10 to 60 minutes, c1-skills will fall further short of the requested length than final, so its teach_length_ratio will drop more from 10 to 60 minutes than final's. I expect this because a short lesson is an easy target for one context to hit, while a long lesson is harder to get right in a single pass, and final's split of the teach job into subagents, each writing toward its own part of the lesson, should let it hold its length better as the target grows.
 
 ---
 
@@ -74,7 +74,7 @@ An objective measure, such as `teach_facts_correct` or the judge's level fit, gi
 A Δ of one fact in ten, on a measure whose two runs already differ by two in ten, is a Δ the study cannot see.
 So choose a Δ that is large enough to matter and large enough for two runs to see.
 
-TODO: your primary measure and your Δ, with the reason.
+The primary measure I will be using is teach_length_ratio, and the Δ I have selected is a difference of at least 0.23 between the two configs' drops in teach_length_ratio from 10 to 60 minutes. For a learner, 0.23 is almost a quarter of their requested length, about 14 minutes of reading in a 60-minute lesson, which is a significant difference from what they asked for. I also selected this size because the c0-baseline's four runs at 30 minutes varied by 0.115, so as a rule of thumb a difference of double that is unlikely to come from noise alone, though that spread was measured at one length and two runs per cell estimate it only roughly.
 
 ---
 
@@ -90,7 +90,7 @@ At least these:
 - **Cost against length:** tokens per minute of lesson for each config, and whether `final`'s overhead grows in step with length or faster.
   Say whether you divide by the minutes requested or by the estimated minutes.
 
-TODO: your measures, and how you compute each one.
+The primary measure per cell is teach_length_ratio, computed as the lesson's visible words ÷ 150, divided by the requested minutes, reported as the mean and range of the two runs. I will track each config's drop by taking its mean at 10 minus its mean at 60, then compare the two by taking c1-skills' drop minus final's drop and checking it against Δ = 0.23. The blind comparison at each length will be final's share of the picks that weren't ties, at 10 and at 60 minutes, from p3 compare --reveal. With 2 pairs per length, the possible shares are 0, 0.5 or 1, or none at all if both are ties, so these are read as a direction only. For length accuracy, when a cell misses its length this is the intended measurement, so it doesn't throw off my primary measure, though it can affect the blind picks, which I cover under threats to validity. Some special cases should be considered. For a timeout or missing lesson, the ratio is counted as 0, included in that cell's mean and range, and noted when comparing, knowing that one such run moves the cell's mean by about half. When an overshoot occurs at 10 minutes, the drop is still reported as is, and beside it I will report each cell's distance from 1.0 as a secondary measure that does not decide the result, so a reader can see whether an overshoot drove the drop. Finally, cost against length will be tokens per minute of lesson for each config at each length, divided by the estimated minutes actually delivered, which penalizes a lesson that falls short. A run with no lesson is left out of cost per minute and its tokens are reported separately. To judge whether final's overhead grows in step with length or faster, I will compare final's tokens ÷ c1-skills' tokens at 10 minutes with the same ratio at 60 minutes; if the ratio rises, the overhead grows faster than length.
 
 ---
 
@@ -110,7 +110,7 @@ This is the default rule, and you can tighten it, but do not loosen it after you
 Then name the threats to validity you will report (lecture 22): blinding failures (your could-tell share at each length), judge bias toward longer outputs (lecture 24), the rough length estimate, and two runs per cell.
 Say which one worries you most for your hypothesis.
 
-TODO: confirm or tighten this rule, and name your threats to validity.
+I will keep the default rule the same. Potential threats to validity include judge bias, which also covers a shorter lesson losing blind picks because judges favor longer outputs, blinding failures, timeouts at 60 minutes, and two runs per cell, which gives only a rough idea of the spread at each length. The one that worries me the most is the rough length estimate, because counting visible words at 150 a minute treats every word the same, whether it is prose, a figure caption, a table cell or a check-yourself option. If final's pipeline adds more figures, tables and captions than c1-skills, for example through a visual-design subagent, its ratio could rise relative to c1-skills' for reasons that have nothing to do with how long the lesson takes to read, and that would shift the very difference my hypothesis predicts.
 
 ---
 
