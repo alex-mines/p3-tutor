@@ -1,0 +1,29 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls or sessions; only text placed in the context is visible, so without notes the earlier chat is gone. Picking b or c shows the belief that the model remembers by itself."    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Context is re-sent and billed on every step, and recall degrades as it fills (context rot). Option d is wrong because preloading is possible, just costly."    },
+    {
+      "id": "q3",
+      "answer": "so the information survives into later sessions, which start with an empty context",
+      "accepted": ["to remember across sessions", "persist between sessions", "so it is remembered in future sessions", "because the context is lost when the session ends", "the context window is reset between sessions"],
+      "rationale": "Context does not outlive the session; notes outside it can be read back in next time. Answering only that the context window is small gives a partial reason."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The memory tool is client-side: the model requests the operation and the application runs it against storage it controls, then returns the result as a tool result."    },
+    {
+      "id": "q5",
+      "answer": "add context to the chunk, such as the machine name and section, before indexing it",
+      "accepted": ["prepend the machine name", "include the machine name", "add the machine name and section to the chunk", "add which machine and manual it comes from", "store the machine name as metadata with the chunk", "prepend context to the chunk"],
+      "rationale": "A chunk that does not say which machine it refers to is ambiguous; adding that context before indexing (contextual retrieval) fixes it."
+    }
+  ]
+}

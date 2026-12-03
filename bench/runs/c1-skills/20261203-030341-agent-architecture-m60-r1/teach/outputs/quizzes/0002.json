@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your makerspace assistant that they finished 3D-printer training. On Wednesday they open a new session and the assistant asks for their training status again. Your program saves nothing after a session ends. What is the most accurate explanation?",
+      "options": [
+        {"id": "a", "text": "The model forgot it, because older facts fade from its trained memory"},
+        {"id": "b", "text": "Monday's messages were never saved or sent, so the model never saw them"},
+        {"id": "c", "text": "The context window was full, so Monday's facts were pushed out of it"},
+        {"id": "d", "text": "The model only stores a student's facts if it is asked to remember"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In your assistant, the system prompt and tool definitions together take 1,500 tokens and the student's question takes 100. The model is called three times. The first two calls each end in one tool request of 50 tokens; the first tool returns a 400-token result and the second returns a 1,000-token result. The program sends the full conversation so far on every call. What is the total number of input tokens across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your 300 pages of machine manuals would fit inside the model's context window. Which is the best reason to retrieve only the relevant pages for each question instead of including the whole manual set in every request?",
+      "options": [
+        {"id": "a", "text": "Every call rereads and pays for the manuals, and a fuller window can recall worse"},
+        {"id": "b", "text": "The model cannot read any text that fills more than half of its window"},
+        {"id": "c", "text": "Retrieved pages are always more accurate than the manual's original text"},
+        {"id": "d", "text": "A window that holds the whole manual set cannot be used to hold a chat"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about the error code \"E12\". Your retrieval index finds chunks by similarity of meaning, but it ranks chunks about other error codes above the one containing \"E12\". Which kind of search, used alongside it, rewards exact terms like this one? Give its name or a short description."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long design-help session is close to the context limit. The agent must keep working on the same task and keep the decisions already agreed. Which approach does that?",
+      "options": [
+        {"id": "a", "text": "Summarize the history, keeping the decisions, then continue in a fresh window"},
+        {"id": "b", "text": "Drop the oldest half of the messages without reading them, then continue"},
+        {"id": "c", "text": "Tell the model in its next message to remember all the decisions"},
+        {"id": "d", "text": "Start a new window with only the system prompt and the tool definitions"}
+      ]
+    }
+  ]
+}

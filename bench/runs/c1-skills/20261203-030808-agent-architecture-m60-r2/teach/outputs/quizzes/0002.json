@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your agent makes a second model call in the same request, after a tool has returned a result. What lets the model use facts from the first step on that second call?",
+      "options": [
+        {"id": "a", "text": "The program sends the earlier messages and the tool result again"},
+        {"id": "b", "text": "The model keeps the first call's facts inside its own internal state"},
+        {"id": "c", "text": "The model looks up the earlier step in its training data again"},
+        {"id": "d", "text": "The tool stays connected and answers the model's questions directly"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student passes laser cutter training on Monday. On Friday, in a brand-new conversation, the assistant asks them to take the training. Your program stores nothing between conversations. What is the cause?",
+      "options": [
+        {"id": "a", "text": "The context window was too small to hold Monday's conversation"},
+        {"id": "b", "text": "A new conversation starts without anything from the earlier one"},
+        {"id": "c", "text": "The model deleted the record because it was not important enough"},
+        {"id": "d", "text": "The model needs a longer system prompt to recall past visitors"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request runs three model calls. The system prompt plus tool definitions are 1,000 tokens and the question is 100. Call 1 outputs a 50-token tool request, and its result is 400 tokens. Call 2 outputs a 50-token tool request, and its result is 200 tokens. Call 3 writes the final answer. The program sends the full history each time. What is the total number of input tokens across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor's budget is small, and the assistant must answer questions from a 400-page manual set. Which design best controls the cost per question?",
+      "options": [
+        {"id": "a", "text": "Paste the entire manual set into the system prompt for every call"},
+        {"id": "b", "text": "Give the model a search tool that returns a few capped passages"},
+        {"id": "c", "text": "Ask the model to answer from whatever it already knows about machines"},
+        {"id": "d", "text": "Replace the manual set with a one-paragraph summary of all machines"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, why is it better to save a short notes file about a returning student than to reload their full past chat transcripts into the context?"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6;
+            --serif: Charter, Cambria, Georgia, serif; --sans: system-ui, "Segoe UI", Arial, sans-serif; --mono: ui-monospace, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 0.5rem; }
+    h2 { font-size:1.05rem; margin:1.5rem 0 0.4rem; border-bottom:1px solid var(--rule); font-family:var(--sans); }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+    th { font-family:var(--sans); font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+    ul { margin:0.3rem 0; padding-left:1.2rem; }
+    code { font-family:var(--mono); background:var(--code-bg); padding:0.1em 0.3em; border-radius:4px; font-size:0.85em; }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 0001</a>. Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+
+  <h2>Three layers</h2>
+  <table>
+    <thead><tr><th>Layer</th><th>What it is</th><th>Who keeps it</th></tr></thead>
+    <tbody>
+      <tr><td>Context window</td><td>All tokens the model sees on one call</td><td>Rebuilt by the program each call</td></tr>
+      <tr><td>Message history</td><td>Questions, tool requests, tool results in one session</td><td>The program</td></tr>
+      <tr><td>Stores</td><td>Records, notes, manuals on disk or in a database</td><td>The program; loaded on demand</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The model keeps nothing between calls; the program re-sends the history.</li>
+    <li>Two limits: the hard window size, and context rot before it.</li>
+    <li>Input cost of a request = sum of the history length at each call.</li>
+    <li>A tool result costs its size times the calls that remain; cap it, or clear it after use.</li>
+    <li>Nothing persists between sessions unless your code saves and reloads it.</li>
+  </ul>
+
+  <h2>Where things go</h2>
+  <table>
+    <thead><tr><th>Information</th><th>Place</th></tr></thead>
+    <tbody>
+      <tr><td>Short rules needed every call</td><td>System prompt</td></tr>
+      <tr><td>Exact, safety-relevant facts (training status)</td><td>Structured record, loaded at start</td></tr>
+      <tr><td>Soft facts (project, preferences)</td><td>Short note</td></tr>
+      <tr><td>Large reference text (manuals)</td><td>Retrieval tool with a capped result</td></tr>
+      <tr><td>Fast-changing data (calendar)</td><td>Live tool call, never saved</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Long jobs</h2>
+  <ul>
+    <li>Compaction: summarize and start a new window.</li>
+    <li>Structured notes: write to a file, read back later.</li>
+    <li>Sub-agents: a clean window that returns a short summary.</li>
+  </ul>
+</main>
+</body>
+</html>

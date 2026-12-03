@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.5; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 0.35rem; border-bottom: 1px solid #ccc; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <h2>Definitions</h2>
+  <ul>
+    <li><strong>Context:</strong> all tokens the model sees on a call: system prompt, messages, tool results, tool definitions.</li>
+    <li><strong>Context window:</strong> the maximum size of the context.</li>
+    <li><strong>Context rot:</strong> recall and accuracy fall as the context grows.</li>
+  </ul>
+  <h2>Which mechanism?</h2>
+  <table>
+    <tr><th>Need</th><th>Mechanism</th><th>Cost to watch</th></tr>
+    <tr><td>Remember this run</td><td>Message history</td><td>Re-sent every step</td></tr>
+    <tr><td>Shrink a long run</td><td>Tool result clearing, compaction</td><td>Summary may drop detail</td></tr>
+    <tr><td>Remember across sessions</td><td>Notes or memory files, read at start</td><td>Keep files small, restrict paths</td></tr>
+    <tr><td>Find a page in a long manual</td><td>Retrieval of chunks</td><td>Chunks need machine and section context</td></tr>
+  </table>
+  <p>Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a>. Lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory in an agent</a>.</p>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student finishes a booking chat with your assistant. On Thursday they open a new session. The program saved nothing from Monday. What does the model have about Monday?",
+      "options": [
+        {"id": "a", "text": "Nothing, because a new session starts from an empty context window"},
+        {"id": "b", "text": "A faint memory, since the model learned from that earlier chat"},
+        {"id": "c", "text": "The whole chat, because the model stores every conversation it has"},
+        {"id": "d", "text": "A summary, because the model compresses old chats on its own"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor offers a model with a context window ten times larger. A teammate says this removes the need to save student training status between visits. What is the best reply?",
+      "options": [
+        {"id": "a", "text": "Correct, because the larger window will keep old visits automatically"},
+        {"id": "b", "text": "Correct, because a larger window makes recall perfect at any length"},
+        {"id": "c", "text": "Incorrect, because a window only holds one session and costs more"},
+        {"id": "d", "text": "Incorrect, because a larger window cannot hold any training status"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes 5 model calls. The question and instructions total 1,000 tokens. Each of the first 4 calls ends with a tool result of 500 tokens that is added to the conversation and never removed, and each model reply is ignored here. The 5th call receives the instructions, the question and all 4 results. How many input tokens does the 5th call send?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant must answer from a 60-page laser cutter manual, but any one question needs only a page or two. In a sentence, what should the assistant do instead of putting the whole manual in the context?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one kind of information from the makerspace assistant that should be saved as a note between sessions, and say in a few words why it suits a note."
+    }
+  ]
+}

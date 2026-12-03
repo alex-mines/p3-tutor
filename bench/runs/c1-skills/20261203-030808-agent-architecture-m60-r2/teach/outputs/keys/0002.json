@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Each model call is independent; the program keeps the message history and re-sends it, so the earlier facts are in the new context. Believing the model holds them itself (b) is M7; the model does not re-read training data for this (c) and tools do not stay connected to answer questions (d).",
+      "distractors": {"b": "M7", "c": "M7", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Nothing carries over unless the program saves it and loads it back, so a new conversation starts blank. The fix is a stored training record loaded at the start. Option d (a longer prompt) and the belief that memory is automatic show M3; a window that is too small (a) is not the issue because Monday's conversation was never sent.",
+      "distractors": {"a": "M8", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 4450,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 1,000 + 100 = 1,100. Call 2 input adds the request and result: 1,100 + 50 + 400 = 1,550. Call 3 input: 1,550 + 50 + 200 = 1,800. Total = 1,100 + 1,550 + 1,800 = 4,450. An answer of 1,800 counts only the last call, and 1,700 adds the new content once, both ignoring that history is re-sent."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Retrieval through a search tool with a capped result puts only the needed passages in context, so cost and context rot stay low. Pasting everything (a) is paid on every call and is the M8 mix-up that more context is better; answering from general knowledge (c) loses the manual's facts; a one-paragraph summary (d) throws away the details students ask about.",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "Notes are short and high-signal, so they cost few tokens per call and add little context rot, while full transcripts are large and mostly irrelevant.",
+      "accepted": [
+        "A notes file is small, so it uses fewer tokens and keeps the context focused, whereas transcripts are long and cost tokens on every call.",
+        "Transcripts are long and noisy and cost more on every call; notes keep only what matters."
+      ],
+      "rationale": "Full credit names the benefit of small, focused notes: lower token cost and less clutter in the context. Saying only that notes are easier to read is partial. Saying the model cannot read transcripts is wrong, since anything loaded into context can be read."
+    }
+  ]
+}

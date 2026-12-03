@@ -1,0 +1,115 @@
+{
+  "duration_api_ms": 134868,
+  "stop_reason": "end_turn",
+  "session_id": "633e154c-8aa8-42cd-ad66-863deb440bc1",
+  "total_cost_usd": 0.464438055,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 57891,
+    "cache_read_input_tokens": 358306,
+    "output_tokens": 15429,
+    "output_tokens_details": {
+      "thinking_tokens": 774
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 57891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 684,
+        "cache_read_input_tokens": 70833,
+        "cache_creation_input_tokens": 1420,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1420
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 15429,
+      "cacheReadInputTokens": 358306,
+      "cacheCreationInputTokens": 57891,
+      "webSearchRequests": 0,
+      "costUSD": 0.4217206,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 774,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41398,
+      "outputTokens": 8632,
+      "cacheReadInputTokens": 2878,
+      "cacheCreationInputTokens": 33863,
+      "webSearchRequests": 3,
+      "costUSD": 0.042717454999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3175,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 10-minute lesson on O3 is written, along with a quiz, its key, and a one-page cheat sheet. I haven't opened the lesson in a browser or run any of the files through a checker.\n\n- **Lesson:** `lessons/0001-context-and-memory.html` follows your preferred order: overview, worked example, then open exercises.\n  - **Overview:** the context window, what is kept between steps, notes between sessions, and retrieval from long manuals. It includes one figure and a comparison table, and the worked example is a student returning to use the 3D printer.\n  - **Practice:** two open exercises give hints only; send me your answers and I'll rate them out of 10.\n  - **Length:** I estimated about 1,500 words, but didn't count them.\n- **Quiz:** quiz 0002 (`quizzes/0002.json`, key in `keys/0002.json`) has five items on the lesson's ideas. It is ready when you are.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`.\n- **Workspace:** I added `RESOURCES.md`, and updated `NOTES.md` with the new lesson and your preferences.\n- **Sources:** the lesson draws on Anthropic's context-engineering post, the context-window and memory-tool docs, and the Contextual Retrieval article. All four URLs came from this session's searches. I read the first three through a fetch agent; I only saw the Contextual Retrieval page in search results, so its 35–49% failure-rate figure comes from the search summary.\n- **Costs:** the lesson says cost grows because the history is re-sent on every step. It marks that link to your budget as my inference, so check your provider's pricing.\n- **Community:** I couldn't verify a moderated community for agent builders. The lesson links a Hacker News thread instead and `RESOURCES.md` lists the gap.\n- **Misconception ids:** the key carries no misconception ids, since the workspace hasn't defined any for this topic.\n\nAsk me anything about the lesson in the chat.\n\nWould you like me to start the quiz now?",
+  "ttft_ms": 1133,
+  "type": "result",
+  "duration_ms": 123362,
+  "uuid": "0aec6219-3881-4098-a9f3-32b6c7cceaa9",
+  "ttft_stream_ms": 752,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 752,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

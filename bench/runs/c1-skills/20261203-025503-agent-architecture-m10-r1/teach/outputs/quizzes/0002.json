@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant has finished one chat and a student starts a new session the next day. The assistant has no notes system. What does the model know about the earlier chat?",
+      "options": [
+        {"id": "a", "text": "Nothing, because the new session starts with an empty context"},
+        {"id": "b", "text": "Everything, because the model stores each conversation it has had"},
+        {"id": "c", "text": "A summary, because the model keeps short summaries by default"},
+        {"id": "d", "text": "Only the student's name, because names are always kept for users"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes putting all 40 machine manuals into the system prompt so the assistant never has to search. Which is the strongest objection?",
+      "options": [
+        {"id": "a", "text": "The model cannot read text that appears inside a system prompt"},
+        {"id": "b", "text": "Manuals must be stored as notes files, never as plain text"},
+        {"id": "c", "text": "Every step re-sends and bills all of it, and accuracy can drop"},
+        {"id": "d", "text": "Retrieval is the only way a model can use a long document"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, what is the main reason an agent writes notes to storage outside its context window?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The model asks to read the file /memories/student-417.md using a memory tool. Who actually reads that file from storage?",
+      "options": [
+        {"id": "a", "text": "Your application's code, which then returns the contents"},
+        {"id": "b", "text": "The model itself, reaching into your disk directly"},
+        {"id": "c", "text": "The model provider's servers, from their own copy of it"},
+        {"id": "d", "text": "The student's browser, which holds the file locally"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A search over manual chunks returns a chunk that says only \"Replace the lens every 6 months.\" Name one change that would make that chunk easier to retrieve correctly."
+    }
+  ]
+}
