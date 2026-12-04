@@ -67,7 +67,7 @@ The real word count fixed the cut that hurt Round 3: the quality reviewer ran th
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261203-212016-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -77,27 +77,27 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+Every claim, example and figure is right. There are a few minor issues, but nothing unacceptable.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+The practice volume issue was fixed, but the pacing remains weak.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The coverage and mission ties were as good or better compared to c2. The implementation drift got smaller, but density in retrieval was unchanged and still flagged by the judge
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+When compared to c2 the major issue of length was fixed. Longer lessons left in some previous issues and introduced some but they are all minor like fewer figures, and more label drifts.
 
 ### Compared with the previous step
 
@@ -105,4 +105,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The final step should fix the following in the lesson. The pacing is still the main weakness: the retrieval section is still dense for a learner who has never called a model from code (embeddings, BM25, rank merging and chunk context under a 4-minute label), and the judge flagged it again, so retrieval should be cut back to the decision the mission needs, that the assistant retrieves and that each chunk carries its machine and section, with the pipeline detail left to a later lesson. The implementation drift got smaller but is not gone, so the memory-tool detail in the notes section should be cut to the pattern itself. The section labels drift from the plan when the quality reviewer moves minutes to practice, which leaves sections 3, 5 and 6 reading about a minute longer than their labels, so labels should match each section's counted reading time. The lesson has fewer figures than c2 (one figure and one table), and the growing context in section 4 and the retrieval pipeline in section 7 should each have one. Additionally the minor fact issues (parallel tool calls in recall 2, the missing tool-call tokens in the section 4 check, the summary's 200,000-token rule, and the 4,000-token "window" in practice) and the single source publisher should be addressed if there is time and they are easy, but they are not a priority.

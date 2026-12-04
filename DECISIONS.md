@@ -46,7 +46,7 @@ The reviewer that did not earn its cost was the teach quality reviewer, because 
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The lesson did not get better by my own ratings, which stayed at 5, 4, 4 and 4, but the issues I named in c2 were fixed: the length ratio went from 0.67 to 1.077 (about 20 to 32 minutes for a 30-minute lesson), which was c2's remaining major fix, and the practice volume went from too few questions to three open problems with hints. The ratings did not change because each 4 still has an issue at its own criterion: the pacing and the density of the retrieval section in pedagogy and alignment, and fewer figures and more label drift in overall quality. The split cost the teach job 6.13M tokens against 2.64M in c2-review (2.3x), 10.4 minutes against 6.9, and 17 subagents against 7, though per minute of lesson it was about 190k tokens against 131k (1.45x), since part of the cost paid for a longer lesson; most of it came from the section writers, which moved the ratio the most (0.634 to 0.869 for +3.1M tokens) and fixed the length the quality reviewer could not fix in c2. I would pay this price again, because the lesson now comes much closer to the length the learner asks for, which the 60-minute runs of the length study depend on.
 
 ---
 
