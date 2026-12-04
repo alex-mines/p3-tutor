@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow, predefined code paths fix the order of steps; in an agent, the model dynamically directs its own steps and tool use. Tools (a), model size (b) and human approval (d) do not define the split.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the sequence, so this is a workflow even though models and tools appear in it. Using tools (b) or having a model write text (c) does not make a system an agent, and two model calls (d) do not stop it being a workflow.",
+      "distractors": {"b": "M7", "c": "M7", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The model picks only among paths that code defined in advance, so the code still owns the control flow and this is a routing workflow. A model making a decision is not the same as the model owning the loop; an agent chooses its own steps and tools without a fixed set of paths.",
+      "distractors": {"a": "M9", "b": "M9", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Booking has the same steps in the same order every time, so a fixed workflow is predictable, testable and cheap. Diagnosis (a), open multi-manual questions (c) and vague project advice (d) need a number of steps that cannot be known in advance, which suits an agent.",
+      "distractors": {"a": "M10", "c": "M10", "d": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "A workflow makes a known, fixed number of model calls, while an agent loops an unpredictable number of times and re-sends a growing context each time, so a workflow's cost per request is lower and predictable within a small budget.",
+      "accepted": [
+        "An agent makes more model calls and more tokens per request, and how many is not known in advance, so workflows are cheaper and easier to budget.",
+        "Fewer, fixed model calls means fewer tokens and a predictable cost per request, whereas an agent's loop can run many times."
+      ],
+      "rationale": "Full credit needs the cost cause (fewer or fixed model calls and tokens versus a loop of unknown length) and the budget link (predictable or lower cost). Only one of the two is partial. Saying a workflow uses a cheaper model is not supported."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps cannot be known in advance, so the number and order of steps depend on what the model finds along the way.",
+      "accepted": [
+        "The task is open-ended and the number of steps is unpredictable.",
+        "The path to the answer varies by request, so flexible model-driven decisions are needed.",
+        "When the required steps cannot be hard-coded beforehand."
+      ],
+      "rationale": "An agent pays off when the task is open-ended and the steps cannot be predicted or hard-coded, so model-driven flexibility is worth the extra cost and latency. Answering that the task is hard, important or large is wrong: a hard task with known steps is still a workflow.",
+      "distractors": null
+    }
+  ]
+}

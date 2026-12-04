@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. You identified the defining structure: a loop of choose action, run it, return the result. Note that the other options change what a single call can do, not how the system is structured."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. You selected the option in which the model reads the booking system itself. Hint: a model only receives text and produces text. Ask what text it could produce that lets the surrounding program do the calendar lookup on its behalf, and which option describes that."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. A step limit is the right safeguard because the failure is a repeating cycle, not a lack of visible context. Apply the same reasoning to the booking assistant: every loop needs an explicit stopping condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. You stated that the model runs the three tools itself within one call, which is the same belief as in q2. Hint: the stem says each model call ends with one tool request or the final answer. Count how many separate times the program has to hand text to the model, including the original question and each returned result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. 'Sends it back to the model' is the correct action. The question also asks why: consider what the model cannot do next without that result, and state it in your answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10. The first sentence is correct: the model is given each tool's name and description and picks the best fit. The claim that it remembers its earlier choices across sessions is wrong. Hint: what does the model have available at the start of a new session, other than the text the program supplies?"
+    }
+  ],
+  "summary": "Rating: 5/10 overall. You have the loop itself (q1, q3) and the role of tool descriptions (q6). The idea to fix is who does what: the model only emits a request, and the program runs the tool and calls the model again for each step. Next step: redraw your laser cutter trace from the agent-loop session as two columns, 'model' and 'program', then recount the model calls for q4 and compare it with your answer."
+}

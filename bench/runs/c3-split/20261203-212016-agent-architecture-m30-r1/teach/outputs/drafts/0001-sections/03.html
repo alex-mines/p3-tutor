@@ -1,0 +1,80 @@
+  <section id="s3">
+    <h2>Tokens and the context window <span class="section-time">4 min</span></h2>
+
+    <h3>Example first: the cram sheet</h3>
+    <ul>
+      <li>An exam allows one page of notes. Anything on the page is available during the exam; anything left off is unavailable, however well it was covered in lecture.
+        <ul>
+          <li>The page has a fixed size, so every added formula pushes out something else.</li>
+        </ul>
+      </li>
+      <li>The model works the same way. It can use only what is written on its "page" for the current call, and the page size is fixed.</li>
+    </ul>
+
+    <h3>Two terms</h3>
+    <ul>
+      <li>A <dfn>token</dfn> is a chunk of text, often a whole word or a word fragment. The model reads tokens and writes tokens.
+        <ul>
+          <li>A short common word is usually one token; a long or rare word, such as a machine part number, splits into several.</li>
+        </ul>
+      </li>
+      <li>The <dfn>context window</dfn> is the maximum number of tokens the model can take in and produce in one call. Input and output share this limit.
+        <ul>
+          <li>If the window is 200,000 tokens and the input uses 150,000, at most 50,000 tokens remain for the reply.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>The window is not the model's long-term memory. It is only the text supplied for one call, and the next call starts from whatever text the program sends again.</p>
+    </div>
+
+    <h3>Why it matters for the budget</h3>
+    <ul>
+      <li>Providers bill by tokens, for the text sent in and the text written out. The cost of a request therefore grows with the amount of text it carries.</li>
+      <li>The charge applies on every call, not once. A large block of text sent with each call is paid for each time.</li>
+    </ul>
+
+    <h3>Estimating tokens</h3>
+    <ul>
+      <li>Rough rule: one token is about 0.75 English words. A 500-word page is therefore roughly 650 to 700 tokens.</li>
+      <li>This is an estimate only; the exact count depends on the text and on the tokenizer. This lesson assumes <strong>700 tokens per page</strong> for every calculation.</li>
+      <li>Anthropic states that a knowledge base smaller than 200,000 tokens, about 500 pages, can be placed directly in the prompt (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, Contextual Retrieval</a>).
+        <ul>
+          <li>Fitting is a separate question from being sensible: Anthropic's context-engineering guidance treats context as a limited resource to spend carefully (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked estimate</span>
+      <p>How many tokens is a 30-page machine guide?</p>
+      <ol>
+        <li>Pick the assumption: 700 tokens per page, as stated above.</li>
+        <li>Multiply: 30 pages x 700 tokens = 21,000 tokens.</li>
+        <li>Compare with the window: 21,000 / 200,000 is about 10 percent, so one guide uses a small share of a call.</li>
+        <li>Add the other contents of the call, such as instructions, conversation and the reply, before concluding that it fits.</li>
+      </ol>
+    </div>
+
+    <div class="box mission">
+      <span class="label">For the makerspace assistant</span>
+      <p>The manuals are the cram-sheet material. Every page placed in the window costs tokens on every call, so the design question is which pages belong on the sheet for this request.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The laser cutter manual set is 120 pages. At 700 tokens per page, does it fit in a 200,000-token window, and what follows if it is sent with every call?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The total is about 84,000 tokens, well under 200,000. Also, the billing is per call, not once per session.">It does not fit, since 120 pages is too much; retrieval is the only option.</button></li>
+        <li><button type="button" data-correct="true" data-why="120 x 700 = 84,000 tokens, which fits with room left. Because billing is per token on every call, those 84,000 input tokens are paid again each time.">It fits at about 84,000 tokens, but those tokens are billed again on every call.</button></li>
+        <li><button type="button" data-correct="false" data-why="It does fit, but the cost is not one-time. The provider bills the input tokens of each call separately.">It fits at about 84,000 tokens, and the cost is paid once for the whole session.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>120 pages x 700 tokens = 84,000 tokens, which is under the 200,000 limit and leaves about 116,000 tokens for the conversation and the reply. Fitting does not make it cheap: sending the manuals on every call means paying for 84,000 input tokens each time, which matters on a small budget.</p>
+      </details>
+    </div>
+  </section>

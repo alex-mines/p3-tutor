@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement best separates an agent from a workflow?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a tool, while an agent calls tools to get its work done"},
+        {"id": "b", "text": "A workflow runs on a small model, while an agent always runs on the largest one"},
+        {"id": "c", "text": "Code decides the next step in a workflow, while the model decides it in an agent"},
+        {"id": "d", "text": "A person approves each step in a workflow, while an agent runs with nobody involved"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant first asks a model to label each student message as \"booking\", \"manual question\" or \"other\". The program then uses the label to pick one of three handlers the team wrote in advance. Who owns the control flow, and what kind of system is this?",
+      "options": [
+        {"id": "a", "text": "The model owns it, because it makes the routing decision, so this is an agent"},
+        {"id": "b", "text": "The program owns it, because the model only picks among handlers fixed in advance, so this is a workflow"},
+        {"id": "c", "text": "The model owns it, because it reads the student's message, so this is an agent"},
+        {"id": "d", "text": "Neither owns it, because routing systems form a third category apart from both"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team moves part of the assistant from a fixed workflow to an agent so that it can handle open-ended requests. Which trade does it accept in return for that flexibility?",
+      "options": [
+        {"id": "a", "text": "More model calls and delay per request, and a path that is harder to predict and test"},
+        {"id": "b", "text": "Fewer model calls per request, because the model skips steps that it finds unnecessary"},
+        {"id": "c", "text": "Lower cost per request, because the model can stop as soon as it has an answer"},
+        {"id": "d", "text": "A fixed path that is easier to test, because the loop always repeats the same steps"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. Which part of the makerspace assistant is the strongest candidate for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Answering a manual question whose needed lookups differ by machine and by the student's wording"},
+        {"id": "b", "text": "Helping a student choose a machine for a project that they describe only loosely"},
+        {"id": "c", "text": "Troubleshooting a failed print by trying one fix after another until something works"},
+        {"id": "d", "text": "Booking a slot: check the calendar, check training, write the booking, send a confirmation"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Choose either the booking part or the manual-question part of your assistant. In one or two sentences, say whether you would build it as a fixed workflow or as an agent, and give one reason tied to the steps it needs or to your budget."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget covers 3,000 model calls in total. Assume every model call costs the same and ignore context length. A fixed workflow makes 2 model calls per request, while an agent averages 6 model calls per request. How many more requests does the workflow design support than the agent design?",
+      "unit": "requests"
+    }
+  ]
+}

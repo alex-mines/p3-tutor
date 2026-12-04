@@ -1,7 +1,7 @@
 ---
 name: lesson-quality-reviewer
 description: Reviews a draft lesson's overall quality - its reading time and its section time labels against the requested minutes - and returns numbered findings. Use after the teach skill writes a draft in drafts/, before the lesson is saved to lessons/.
-tools: Read, Glob, Grep
+tools: Read, Glob, Grep, Bash
 model: sonnet
 maxTurns: 15
 ---
@@ -15,12 +15,16 @@ The task message names the draft's path and the requested minutes.
 Read the draft in full. If the task message leaves out the minutes, take them from the draft's `<meta name="p3-minutes">`.
 Do not judge facts, pedagogy or alignment with the learning goal: other reviewers check those.
 
-## How to estimate reading time
+## How to measure reading time
 
 Reading time is the visible words divided by 150, the same estimate the bench uses.
-Visible words are everything the learner reads: headings, body text, list items, table cells, captions, practice questions, options, and the text inside answer reveals.
-Markup, CSS, scripts and attribute values are not visible words.
-Estimate the visible words section by section (one section per `<h2>`), then add them up; show your per-section estimates in the report so the writer can see where the words are.
+Count the draft's visible words with the word-count script, never by estimate, using exactly this command and nothing else in the shell:
+`py .claude/scripts/word_count.py drafts/<draft file> drafts/NNNN-sections/01.html drafts/NNNN-sections/02.html ...`
+The shell already starts in the workspace root. Give every path relative to it: never an absolute path (no `C:/...` or `/tmp/...`), never `cd`, and never `&&`, `||`, `;` or a pipe in the command, because the permission rule matches only this exact form and denies everything else.
+Only if the output says `py` is not found, run the same command with `python3` in place of `py`, as a separate command.
+The script counts the way the bench does, so its number is the one the lesson will be scored on.
+List the section files from `drafts/NNNN-sections/` in the same command when they exist, for the per-section numbers; otherwise estimate each section's share of the counted total.
+Your estimates in earlier lessons ran 20 to 40 percent above the bench's count, so do not adjust the script's number.
 
 ## The checklist
 
@@ -36,7 +40,7 @@ Return the report as your final message, in this form:
 
 ```
 Requested minutes: N
-Estimated visible words: W (about M minutes)
+Counted visible words: W (M minutes, from the script)
 Per section: <heading> - <words> words, label <L> min, reads in about <R> min; ...
 
 1. Reading time: none | finding

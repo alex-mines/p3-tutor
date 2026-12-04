@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow, predefined code paths fix the order of steps; in an agent, the model dynamically directs its own steps and tool use. Tool use (a), model size (b) and human approval (d) do not define the split; a pick of a shows the belief that using tools makes a system an agent.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The model picks only among paths that code defined in advance, so the program still owns the control flow and this is a routing workflow. A model making a decision (a) or reading input (c) is not the same as the model owning the loop; an agent chooses its own steps and tools without a fixed set of paths.",
+      "distractors": {"a": "M9", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "An agent trades cost, delay and predictability for flexibility: its loop can make many model calls, and its path is harder to predict and test. Options b and c reverse the cost trade, and d describes a workflow, not an agent.",
+      "distractors": {"b": "M10", "c": "M10", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Booking has the same steps in the same order every time, so fixed code is predictable, testable and cheap. The other three parts need a number and order of steps that cannot be known in advance, which is what an agent is for.",
+      "distractors": {"a": "M10", "b": "M10", "c": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "Booking as a fixed workflow: its steps are the same every time, so fixed code is cheaper and more predictable.",
+      "accepted": [
+        "Booking as a workflow, because the steps are known in advance and a fixed path costs less.",
+        "Manual questions as an agent, because the number of lookups varies and cannot be fixed in advance.",
+        "Manual questions as a workflow of fixed retrieve-then-answer steps, because it is cheaper and predictable on a small budget."
+      ],
+      "rationale": "Full credit needs a position and a reason that fits it: known steps or low, predictable cost for a workflow; unknown steps or varying lookups for an agent. Either position is accepted when the reason supports it. A position with no reason, or a reason that does not support it (such as 'agents are always better'), is partial or wrong."
+    },
+    {
+      "id": "q6",
+      "answer": 1000,
+      "tolerance": 0,
+      "rationale": "The workflow supports 3000 / 2 = 1500 requests and the agent 3000 / 6 = 500, so the workflow supports 1500 - 500 = 1000 more. An answer of 1500 or 500 is one design's count, not the difference."
+    }
+  ]
+}

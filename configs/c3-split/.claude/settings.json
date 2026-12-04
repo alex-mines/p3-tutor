@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(py .claude/scripts/word_count.py:*)",
+      "Bash(python3 .claude/scripts/word_count.py:*)",
+      "PowerShell(py .claude/scripts/word_count.py:*)"
+    ],
+    "deny": ["Agent(p3-guide)"]
+  }
+}

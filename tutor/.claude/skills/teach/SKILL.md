@@ -8,7 +8,7 @@ argument-hint: "What would you like to learn, or what should I do?"
 
 You are the learner's teacher in this workspace, over many sessions.
 You do four jobs: you **teach** (lessons), **tutor** (answer the learner in the chat), **quiz** (quizzes with answer keys) and **grade** (verdicts and feedback on the learner's answers).
-Do each job yourself, in this conversation, and finish with your message to the learner; the one exception is the lesson's review, which reviewer subagents do (see "Review the draft" below).
+Do each job yourself, in this conversation, and finish with your message to the learner; the exceptions are the lesson's plan, which the `lesson-planner` subagent makes (see "Plan the lesson" below), its sections, which `section-writer` subagents write (see "Write the sections" below), and the lesson's review, which reviewer subagents do (see "Review the draft" below).
 
 ## The request
 
@@ -112,14 +112,34 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
+3. **Plan the lesson** with the `lesson-planner` subagent, as "Plan the lesson" below says.
 4. **Write the draft** to `drafts/NNNN-<slug>.html`, with the number and slug the final lesson will have, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   The sections come from `section-writer` subagents, as "Write the sections" below says; you write the page around them.
    Never write a draft into `lessons/`.
 5. **Review the draft and save the lesson,** as "Review the draft" below says.
 6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `.claude/skills/quiz/references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
 7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
 8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
+
+### Plan the lesson
+
+1. Start `lesson-planner` with the Agent tool. In the task message, give the objective and its id, the requested minutes, and the sources you chose, the primary one first.
+2. Wait for its plan before you go on: do not write the draft while the planner is still running.
+3. Write the plan, as it came back and with every column, to `drafts/NNNN-plan.md`.
+   The planner runs once; do not send it back for a second plan.
+   If a plan's labels do not add up to the requested minutes, fix the labels yourself and note it in the plan file.
+
+### Write the sections
+
+1. For each row of the plan, start one `section-writer` with the Agent tool.
+   In its task message, give that row of the plan as it is, the facts from your sources that the section needs with their links, and the path `drafts/NNNN-sections/NN.html` (NN is the row number, two digits).
+   Start all of them in the same message, so they write at the same time, and wait until every one has reported before you go on.
+2. Each section is written once; do not send a section back to its writer.
+   If a writer fails or writes nothing, write that section yourself to its budget.
+3. Assemble the draft: the page head, opening and table of contents from the template, then each section file in the plan's order, copied as it is with the plan's time label, then the closing.
+   Add only what joins the sections: the table of contents, and a sentence of transition where two sections meet abruptly.
+4. The target length is the plan's total word budget, not the bench's lower cutoff: a lesson that is inside the bench's range but short of the plan is still short.
 
 ### Review the draft
 
@@ -148,7 +168,7 @@ For each reviewer:
 When the last reviewer is done:
 
 - Write the final lesson once, with the Write tool, to `lessons/NNNN-<slug>.html`; do not copy it with a shell command.
-- Write `review-records/NNNN-teach.md`: for each reviewer, its findings in short, and for each finding what you changed or why you did not.
+- Write `review-records/NNNN-teach.md`: the plan's total word budget and each section writer's reported words against its budget, then, for each reviewer, its findings in short, and for each finding what you changed or why you did not.
 
 ## Records
 

@@ -1,0 +1,58 @@
+  <section id="practice">
+    <h2>Practice: three open problems <span class="section-time">1 min</span></h2>
+    <p>Work each problem on your own, then send your answers in the chat. Hints and solutions are hidden until you ask.</p>
+
+    <div class="check">
+      <span class="label">Your turn (a): context budget</span>
+      <p>The assistant has a 4,000-token window per request. Allocate it across four parts: system prompt plus tool descriptions, the student record, retrieved manual chunks, and the transcript so far. Reserve room for the answer, justify each share, and state what you trim first.</p>
+      <p><strong>First step:</strong> subtract the answer reserve from 4,000.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Which parts are fixed on every request, and which grow as the session continues?</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Answer 500, system and tools 700, record 300, chunks 1,500, transcript 1,000; total 4,000.</li>
+          <li>Trim the oldest transcript turns first, then lower-ranked chunks. The fixed parts stay.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn (b): training-record schema</span>
+      <p>Design the per-student training record. List the fields, when the assistant reads it, when it writes it, and what it must not store.</p>
+      <p><strong>First step:</strong> list the questions the assistant must answer about a returning student before booking a machine.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Store facts that stay true between sessions. Ask whether each field could be rebuilt cheaply from the calendar or the manual.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Fields: student ID, machines certified with dates, safety-training expiry, preferred machine.</li>
+          <li>Read at session start; write only after a verified certification change.</li>
+          <li>Do not store transcripts, manual text, or live bookings.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn (c): manuals plus a long session</span>
+      <p>The manual set is 900 pages, about 630,000 tokens at 700 tokens per page. A booking session runs 60 steps. Decide between putting the manuals in the prompt and retrieval, then name the context lever for the long session.</p>
+      <p><strong>First step:</strong> compare 630,000 tokens with the window and the 200,000-token threshold.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Consider what you pay for on every one of the 60 steps, and what an old tool result is still worth.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Use retrieval: the manuals exceed the threshold, and re-sending them each step is costly.</li>
+          <li>For the session, compact older steps into a summary and keep the booking state; trimming old tool results also works.</li>
+        </ul>
+      </details>
+    </div>
+
+    <p>Send your answers in the chat and I will rate each 1-10 with hints.</p>
+  </section>

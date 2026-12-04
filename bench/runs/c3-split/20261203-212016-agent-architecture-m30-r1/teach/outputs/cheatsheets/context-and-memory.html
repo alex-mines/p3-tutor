@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Cheat sheet &middot; objective O3</div>
+    <h1>Context and memory in an agent</h1>
+    <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 0001</a>.</p>
+  </header>
+
+  <h2>Three places for information</h2>
+  <table>
+    <thead><tr><th>Place</th><th>Lifetime</th><th>Cost</th><th>Makerspace use</th></tr></thead>
+    <tbody>
+      <tr><td>Context window</td><td>One call; re-sent every step</td><td>Tokens, billed on every call</td><td>Current question, tool results, instructions</td></tr>
+      <tr><td>Saved notes</td><td>Between sessions</td><td>Tokens only when loaded</td><td>Student training record</td></tr>
+      <tr><td>Searchable store</td><td>Until edited</td><td>Only retrieved chunks enter context</td><td>Machine manuals</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The model keeps nothing between calls; the program re-sends the transcript.
+      <ul><li>Input cost of a loop is the sum of every call's input.</li></ul>
+    </li>
+    <li>Estimate with tokens, not pages: about 0.75 words per token; the lesson assumes 700 tokens per page.</li>
+    <li>If the knowledge base is under the window (Anthropic: 200,000 tokens, about 500 pages), it can go in the prompt; above it, retrieve.</li>
+    <li>More context is not better: recall of one detail falls as the window fills (context rot).</li>
+    <li>The program stores and reloads notes; the model only requests the write.</li>
+  </ul>
+
+  <h2>Levers for a long session, lightest first</h2>
+  <ol>
+    <li>Clear old tool results.</li>
+    <li>Compaction: summarize and continue in a new window.</li>
+    <li>Just-in-time loading: keep identifiers, fetch data when needed.</li>
+  </ol>
+
+  <h2>Retrieval pipeline</h2>
+  <ol>
+    <li>Split manuals into chunks of a few hundred tokens, each prefixed with machine and section.</li>
+    <li>Index by meaning (embeddings) and by exact words (BM25).</li>
+    <li>Merge the rankings and send the top few chunks.</li>
+  </ol>
+  <p>Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>.</p>
+</main>
+</body>
+</html>

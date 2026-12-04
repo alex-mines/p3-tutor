@@ -1,0 +1,91 @@
+<section id="s5">
+  <h2>Context rot and keeping context lean <span class="section-time">4 min</span></h2>
+
+  <p>Example first: packing for a day hike.</p>
+  <ul>
+    <li>A day pack holds water, a map, a jacket and a snack, so each item is easy to find.
+      <ul>
+        <li>Emptying the whole closet into the bag does fit, but finding the map now takes a long search.</li>
+      </ul>
+    </li>
+    <li>The context window works the same way: everything that fits is not everything that helps.</li>
+  </ul>
+
+  <p>The term for the effect is <dfn>context rot</dfn>.</p>
+  <ul>
+    <li>As the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).
+      <ul>
+        <li>It is a gradient, not a cliff: quality erodes gradually as the window fills.</li>
+      </ul>
+    </li>
+    <li>The source describes an <dfn>attention budget</dfn>: every added token uses up some of the model's limited ability to focus.
+      <ul>
+        <li>The goal is the smallest set of high-signal tokens that still lets the agent do the task.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"A bigger window means I can put everything in." The tempting reasoning is that room equals benefit, but a bigger window raises only the limit, so rot, cost and latency still grow with every token added.</p>
+  </div>
+
+  <h3>Three levers, lightest first</h3>
+  <ul>
+    <li><strong>Clear old tool results.</strong> Delete outputs that the agent has already used and will not need again.</li>
+    <li><strong>Compaction.</strong> Summarize a conversation that is nearing the limit, then start a new window with the summary.
+      <ul>
+        <li>The summary keeps decisions and unresolved issues and drops redundant tool output.</li>
+      </ul>
+    </li>
+    <li><strong>Just-in-time loading.</strong> Keep lightweight identifiers, such as file paths or queries, and fetch the data with tools only when it is needed.
+      <ul>
+        <li>The trade-off is speed: fetching is slower than preloading, and a dead-end fetch wastes context.</li>
+      </ul>
+    </li>
+    <li>Splitting work across sub-agents is a further lever, covered in a later lesson.</li>
+  </ul>
+
+  <p>Each lever maps back onto the pack.</p>
+  <ul>
+    <li>Clearing results is dropping the empty water bottle at a trailhead bin.</li>
+    <li>Compaction is rewriting a long trail description as one short note: the route, the turns decided and the open question about the river crossing.</li>
+    <li>Just-in-time loading is carrying the guidebook's page numbers, then reading a page only when the fork appears.</li>
+    <li>For the makerspace assistant, each lever has a different cost.
+      <ul>
+        <li>Clearing is nearly free, compaction costs one summarizing call and risks losing a detail, and just-in-time loading costs extra tool steps.</li>
+        <li>Because the sponsor's budget is small, choose the lightest lever that removes the waste.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: case 1</span>
+    <p>A booking session has run 60 steps. The early calendar results are stale and the agent no longer needs them. Which lever fits?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Compaction works, but it rewrites the whole conversation. A lighter lever is enough when only stale outputs are the problem.">Compact the whole conversation into a new summary window</button></li>
+      <li><button type="button" data-correct="false" data-why="Just-in-time loading controls what enters the context. It does not remove results that are already there.">Switch to loading calendar data just in time</button></li>
+      <li><button type="button" data-correct="true" data-why="The stale outputs are the only waste, so deleting them is the lightest lever that solves it.">Clear the old calendar tool results from context</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Clear the old tool results. Only the stale calendar outputs are dead weight, and clearing them is the lightest lever.</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: case 2</span>
+    <p>The assistant would need 40 manuals, but a typical question touches one. Which lever fits?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Preloading all 40 manuals is the closet-in-the-bag approach: it fills the attention budget with text that is mostly irrelevant.">Preload every manual so nothing is ever missing</button></li>
+      <li><button type="button" data-correct="false" data-why="Compaction summarizes a conversation near its limit. It does not decide which manual to bring in.">Wait, then compact the conversation near the limit</button></li>
+      <li><button type="button" data-correct="true" data-why="Keeping identifiers such as file paths and fetching one manual on demand is just-in-time loading. The cost is a slower fetch.">Keep manual file paths and fetch one when needed</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Just-in-time loading. Keep paths or queries in context and fetch the one manual needed, accepting a slower step.</p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A new session starts with an empty context, so anything the assistant knows about last week must be saved outside the model and loaded back by the program. The model keeps nothing between calls (a), and a large window only limits one call's size (b); it does not store past sessions. Training data (d) contains no information about this student.",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3210,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 600 + 40 = 640. Call 2 re-sends that plus the 30-token request and the 500-token result: 640 + 30 + 500 = 1,170. Call 3 input is 1,170 + 30 + 200 = 1,400. The total is 640 + 1,170 + 1,400 = 3,210. An answer of 1,400 counts only the last call and misses that each call is billed separately."
+    },
+    {
+      "id": "q3",
+      "answer": "A bigger window only raises the limit: every token is still billed on every call, and accuracy on any one detail falls as the context fills (context rot).",
+      "accepted": [
+        "It costs tokens on every call, so it is expensive.",
+        "Context rot: the more that is in the context, the worse the model recalls any one detail.",
+        "Every token in the context is billed on every call, and more context makes recall of details worse.",
+        "It is costly and the model's accuracy gets worse as the context fills up."
+      ],
+      "rationale": "Full credit for either reason: cost, because input tokens are billed again on every call, or context rot, because recall of a specific detail declines as the window fills. Saying only that the content may not fit is partial, because the stem already assumes a large window."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Compaction summarizes a conversation near its limit and starts a new window with the summary, keeping decisions and unresolved issues. Deleting everything but the last step (a) discards the decisions that must be respected. Preloading manuals (c) adds tokens instead of removing them, and reloading the whole transcript (d) puts the session back at the limit.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Exact-word matching such as BM25 is strong on identifiers and technical terms like an error code. Embedding search matches meaning and can miss an exact string (b). The model cannot know the contents of this site's manuals from training (c), and reading them in order (d) is the slow, token-heavy approach retrieval avoids."
+    }
+  ]
+}

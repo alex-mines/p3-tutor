@@ -1,0 +1,101 @@
+<section id="s6">
+  <h2>Memory between sessions: notes <span class="section-time">4 min</span></h2>
+
+  <h3>The problem: every session starts empty</h3>
+  <ul>
+    <li>A <dfn>session</dfn> is one conversation from first message to last.
+      <ul>
+        <li>A new session starts with an empty context: the model sees nothing from yesterday.</li>
+        <li>Anything that must survive therefore has to be stored outside the model and read back in.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Example first: the roommate chore chart</h3>
+  <ul>
+    <li>A chart on the fridge records whose turn it is for dishes, trash and the bathroom.
+      <ul>
+        <li>On arrival, you read the chart; you do not rely on remembering last week.</li>
+        <li>On leaving, you update it: your name moves to the next chore.</li>
+      </ul>
+    </li>
+    <li>The chart is the memory, and it is small, current and outside anyone's head.</li>
+  </ul>
+
+  <h3>The same pattern for an agent</h3>
+  <ul>
+    <li><dfn>Notes</dfn> are a file the agent writes to and reads from, kept outside the context window.
+      <ul>
+        <li>Anthropic describes it this way: "the agent regularly writes notes persisted to memory outside of the context window. These notes get pulled back into the context window at later times" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        <li>Its examples are a to-do list and a <code>NOTES.md</code> file.</li>
+      </ul>
+    </li>
+    <li>Memory tool documentation describes the same pattern as files under <code>/memories</code> that "persist between sessions" (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>).
+      <ul>
+        <li>The operations are view, create, str_replace, insert, delete and rename.</li>
+        <li>The tool checks its memory directory before starting a task: this is the read on arrival.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Who does the saving: the program</h3>
+  <ul>
+    <li>The documentation states: "The memory tool operates client-side: Claude requests file operations, and your application runs them."
+      <ul>
+        <li>This is the record 0002 split again: the model requests, the program executes.</li>
+        <li>Your handler must also restrict operations to <code>/memories</code> by validating every path.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"The model saves things by itself." This is tempting because a chat appears to remember.</p>
+    <p>In fact the program stores the file and re-loads it into the next session's context. If your code never executes the model's write request, nothing persists, exactly as a chart nobody pins up holds no chores.</p>
+  </div>
+
+  <h3>Makerspace application: a training record</h3>
+  <ul>
+    <li>Keep one small record per student.
+<pre><code>{
+  "student_id": "s-1042",
+  "trained_on": {"laser_cutter": "2026-03-03"},
+  "last_visit": "2026-04-11"
+}</code></pre>
+    </li>
+    <li>Save status and dates, not whole transcripts.
+      <ul>
+        <li>Status and dates are a few tokens and answer a future question directly.</li>
+        <li>Transcripts cost tokens at every read, which matters on a small budget.</li>
+      </ul>
+    </li>
+    <li>Read the record at session start; write it only when a status changes.</li>
+  </ul>
+
+  <h3>One session, step by step</h3>
+  <ol>
+    <li>The program opens the student's record and places it in the new, otherwise empty context. This costs a few dozen tokens.</li>
+    <li>The assistant sees a laser cutter training date and books the machine without asking again.</li>
+    <li>If the student completes training on a second machine, the model requests a write; the program updates <code>trained_on</code>.</li>
+    <li>The session ends and the context is discarded; only the file remains for next time.</li>
+  </ol>
+  <ul>
+    <li>Writing only on change keeps the file accurate and avoids a write at every step.</li>
+    <li>Stale entries are a risk: store the date, so a later session can judge whether the status is still current.</li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Which item is worth saving between sessions for the assistant?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="A full transcript is bulky, mostly irrelevant later, and costs tokens on every read.">The full text of the student's last conversation</button></li>
+      <li><button type="button" data-correct="true" data-why="A training status with its date is small, stays true, and lets the next session decide about booking at once.">The date the student finished laser cutter training</button></li>
+      <li><button type="button" data-correct="false" data-why="A one-off question is answered in the session and has no value later.">The wording of the student's greeting this morning</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The training date. It is a durable status that a later session needs and can read cheaply, while transcripts and greetings are bulky or short-lived.</p>
+    </details>
+  </div>
+</section>

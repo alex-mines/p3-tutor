@@ -1,0 +1,105 @@
+  <section id="s7">
+    <h2>Retrieval for long manuals <span class="section-time">4 min</span></h2>
+
+    <p>Example first: a semester of course notes holds about 40 lectures, and the student needs the one slide on deadlock.</p>
+    <ul>
+      <li>Rereading every slide before answering is slow and wasteful.
+        <ul>
+          <li>The student searches the notes, opens the two or three slides that match, and reads only those.</li>
+          <li>Searching the word "deadlock" finds exact matches; searching the idea "two programs waiting on each other" finds slides that never use the word.</li>
+          <li>Each kind of search catches what the other misses, which is why the pipeline below uses both.</li>
+        </ul>
+      </li>
+      <li>The makerspace assistant does the same with machine manuals.
+        <ul>
+          <li><dfn>Retrieval</dfn> (retrieval-augmented generation, RAG) means looking up the relevant pieces of a large store and adding only those to the prompt.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Prompt or retrieve</h3>
+    <ul>
+      <li>The threshold is the context window from section 3.
+        <ul>
+          <li>If the knowledge base is smaller than 200,000 tokens (about 500 pages), include all of it in the prompt (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, Contextual Retrieval</a>).</li>
+          <li>Above that size it does not fit, so retrieval is required.</li>
+        </ul>
+      </li>
+      <li>Retrieval also keeps the cost per request small.
+        <ul>
+          <li>Billing is per token, so sending three pages costs far less than sending five hundred on every call.</li>
+        </ul>
+      </li>
+      <li>Retrieval can run in two ways (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering</a>).
+        <ul>
+          <li>Pre-loaded: the program retrieves before the model starts.</li>
+          <li>Just-in-time: the model calls a search tool when it decides it needs a page.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The pipeline</h3>
+    <ol>
+      <li>Split the manuals into <dfn>chunks</dfn>, pieces of text usually no more than a few hundred tokens.
+        <ul>
+          <li>Small chunks keep each retrieved piece focused.</li>
+        </ul>
+      </li>
+      <li>Index each chunk twice.
+        <ul>
+          <li><dfn>Embeddings</dfn> are text turned into numbers so that similar meanings sit close together. They find a chunk by meaning, so "cutter will not start" can match a chunk titled "power faults".</li>
+          <li><dfn>BM25</dfn> matches the exact words of the query. It is strong on identifiers and technical terms, such as the query "Error code TS-999".</li>
+        </ul>
+      </li>
+      <li>Combine both rankings and pass the top few chunks into the prompt.</li>
+    </ol>
+
+    <h3>Chunks that lose their context</h3>
+    <ul>
+      <li>A chunk often stops making sense on its own.
+        <ul>
+          <li>"The clearance is 5 mm" does not say which machine it describes.</li>
+          <li>Both search methods then match it to the wrong machine, or miss it.</li>
+        </ul>
+      </li>
+      <li>The fix is to prepend a short, chunk-specific context before indexing.
+        <ul>
+          <li>Example: "Laser cutter manual, focus section: the clearance is 5 mm."</li>
+        </ul>
+      </li>
+      <li>Anthropic reports that the top-20 retrieval failure rate fell from 5.7% to 2.9% (a 49% reduction) when contextual embeddings and contextual BM25 were combined.
+        <ul>
+          <li>For our design, this means each manual chunk should carry its machine name and section title.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think that a 200,000-token window removes the need for retrieval.</p>
+      <ul>
+        <li>The window sets the limit, but cost is the second constraint.
+          <ul>
+            <li>A 60-page manual set fits, yet sending it whole on every call still pays for every token each time.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The makerspace has 650 pages of manuals, about 455,000 tokens at 700 tokens per page. What should the assistant do?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="455,000 tokens is more than twice the 200,000-token limit, so the manuals cannot fit in one prompt.">Put all 650 pages in the prompt, because a long window handles everything.</button></li>
+        <li><button type="button" data-correct="false" data-why="Shortening pages loses the details students ask about, and the remaining text must still be chosen by some rule.">Cut each page down to a short summary, then place every summary inside the prompt.</button></li>
+        <li><button type="button" data-correct="false" data-why="Embeddings alone can miss exact terms such as error codes, and chunks without context are still ambiguous.">Search only by meaning with embeddings, and ignore exact-word matching for manuals.</button></li>
+        <li><button type="button" data-correct="true" data-why="The total exceeds 200,000 tokens, so retrieval is required, and combining BM25 with embeddings covers both exact terms and meaning.">Retrieve: split into chunks, search with BM25 plus embeddings, and send the top few.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The last option is correct. 650 pages at 700 tokens is about 455,000 tokens, well above the 200,000-token threshold, so the assistant must retrieve; a 60-page set would fit in the prompt, with its per-call cost noted.</p>
+        <p>Retrieval then sends only a few chunks, perhaps 1,500 tokens, instead of 455,000 tokens on each call. Compare the token total, not the page count, with the window.</p>
+      </details>
+    </div>
+  </section>

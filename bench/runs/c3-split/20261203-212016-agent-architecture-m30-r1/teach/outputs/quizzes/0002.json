@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student booked the 3D printer last week. Today they open a brand-new session with the makerspace assistant, and it greets them knowing about that booking. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model kept last week's conversation in its own memory between sessions"},
+        {"id": "b", "text": "The context window is large enough to hold weeks of past conversations"},
+        {"id": "c", "text": "The program read the saved booking record and put it into the new context"},
+        {"id": "d", "text": "The model re-reads its training data to find this student's old bookings"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls for one request. The system prompt and tool definitions take 600 tokens and the question takes 40. After call 1 the model writes a 30-token tool request, and the tool returns 500 tokens. After call 2 the model writes another 30-token tool request, and that tool returns 200 tokens. Each call's input is the whole transcript so far. How many input tokens are billed across the three calls in total, with no caching?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate proposes that, because a newer model has a much larger context window, the assistant can simply put everything it might need into the context on every call. In one or two sentences, give one reason this is still a poor design."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A 90-step booking session is close to the context limit, and its early steps contain decisions the assistant must still respect, such as which machine the student chose and why. Which technique fits best?",
+      "options": [
+        {"id": "a", "text": "Delete every old tool result and keep only the last step"},
+        {"id": "b", "text": "Summarize the session so far and continue in a fresh window"},
+        {"id": "c", "text": "Switch the manuals to be preloaded into every later call"},
+        {"id": "d", "text": "Save the full transcript to a file and reload all of it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student types the exact error code E-417 shown on a machine display. The manuals are split into chunks and indexed. Which kind of search is most reliable at finding the chunk that contains that exact code?",
+      "options": [
+        {"id": "a", "text": "Exact-word matching such as BM25, which finds that precise string"},
+        {"id": "b", "text": "Embedding search alone, which matches the meaning of the query"},
+        {"id": "c", "text": "Asking the model to guess the page from its training"},
+        {"id": "d", "text": "Reading the manuals in order until the code appears"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+  <section id="s4">
+    <h2>What is kept between steps <span class="section-time">4 min</span></h2>
+
+    <ul>
+      <li>The model keeps nothing between calls.
+        <ul>
+          <li>Each call starts blank: the model sees only the text the program sends in that call.</li>
+          <li>The <dfn>transcript</dfn> is the running list of messages the program builds: the system prompt, the tool definitions, the question, every earlier model output and every tool result.</li>
+        </ul>
+      </li>
+      <li>At every loop step, the program re-sends the whole transcript, and the model reads all of it again.
+        <ul>
+          <li>Context therefore grows each step, and each call's input tokens equal the whole transcript so far.</li>
+          <li>Anthropic describes the same pattern: an agent running in a loop keeps generating data that must be cyclically refined (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        </ul>
+      </li>
+      <li>Housework analogy: a roommate with no memory who is handed the full chore log before every question.
+        <ul>
+          <li>The log gets longer after every chore, and the roommate rereads all of it each time.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Trace: "Is the laser cutter free Friday?"</h3>
+    <p>The token counts are invented, but the arithmetic is exact.</p>
+<pre><code># Call 1: input 800 + 20 = 820 tokens
+messages = [
+  system + tool definitions,        # 800
+  user: "Is the laser cutter free Friday?",  # 20
+]
+# model output: tool call check_calendar (60 tokens)
+
+# Call 2: input 820 + 60 + 1,500 = 2,380 tokens
+messages += [
+  assistant: tool call check_calendar,   # 60
+  tool result: Friday bookings,          # 1,500
+]
+# model output: tool call get_rules (50 tokens)
+
+# Call 3: input 2,380 + 50 + 400 = 2,830 tokens
+messages += [
+  assistant: tool call get_rules,        # 50
+  tool result: booking rules,            # 400
+]
+# model output: final answer (80 tokens)</code></pre>
+
+    <ul>
+      <li>Input tokens across the three calls: 820 + 2,380 + 2,830 = 6,030.
+        <ul>
+          <li>The question itself is only 20 tokens, yet the system prompt and calendar result are paid for again at later calls.</li>
+          <li>Each call also produces output tokens (60, 50 and 80), which are counted separately.</li>
+        </ul>
+      </li>
+      <li>Design consequence: a large tool result is paid for at every later step.
+        <ul>
+          <li>The 1,500-token calendar result is read in call 2 and again in call 3.</li>
+          <li>Returning only Friday's bookings, not the whole month, would shrink every later call.</li>
+        </ul>
+      </li>
+      <li>Worked reading of call 2, step by step.
+        <ul>
+          <li>Step 1: start from call 1's input, 820 tokens, because everything sent earlier is sent again.</li>
+          <li>Step 2: add the model's own tool call (60) and the calendar result (1,500), giving 2,380.</li>
+          <li>Step 3: the model reads all 2,380 tokens and writes its next output; nothing is carried over except what is in the list.</li>
+        </ul>
+      </li>
+      <li>Budget link: cost per request is the sum of every call's input, not the size of the final transcript alone.
+        <ul>
+          <li>A loop with more steps or larger tool results costs disproportionately more, because each step re-reads the earlier ones.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>The wrong idea: the model remembers the earlier steps by itself.
+        It is tempting because chat apps feel continuous, as if one entity were listening throughout.
+        It is wrong because the program re-sends the transcript each time; drop the calendar result from the list and call 3 has no trace of it.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A three-call loop sends inputs of 900, 1,400 and 3,400 tokens, one per call. Which call costs the most input tokens, and why?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The system prompt and tools are in every call, so call 1 is not special; it is actually the smallest input.">Call 1, because the system prompt and tools are sent there</button></li>
+        <li><button type="button" data-correct="true" data-why="The last call carries the whole transcript: the first two calls' content plus the newest tool result.">Call 3, because it carries everything from calls 1 and 2</button></li>
+        <li><button type="button" data-correct="false" data-why="Call 2 adds a result, but it still lacks the later additions. Its input is 1,400, below call 3's 3,400.">Call 2, because it holds the first large tool result</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Call 3 costs the most: 3,400 input tokens, against 900 and 1,400.
+          Each call re-sends the transcript so far, so inputs only grow while the loop runs, and the last call is the largest.</p>
+      </details>
+    </div>
+  </section>

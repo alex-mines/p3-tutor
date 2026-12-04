@@ -1,0 +1,43 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can decide what the makerspace assistant keeps in its context, what it saves between sessions, and how it finds the right page in a long manual.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <ul>
+        <li>These three decisions are the memory design you must defend at the design review.</li>
+        <li>They also set the cost per request, so they decide whether the assistant fits the sponsor's small model budget.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Memory in an agent is built on the agent loop, so two recall questions come first. Answer each one before you open its check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>When the model asks for the laser-cutter booking tool, what actually runs the tool?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Your program runs the tool; the model only writes a request that names it and gives its arguments.</li>
+          <li>The program then sends the result back as text, and managing that text is the subject of this lesson.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>A request needs three tool calls. How many model calls does the loop make?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Each loop step is a separate model call, so at least four: one per tool request, plus one for the final answer.</li>
+          <li>Every call is billed and needs everything the model must know at that step, which leads directly to the next section.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

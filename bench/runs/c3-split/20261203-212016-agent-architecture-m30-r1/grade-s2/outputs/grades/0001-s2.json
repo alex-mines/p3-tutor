@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the cycle of choosing actions, running them and returning results is the defining structure.\n- Connect it forward: a cycle also needs a way to end, which q3 tests."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the model's output is a request naming the tool and its arguments.\n- Keep this for q4: if the model only emits requests, who carries them out?"
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 2/10.\n- Your answer assumes more steps will eventually produce a different result.\n- Hint: the agent gets the same failing test output at every step, so what input would differ at step 41?\n- Analogy: a hiking group with a turnaround time heads back whether or not anyone feels done. Which part of the agent program could play that role?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10.\n- Right: the total of 4 and the order of the calls.\n- Off: your reason says the model runs the tools itself, which contradicts your own q2 answer.\n- Hint: when you start a load of laundry, you press the buttons and the machine does not. Apply that to who executes check_calendar, then say what each of the four model calls ends with."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10.\n- Correct: you give both parts, the result goes back as the next input and the model uses it to decide what to do next.\n- Your group-chat analogy holds: the model sees the reply in its context. For full marks, name who sends that reply and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10.\n- Right: the name is one thing the model uses.\n- Missing: a second piece of information the program supplies about each tool, besides its name. Consider two drawers labelled only 'misc' and 'stuff': what else would you need to know to choose one?\n- Question to try: with search_manuals and search_calendar_notes, what would help the model decide which to use?"
+    }
+  ],
+  "summary": "Rating: 6/10.\n- Solid: the loop structure, the shape of a tool call and what happens to a tool result (q1, q2, q5).\n- To work on 1: in q4, who executes a tool, the model or the program?\n- To work on 2: in q3, what in the agent program ends a loop that is making no progress?\n- To work on 3: in q6, what besides a name does the model need about each tool?\n- Next step: sketch the makerspace assistant's loop for one request, marking who acts at each step, where it stops, and what each tool's description says. Bring it back and I will check it."
+}

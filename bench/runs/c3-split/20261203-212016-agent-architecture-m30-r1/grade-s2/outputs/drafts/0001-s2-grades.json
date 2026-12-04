@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the loop of choosing actions, running them and returning results is the defining structure. Next idea to connect: a loop needs a way to end, which is what q3 tests."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the model's output is a request naming the tool and its arguments. Keep this in mind for q4: if the model only emits requests, consider who executes them."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 2/10. Choosing 'no change' assumes that more steps will eventually produce a different result. Hint: in the scenario the agent receives the same failing test output every step, and all 40 steps already fit in context. Ask what input would change on step 41, and which part of the agent program could end the loop regardless of the model's behavior."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10. The count of 4 is correct, and your chain of calls is in the right order. The stated reason is not: you say the model runs the tools itself, which contradicts your own q2 answer. Hint: re-read q2 and decide who executes check_calendar, then restate what each of the four model calls ends with."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10. Correct: you give both parts, the result returns as the next input and the model uses it to decide its next step. The group-chat analogy is sound, since the model sees the reply in its context. For precision, state that the program is what calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10. The name is part of how the model chooses, but it is not sufficient on its own. Hint: consider two tools named search_manuals and search_calendar_notes, or a tool whose name is vague. What else would the model need to be given about each tool to choose correctly and fill in its arguments? Your first attempt listed this."
+    }
+  ],
+  "summary": "Rating: 6/10 overall. You have the loop structure and the shape of a tool call (q1, q2, q5). Two things to work on: the program, not the model, runs each tool (q4's reasoning contradicts q2), and a loop needs a stopping condition such as a step limit (q3). Next step: redo q3 and q4 on paper, writing for each step whether the model or the program acts, and send them for checking."
+}

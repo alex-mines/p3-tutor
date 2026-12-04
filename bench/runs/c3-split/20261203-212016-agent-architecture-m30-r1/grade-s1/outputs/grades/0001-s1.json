@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the defining structure is a loop of choose action, run it, return the result.\n- The other options change what one call can do, not how the system is built."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- Your choice has the model opening the booking system itself.\n- Hint: a roommate writes 'buy milk' on a list; someone else does the shopping. Ask which option is the list and which party does the shopping."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct: the failure is a repeating cycle, so a stopping condition is the safeguard, not more context.\n- Every loop you design for the assistant needs one."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- Your answer has the model running the three tools inside one call, the same belief as in q2.\n- Hint: count how many separate times the program hands text to the model, starting with the question and then each returned result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10.\n- Correct: the result goes back to the model.\n- Missing: the reason. Ask what the model cannot do next without that result, and state it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10.\n- Correct: the model is given each tool's name and description and picks the best fit.\n- Incorrect: the claim that it remembers earlier choices across sessions. Hint: what does the model have at the start of a new session, besides the text the program supplies?"
+    }
+  ],
+  "summary": "Rating: 5/10 overall.\n- Solid: the loop itself (q1, q3) and tool descriptions (q6).\n- To fix: who requests a tool versus who runs it. Compare a function call in your own code: the caller names the function, the interpreter executes it.\n- Next step: draw one request as two columns, 'model' and 'program', for a chore example such as a laundry-and-groceries assistant, count the model calls, and bring the trace back to be checked."
+}

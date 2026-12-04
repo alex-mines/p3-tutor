@@ -1,0 +1,72 @@
+  <section id="worked">
+    <h2>Worked example <span class="section-time">3 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A returning student types: "Can I book the laser cutter Saturday, and what settings for 3 mm acrylic?"</p>
+      <ul>
+        <li>Assumptions: the question is 30 tokens, and each tool request the model writes is 20 tokens.</li>
+        <li>The booking confirmation is 50 tokens, and the final answer is 150 tokens of output.</li>
+        <li>Fixed by the program, not the model: it executes every tool; the model only requests (record 0002).</li>
+      </ul>
+      <ol>
+        <li>Session starts and the context is empty.
+          <ul>
+            <li>The program reads this student's training record from the notes file (file memory, lives on disk) and loads it into context: about 150 tokens.</li>
+          </ul>
+        </li>
+        <li>The system prompt and tool definitions are already in context: about 800 tokens.
+          <ul>
+            <li>Call 1 input: 800 + 150 + 30 = 980 tokens.</li>
+          </ul>
+        </li>
+        <li>The model requests <code>search_manuals("laser cutter 3 mm acrylic settings")</code>.
+          <ul>
+            <li>The manual lives in the search store, not in context. The program retrieves only the top 3 chunks, about 900 tokens in total, instead of the whole manual (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, contextual retrieval</a>).</li>
+            <li>Call 2 input: 980 + 20 + 900 = 1,900 tokens.</li>
+          </ul>
+        </li>
+        <li>The model requests <code>check_calendar</code>; the result is about 300 tokens.
+          <ul>
+            <li>The calendar lives in the booking system. Call 3 input: 1,900 + 20 + 300 = 2,220 tokens.</li>
+          </ul>
+        </li>
+        <li>The model requests <code>book_slot</code> for Saturday; the confirmation is 50 tokens.
+          <ul>
+            <li>Call 4 input: 2,220 + 20 + 50 = 2,290 tokens.</li>
+          </ul>
+        </li>
+        <li>The model writes the final answer: Saturday is booked, with the acrylic settings taken from the retrieved chunks.</li>
+        <li>The program writes the updated record (<code>last_visit</code>, the new booking) back to the notes file.
+          <ul>
+            <li>Only this write survives the session; the context is discarded.</li>
+          </ul>
+        </li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Call</th><th>Added to context</th><th>Added tokens</th><th>Input this call</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>System and tools 800, record 150, question 30</td><td>980</td><td>980</td></tr>
+          <tr><td>2</td><td>Request 20, 3 chunks 900</td><td>920</td><td>1,900</td></tr>
+          <tr><td>3</td><td>Request 20, calendar 300</td><td>320</td><td>2,220</td></tr>
+          <tr><td>4</td><td>Request 20, confirmation 50</td><td>70</td><td>2,290</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Input billed over the four calls: 980 + 1,900 + 2,220 + 2,290 = 7,390 tokens, plus 150 output tokens.</li>
+        <li>Each call re-sends everything before it, so earlier content is paid for again at every step.</li>
+        <li>The 900 retrieved tokens are re-sent in calls 2, 3 and 4, so they cost 3 &times; 900 = 2,700 of the 7,390 input tokens.
+          <ul>
+            <li>A chunk that is not needed after the search is still paid for at every later call, which is why retrieving 3 chunks rather than a whole manual matters for the budget.</li>
+          </ul>
+        </li>
+        <li>The 150-token record is re-sent in all four calls: 4 &times; 150 = 600 tokens, so keep notes short.
+          <ul>
+            <li>Notes cost context only when the program loads them; the rest of the file stays on disk.</li>
+          </ul>
+        </li>
+        <li>Where each fact lived: the training record in notes, the acrylic settings in the search store, the conversation and tool results in context.</li>
+      </ul>
+    </div>
+  </section>
