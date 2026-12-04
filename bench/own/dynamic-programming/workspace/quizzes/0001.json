@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Quiz 1: What is DP?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which of the following statements about bottom-up DP is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bottom-up DP is the only strategy that computes the answer to the base cases first."
+        },
+        {
+          "id": "b",
+          "text": "Bottom-up DP does not use any recursion."
+        },
+        {
+          "id": "c",
+          "text": "When filling in the table for bottom-up DP we always iterate in row-major order so we fill the base cases first."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "How many times is fib(2) computed by naive recursion for fib(5)?",
+      "unit": "times"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What two properties must a problem have for DP to apply?"
+    }
+  ]
+}

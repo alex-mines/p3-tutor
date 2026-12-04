@@ -1,0 +1,65 @@
+{
+  "id": "dynamic-programming",
+  "title": "Dynamic Programming: a high level overview",
+  "learner_summary": "The student is a second-year computer science student who has completed some of the entry-level CS courses but is just starting their Algorithms class. They are already familiar with Python and C++ as well as concepts like OOP, recursion, big-O time complexity, and the necessary math for recurrence relations, although they haven't seen them in a CS context before. Their goal is to understand dynamic programming well enough to pass the first exam of the course. They have had one session on what dynamic programming is, its two approaches and when it applies.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "The learner should be able to explain what DP is, its two approaches (top-down and bottom-up), and when it can be used."
+    },
+    {
+      "id": "O2",
+      "text": "Given a recurrence relation for a problem, the learner should be able to implement a naive recursive solution, a top-down DP solution, and a bottom-up DP solution."
+    },
+    {
+      "id": "O3",
+      "text": "Given a DP problem, the learner should be able to develop a recurrence relation by giving the inputs to the subproblem instance, coming up with the base cases, and putting it all together in the recurrence relation."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Naive recursion is slow for DP problems because subproblems are calculated repeatedly; for example, naive Fibonacci takes exponential time, O(2^n)."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Top-down DP uses recursion from the original problem, plus a cache checked before each computation, so each subproblem is only computed once."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Bottom-up DP does not use recursion at all; instead, it fills a table starting from the base cases of the problem. It iterates through the table in such a way that all dependencies of each cell are available when that cell is being calculated."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Top-down DP first computes the answer to the root subproblem instance, whereas bottom-up DP first computes the answers to the base instances.",
+      "correction": "Top-down DP starts its recursion at the root instance, but it must recurse down to the base cases before any value is computed, so the base cases are still computed first."
+    },
+    {
+      "id": "M2",
+      "text": "We must always iterate in row-major order to compute the values in a DP table.",
+      "correction": "The table can be filled in any order in which every cell's dependencies are computed before the cell itself; row-major order works only when the recurrence's dependencies allow it."
+    },
+    {
+      "id": "M3",
+      "text": "It is possible to apply dynamic programming (DP) to any optimization problem.",
+      "correction": "DP applies only when the problem has optimal substructure (an optimal solution is built from optimal solutions to its subproblems) and overlapping subproblems (the same subproblems recur); problems without them, such as the longest simple path in a general graph, gain nothing from DP."
+    },
+    {
+      "id": "M4",
+      "text": "All DP solution implementations are recursive in nature.",
+      "correction": "Bottom-up DP solutions do not use recursion at all; they fill a table from the base cases up to the root instance."
+    }
+  ]
+}

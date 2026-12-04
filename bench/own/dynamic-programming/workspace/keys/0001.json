@@ -1,0 +1,30 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "While naive solutions and top-down solutions (which use recursion with memoization) both use recursion to solve the recurrence relation, bottom-up DP takes an entirely different approach. In bottom-up DP, we fill a table iteratively, starting from the base cases and iterating through the table in such a way that all of the dependencies for each cell are calculated before calculating that cell. We do this until we reach the cell that holds the answer to our root instance of the problem. Option a is wrong because top-down also computes the base cases first, since its recursion reaches them before any value is computed; option c is wrong because the fill order can be any order that respects the dependencies, not always row-major.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 3,
+      "tolerance": 0.5,
+      "rationale": "To understand the answer to this question, we can draw a tree starting from our root instance and splitting into its recursive calls. At the root we have fib(5), which calls fib(4) and fib(3); then fib(4) calls fib(3) and fib(2). This gives us two instances of fib(3) which each call fib(2). That gives 3 calls to fib(2). These are the repeated calls that DP can eliminate to save time."
+    },
+    {
+      "id": "q3",
+      "answer": "The two properties are optimal substructure and overlapping subproblems. Optimal substructure means that we build an optimal solution to the problem by finding optimal solutions to its subproblems. Overlapping subproblems means that the same subproblems recur.",
+      "accepted": [
+        "optimal substructure and overlapping subproblems",
+        "overlapping subproblems and optimal substructure",
+        "the best answer is made from best answers to smaller problems, and the same smaller problems come up more than once"
+      ],
+      "rationale": "Fully correct: both properties, named in either order, with or without correct definitions. Partial: one property named or defined correctly and the other missing or wrong, or both names given with a wrong definition. Wrong: neither property, or an answer such as \"any optimization problem\", which shows misconception M3."
+    }
+  ]
+}

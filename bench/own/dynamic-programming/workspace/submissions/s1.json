@@ -1,0 +1,18 @@
+{
+  "quiz": "0001",
+  "learner": "John",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "three times"
+    },
+    {
+      "id": "q3",
+      "response": "The two properties are that the final answer is built on correct answers to its subproblems and that there is room to cut out some work from the naive implementation."
+    }
+  ]
+}

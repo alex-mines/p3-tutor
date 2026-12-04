@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The correct answer was b. Option a is incorrect because top-down also computes the base cases first, since its recursion reaches them before any value is computed. This is a common misconception for students because top-down begins with a call to the root instance; however, no computations can be made until the base cases are reached through recursion, making them the first values computed."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The answer 3 is right (fib(4) calls fib(2) once, and each fib(3) calls it once). The wording counts: \"three times\" in words is the key's number 3, and \"times\" is the correct unit."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The first half is correct: the student's response describes optimal substructure in informal terms, which is acceptable, and the optimal answer is the correct answer. The second half is incorrect: while \"room to cut out some work\" hints at the right idea, the student needs to explain that repeated subproblems are the work being cut out in order to be correct."
+      }
+    ]
+  }
+}
