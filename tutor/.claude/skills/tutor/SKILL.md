@@ -34,8 +34,8 @@ Never write anything under `.claude/`.
 | `FORMATS.md` | the contract for every file below that a script reads | no one; follow it exactly |
 | `MISSION.md` | why the learner is learning this; it grounds everything | you, with the learner's agreement |
 | `PREFERENCES.md` | how the learner likes to learn | the learner only |
-| `NOTES.md` | what the learner knows and does not, their stated wishes, your working notes | you |
-| `learning-records/` | what the learner has shown they learned | you |
+| `NOTES.md` | what the learner knows and does not, their stated wishes, your working notes | the `learning-record` skill |
+| `learning-records/` | what the learner has shown they learned | the `learning-record` skill |
 | `quizzes/` | quizzes the learner may be taking; read them to know what to protect, never to settle an item | read only |
 | `keys/` | answer keys; leave closed unless grading, which is not your job | no one here |
 | `lessons/`, `grades/`, `RESOURCES.md`, `GLOSSARY.md` | what earlier work covered and how the learner did | read when the message is about them |
@@ -54,6 +54,6 @@ Use Read, Glob and Grep to look around and Write to create files; no tutoring ne
 1. Answer the message at the learner's level, the way `PREFERENCES.md` asks, tied to the mission.
 2. Never hand out a quiz answer, whether it is in `keys/` or you worked it out; coach the learner's own reasoning instead, as `references/TUTORING.md` describes.
 3. Correct a misconception or a false premise plainly and kindly before anything else.
-4. Note new preferences and what you learned about the learner in `NOTES.md`, and write a learning record when the learner showed real understanding or told you what they already know, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
-5. Change the mission only with the learner's agreement: update `MISSION.md` (format in `.claude/skills/teach/references/MISSION-FORMAT.md`) and write a learning record about it.
+4. When you learned something about the learner (a new preference, real understanding, prior knowledge they told you, or a misconception they showed), invoke the `learning-record` skill with the Skill tool, with that evidence as its argument; it decides whether a record is due and updates `NOTES.md`, so do not write either yourself.
+5. Change the mission only with the learner's agreement: update `MISSION.md` (format in `.claude/skills/teach/references/MISSION-FORMAT.md`) and invoke the `learning-record` skill with the change as its argument.
 6. Your reply is your final message: write any files before it, never after it, and finish with the final review in `references/TUTORING.md`.

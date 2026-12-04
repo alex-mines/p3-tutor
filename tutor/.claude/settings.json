@@ -5,8 +5,25 @@
       "WebFetch",
       "Bash(py .claude/scripts/word_count.py:*)",
       "Bash(python3 .claude/scripts/word_count.py:*)",
-      "PowerShell(py .claude/scripts/word_count.py:*)"
+      "PowerShell(py .claude/scripts/word_count.py:*)",
+      "Skill(learning-record)"
     ],
-    "deny": ["Agent(p3-guide)"]
+    "deny": [
+      "Agent(p3-guide)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/keys_guard.py\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
   }
 }

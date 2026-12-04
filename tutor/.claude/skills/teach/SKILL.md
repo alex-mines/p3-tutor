@@ -118,7 +118,7 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Never write a draft into `lessons/`.
 5. **Review the draft and save the lesson,** as "Review the draft" below says.
 6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `.claude/skills/quiz/references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later; for anything you learned about the learner, invoke the `learning-record` skill, as "Records" below says.
 8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
@@ -173,7 +173,7 @@ When the last reviewer is done:
 ## Records
 
 Learning records are evidence of learning, not a log of what was covered (`references/LEARNING-RECORD-FORMAT.md`).
-Write one when the learner shows real understanding of something non-trivial, tells you what they already know, has a misconception corrected, or changes their mission.
+When the learner shows real understanding of something non-trivial, tells you what they already know, has a misconception corrected, or changes their mission, invoke the `learning-record` skill with the Skill tool, with that evidence as its argument; it writes the record and updates `NOTES.md`, so do not write either yourself.
 `GLOSSARY.md`, once it exists, is the workspace's language: use its terms in every lesson, and add a term only when the learner uses it correctly (`references/GLOSSARY-FORMAT.md`).
 
 ## The guides

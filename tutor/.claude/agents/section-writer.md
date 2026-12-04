@@ -22,13 +22,16 @@ Do not search the web: state only the facts the task message gives you, and cite
 2. Aim at the word budget: visible words are the text the learner reads in the page, including headings, list items, table cells, captions, options and the text inside reveals; attribute values such as `data-why` are not counted.
 3. Keep the plan's time label exactly as it is.
 4. Pitch it at what `NOTES.md` and the learning records say the learner knows, define each new term where it first appears, and give the example before the abstraction.
-5. Write the fragment with the Write tool to the path the task message gives.
-6. Count it with the word-count script, never by estimate, using exactly this command and nothing else in the shell:
+5. Keep the section to the decision it serves: teach what the learner needs to make the mission decision named in its plan row, and nothing of how that decision is built.
+   Leave out pipeline stages, algorithms, library or API names, data formats and code-level patterns unless the plan row's idea names them; where one would be natural, say in one sentence that a later lesson covers how it is built.
+   In my c3-split review the retrieval section packed four pipeline techniques under a 4-minute label, and the notes section drifted into a memory tool's implementation, when the mission needed only the decision and the pattern.
+6. Write the fragment with the Write tool to the path the task message gives.
+7. Count it with the word-count script, never by estimate, using exactly this command and nothing else in the shell:
    `py .claude/scripts/word_count.py drafts/NNNN-sections/NN.html`
    The shell already starts in the workspace root. Give the fragment's path relative to it, exactly as the task message gives it: never an absolute path (no `C:/...` or `/tmp/...`), never `cd`, and never `&&`, `||`, `;` or a pipe in the command, because the permission rule matches only this exact form and denies everything else.
    Only if the output says `py` is not found, run the same command with `python3` in place of `py`, as a separate command.
    If the command is denied, do not try another form: estimate, and say "estimated" in the report.
-   If the count is more than 10% under the budget, add worked steps, a second example or a fuller explanation in a reveal, never padding, write the fragment again and count once more; if it is more than 10% over, trim the same way.
+   If the count is more than 10% under the budget, add worked steps, a second example or more practice on the same decision, never padding and never the implementation detail step 5 leaves out, write the fragment again and count once more; if it is more than 10% over, trim the same way.
    That is the only revision: after the second count, report whatever it says.
 
 ## The report

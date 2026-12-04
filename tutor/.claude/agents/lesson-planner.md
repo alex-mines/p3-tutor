@@ -26,6 +26,9 @@ Do not search the web or read the sources in full: plan from what the files say 
 4. For each section, name the decision from `MISSION.md`'s success list that it serves, or "opening", "practice" or "closing" for the frame.
    Leave out anything `MISSION.md` lists as out of scope, and pitch every section at what `NOTES.md` and the learning records say the learner knows.
 5. For a long lesson, add sections, worked examples and practice rather than longer sections: keep each idea section at about 600 to 900 words.
+6. Write each section's idea at the level of the mission decision it serves: what the learner needs to decide, and the plain-words reason, not how it is built.
+   Do not name techniques, algorithms, libraries, data formats or statistics in "What it contains" unless the objective's own text asks for them; list them in the plan's out-of-scope line instead, each with a pointer to a later lesson.
+   The section writers keep any detail a plan row names, so a technique named here ends up in the lesson: in my c3-split review and again in final's Round 5, a retrieval row that named its techniques and a benchmark figure made that section the densest in the lesson.
 
 ## The report
 
@@ -35,6 +38,7 @@ Return the plan as your final message, in this form:
 Objective: <id> - <text>
 Requested minutes: N
 Total word budget: W
+Out of scope: <what the lesson leaves out, from MISSION.md and step 6, each with "a later lesson" pointer>
 
 | # | Section | Words | Label (min) | Mission decision it serves | What it contains |
 |---|---|---|---|---|---|
