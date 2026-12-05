@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 12983,
+  "stop_reason": "end_turn",
+  "session_id": "9a9d461c-ccc0-4bef-a990-07f918ea46b2",
+  "total_cost_usd": 0.1046244,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 21323,
+    "cache_read_input_tokens": 38544,
+    "output_tokens": 1547,
+    "output_tokens_details": {
+      "thinking_tokens": 682
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21323,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1065,
+        "cache_read_input_tokens": 24182,
+        "cache_creation_input_tokens": 11503,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11503
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1547,
+      "cacheReadInputTokens": 38544,
+      "cacheCreationInputTokens": 21323,
+      "webSearchRequests": 0,
+      "costUSD": 0.1046244,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Tool calling, as a runner with a menu**\n\n- **The setup**\n  - The model is a person in a closed room who can only read and write notes. It cannot open the door.\n  - Your program is a runner outside who performs errands.\n  - The runner slips a menu under the door listing each errand and what it is for. This menu is the tool descriptions.\n\n- **One request, step by step**\n  - A student asks, \"Is the laser cutter free Friday?\"\n  - The model cannot know, so it writes a note: \"Errand: check calendar, laser cutter, Friday.\"\n  - The runner reads the note, does the errand, and slides the result back: \"Booked 2–4 pm.\"\n  - The model reads the result and writes the final answer to the student.\n\n- **What the analogy shows**\n  - The model only requests. The runner acts.\n  - The model chooses an errand by reading the menu, so a vague description gets the wrong errand.\n\n- **Where it breaks down**\n  - Real requests are structured notes that a program can parse, not free-form text.\n  - The runner is your code, so you decide what it will and will not do.\n\n**Check:** In this analogy, who actually looks at the booking calendar, the model or the runner?",
+  "ttft_ms": 1146,
+  "type": "result",
+  "duration_ms": 13321,
+  "uuid": "cc7eb76c-bbed-41d6-8cc0-845e4bf3f323",
+  "ttft_stream_ms": 803,
+  "time_to_request_ms": 111,
+  "first_content_frame_ms": 803,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

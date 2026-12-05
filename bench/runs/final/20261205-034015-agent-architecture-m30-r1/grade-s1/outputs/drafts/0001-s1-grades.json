@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. The defining feature is the loop structure, not prompt length, model size or memory."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. This assumes the model reaches into the booking system itself. A model only produces text. Consider what text it could emit so that the surrounding program knows which tool to run and with what inputs."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. Repeating the same failing step needs a stopping condition, and extra context or a stronger prompt does not provide one."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. You state that the model runs the 3 tools itself within one call. Reassign who executes the tools. Then count how many times the model receives new input: the question, plus anything that comes back to it."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. The destination is right: the result goes back to the model. The reason is missing. State what the model does with that result, and what the program must do next for the loop to continue."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10. Correct on the tool list with names and descriptions. The added claim that the model remembers earlier sessions on its own is wrong. Ask where such information would have to come from on a new call, if the program does not supply it."
+    }
+  ],
+  "summary": "You have the agent loop structure and stopping conditions down, and you know the model chooses tools from their descriptions. The main issue to fix is M4: the model only outputs text requests, and the program executes the tools. Redraw the makerspace request as a sequence showing who produces each step, model or program. Then recount q4 and rework q2. Also review why a model has no memory between sessions unless the program supplies it."
+}

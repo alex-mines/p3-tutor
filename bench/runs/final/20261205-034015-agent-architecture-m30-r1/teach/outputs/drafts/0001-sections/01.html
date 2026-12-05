@@ -1,0 +1,48 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can decide what the makerspace assistant holds in context now, what it saves between sessions, and how it finds the right page of a long manual.</p>
+    <div class="meta">
+      <span>Objective O3: explain context and memory in an agent</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the agent loop (learning record 0002)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <ul>
+        <li>Your sponsor budget is small, so every token the assistant reads costs you.
+          Deciding what stays in context is a cost decision.</li>
+        <li>The machine manuals are long, and students return across visits.
+          The assistant needs a way to find one page and a way to remember one student.</li>
+        <li>These are the choices you will defend at the design review.
+          This lesson gives you the vocabulary and a worked case to defend them.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Take one request: "Is the laser cutter free on Friday?" Both questions refer to how the assistant handles it. Answer from memory first, then open the check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>The model decides it needs the booking calendar. Who runs the calendar lookup: the model or the program around it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The program runs the tool. The model only asks for it, as text.</li>
+          <li>Today's link: the result is handed back to the model as more text it must read.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>The loop asks for the lookup, receives the result, then writes the answer. Is each of those steps a separate model call?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Yes. Each step is a fresh call to the model.</li>
+          <li>Today's link: each call needs its input rebuilt, so what goes into that input matters.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

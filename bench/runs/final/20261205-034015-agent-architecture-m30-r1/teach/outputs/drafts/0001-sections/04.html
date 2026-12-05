@@ -1,0 +1,109 @@
+<section id="s4">
+  <h2>What to keep in context: space is limited <span class="section-time">4 min</span></h2>
+
+  <h3>Why a fuller context is not a better one</h3>
+  <ul>
+    <li>The context is a finite resource with diminishing marginal returns: each added token helps less than the one before.
+      <ul>
+        <li>As the number of tokens in the window grows, the model's ability to accurately recall information from it decreases. Anthropic calls this <dfn>context rot</dfn> (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        <li>A crowded context therefore costs more and also answers worse.</li>
+      </ul>
+    </li>
+    <li>The goal is the smallest possible set of high-signal tokens.
+      <ul>
+        <li>High-signal means the tokens the next step actually needs.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Example first: the chore list and the receipts</h3>
+  <ul>
+    <li>You run a household. The chore list stays on the fridge, and every receipt from the year sits on the table.
+      <ul>
+        <li>The list answers "what is next?" at a glance.</li>
+        <li>The receipts bury the list, and you still cannot find the one for the dishwasher warranty.</li>
+      </ul>
+    </li>
+    <li>The assistant has the same problem. Old material crowds out the material that matters now.
+      <ul>
+        <li>The fix is not a bigger table. The fix is deciding what belongs on it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Three moves</h3>
+  <ul>
+    <li><strong>Drop old tool results.</strong> Once a tool has been called deep in the history, the agent rarely needs to see the raw result again.
+      <ul>
+        <li>Anthropic calls clearing these results one of the safest, lightest-touch forms of compaction.</li>
+      </ul>
+    </li>
+    <li><strong>Summarize a long history.</strong> <dfn>Compaction</dfn> means summarizing the contents and starting a new context window with the summary.
+      <ul>
+        <li>Keep decisions and open questions. Discard the wording.</li>
+      </ul>
+    </li>
+    <li><strong>Fetch only when needed.</strong> The agent keeps lightweight identifiers, such as file paths, stored queries or web links, and loads the data at runtime with tools.
+      <ul>
+        <li>The trade-off is that exploring at runtime is slower than pre-computed retrieval.</li>
+        <li>How the lookup itself is built is covered in a later lesson.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>A test for each item</h3>
+  <ul>
+    <li>Ask whether the next step needs this item in its exact words.
+      <ul>
+        <li>Yes: keep it.</li>
+        <li>Only its gist: summarize it.</li>
+        <li>Neither, but it might be needed later: keep a pointer and fetch it then.</li>
+        <li>Not at all: drop it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box worked">
+    <span class="label">Example: the makerspace assistant</span>
+    <ul>
+      <li>A student asks whether the laser cutter is free on Friday.
+        <ul>
+          <li>The assistant calls the calendar tool, and a full week of bookings comes back.</li>
+        </ul>
+      </li>
+      <li>The assistant answers "Friday 2 pm is free" and the student books it.
+        <ul>
+          <li>The raw week of bookings has done its job, so it is cleared.</li>
+          <li>The booking itself stays, because later steps depend on it.</li>
+        </ul>
+      </li>
+      <li>Every later step is now sent a shorter history.
+        <ul>
+          <li>The model has less to read, and the one fact that matters is easy to find.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>The conversation is 40 turns long. For each item, choose keep, drop or summarize, and give a reason. Then open the reveal to compare.</p>
+    <ol>
+      <li>The student's confirmed booking: Friday, 2 pm.
+        <details><summary>Show the answer</summary><p>Keep. It is small, current and needed by later steps.</p></details>
+      </li>
+      <li>A calendar lookup from 30 turns ago.
+        <details><summary>Show the answer</summary><p>Drop. The booking was made, and the raw bookings are stale.</p></details>
+      </li>
+      <li>Twenty turns of chat about which acrylic to buy.
+        <details><summary>Show the answer</summary><p>Summarize. Keep "chose 6 mm clear acrylic" and discard the back-and-forth.</p></details>
+      </li>
+      <li>The machine's safety rules, needed for the next question.
+        <details><summary>Show the answer</summary><p>Keep. The next step needs it, so removing it would cause an error.</p></details>
+      </li>
+      <li>The full manual, which is needed only if a question arises.
+        <details><summary>Show the answer</summary><p>Drop it from context and keep a pointer to it. Fetch the page when a step needs it.</p></details>
+      </li>
+    </ol>
+  </div>
+</section>

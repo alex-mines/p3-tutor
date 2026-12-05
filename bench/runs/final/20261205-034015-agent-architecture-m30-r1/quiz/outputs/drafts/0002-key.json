@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Control flow is who decides the next step: in a workflow, predefined code paths orchestrate the model and tools; in an agent, the model dynamically directs its own process and tool use. Option b swaps the two; c and d confuse the distinction with tool use or number of calls."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model's label only selects a path, but the paths, their order and the stopping point are fixed in code. Option a is the typical error of treating any model decision as agent control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Booking has known steps in a known order every time, which suits a workflow's predictability and lower cost. The other tasks have an unknown number or order of steps, which suits an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 + 1 = 5 calls per request against 2, so 3 more per request, and 3 x 100 = 300. An answer of 500 or 200 is the agent's or the workflow's total, not the difference; 400 forgets the final-answer call."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Use the simplest design that works: a fixed workflow where steps are known (booking) and an agent loop only where the path cannot be predicted (open-ended manual questions). Option d reverses this; a pays agent cost everywhere; b cannot handle open-ended questions."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps cannot be known in advance, so the model must decide what to do next as it goes.",
+      "accepted": [
+        "the steps are not known in advance",
+        "the number or order of steps cannot be predicted",
+        "the task is open-ended and the path depends on what the model finds",
+        "flexibility and model-driven decision-making are needed",
+        "the path cannot be fixed in advance"
+      ],
+      "rationale": "Agents earn their extra cost and latency when the sequence of steps depends on intermediate results and cannot be written as fixed code. An answer that only says 'harder tasks' or 'more tools' names no condition on the control flow."
+    }
+  ]
+}

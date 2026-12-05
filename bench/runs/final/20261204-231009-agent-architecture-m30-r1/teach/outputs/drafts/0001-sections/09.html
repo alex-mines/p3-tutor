@@ -1,0 +1,53 @@
+  <section id="practice">
+    <h2>Practice: three tasks on your own <span class="section-time">2 min</span></h2>
+    <p>Attempt each task before opening the hint.</p>
+
+    <div class="check">
+      <span class="label">Task 1: count the tokens</span>
+      <p>A student asks: "Is the 3D printer free Thursday, and how do I change the nozzle?" The assistant calls <code>search_manual</code>, then <code>check_calendar</code>, then answers (3 model calls).</p>
+      <ul>
+        <li>System prompt and tools: 1,000. Notes: 100. Question: 30.</li>
+        <li>Retrieved chunks: 800. Calendar result: 500.</li>
+        <li>Each tool call outputs 40 tokens. The final answer is 120.</li>
+      </ul>
+      <p>Given: call 1 input = 1,000 + 100 + 30 = 1,130. Find the input for calls 2 and 3, then the total input.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Each call re-sends everything before it, plus the previous call's output and the new result.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p>Call 2 = 1,130 + 40 + 800 = 1,970. Call 3 = 1,970 + 40 + 500 = 2,510. Total input = 1,130 + 1,970 + 2,510 = 5,610 tokens. Output is 40 + 40 + 120 = 200.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task 2: design the notes</span>
+      <p>For the CNC router, list 3 to 5 fields to save between sessions, and one thing you will not save. Give a reason for each.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Save what is expensive to re-ask and stable between visits. Skip what goes stale or can be retrieved on demand.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Save: training status (gates access), machines certified, preferred booking times (saves a question), and last project type. Do not save the calendar: it changes daily, so a saved copy goes stale; check it live.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task 3: defend the plan</span>
+      <p>In three bullets, defend to the design review a context plan for the whole assistant: what stays in context, what is saved, what is retrieved.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Sort by how often it is needed, how long it is, and how quickly it changes.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>In context: system prompt, tool descriptions, saved notes and the current question.</li>
+          <li>Saved: per-student training status and preferences; small and persistent.</li>
+          <li>Retrieved: manual chunks and calendar results, fetched per question; this keeps input tokens, and cost, low.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

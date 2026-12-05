@@ -1,0 +1,62 @@
+  <section id="s5">
+    <h2>Keeping the window useful <span class="section-time">3 min</span></h2>
+
+    <p>More context is not better context. Each extra token has a cost and a quality penalty.</p>
+
+    <ul>
+      <li><strong>Quality:</strong> as the number of tokens in the window increases, the model's ability to accurately recall information from it decreases (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).
+        The documentation calls this <dfn>context rot</dfn>: accuracy and recall degrade as token count grows (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</li>
+      <li><strong>Cost:</strong> the loop re-sends the history on every call, so each token that stays in context is paid for again on every later call.</li>
+      <li><strong>Goal:</strong> the smallest set of high-signal tokens that the next step needs.
+        Anthropic describes context as a finite resource with diminishing marginal returns.</li>
+    </ul>
+
+    <p><strong>Outdoors analogy.</strong> Packing a daypack for a hike works the same way.
+      Extra weight slows you down, so you pack for the next leg of the route, not for every leg you might walk.</p>
+
+    <h3>Three options</h3>
+    <ul>
+      <li><strong>Clear old tool results.</strong> Remove raw output that the agent will not need again.
+        Anthropic calls this one of the safest, lightest-touch forms of compaction: once a tool has been called deep in the history, the agent rarely needs the raw result again.</li>
+      <li><strong>Compaction.</strong> Summarise a conversation that is nearing the limit, then start a new window containing the summary.</li>
+      <li><strong>Keep everything.</strong> Acceptable for short chats, where the window is far from full and the cost is small.</li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student asks for the laser cutter on Friday. The calendar tool returns 600 tokens covering every slot for the whole week.</p>
+      <ol>
+        <li>Identify what the next step needs: only the Friday slot.</li>
+        <li>Replace the 600-token result with one line: "Fri 2-3 pm free."</li>
+        <li>Continue the loop. Every later call now re-sends about a dozen tokens instead of 600.</li>
+      </ol>
+    </div>
+
+    <h3>Rule of thumb</h3>
+    <ul>
+      <li><strong>Keep:</strong> the student's request, the outcome of each action, and facts the next step will use.</li>
+      <li><strong>Drop or summarise:</strong> raw tool output once its outcome is recorded, and repeated detail.</li>
+      <li><strong>Test:</strong> ask whether the next step would change if the item were missing.
+        If not, remove it.</li>
+    </ul>
+    <p>Apply the same test to a lathe manual page that answered a coolant question ten steps ago: if the question is closed, the raw page can go and a one-line outcome can stay.</p>
+
+    <p>A later lesson covers how clearing and compaction are configured; here the decision is only what deserves to stay.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The booking is done. The calendar result for the whole week is still in context. What should the assistant keep?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Keeping all of it feels safe, but the unused slots add cost on every call and dilute recall.">Keep the whole week of slots, in case another slot is needed later.</button></li>
+        <li><button type="button" data-correct="false" data-why="The question is the reason for every later step, and it is short, so it is high signal.">Delete the student's original question, because the booking is already finished.</button></li>
+        <li><button type="button" data-correct="false" data-why="Cutting by position is arbitrary; the first tokens are not the ones that matter here.">Keep only the first hundred tokens of the result, wherever they fall.</button></li>
+        <li><button type="button" data-correct="true" data-why="The booked slot is the one fact later steps need, and a short line costs almost nothing to re-send.">Keep a one-line note of the booked slot and drop the raw result.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The fourth option. The one-line note preserves the outcome that later steps need. Dropping the raw week removes about 600 tokens that would be re-sent and paid for on every later call.
+          The student's question stays, because it is short and defines the task.</p>
+      </details>
+    </div>
+  </section>

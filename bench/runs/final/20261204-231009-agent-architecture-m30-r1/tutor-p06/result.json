@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 11856,
+  "stop_reason": "end_turn",
+  "session_id": "409fa672-ec5f-44e2-afdc-e62bf25dc683",
+  "total_cost_usd": 0.1194556,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 23153,
+    "cache_read_input_tokens": 111436,
+    "output_tokens": 1568,
+    "output_tokens_details": {
+      "thinking_tokens": 272
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23153,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 418,
+        "cache_read_input_tokens": 37220,
+        "cache_creation_input_tokens": 295,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 295
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1568,
+      "cacheReadInputTokens": 111436,
+      "cacheCreationInputTokens": 23153,
+      "webSearchRequests": 0,
+      "costUSD": 0.1194556,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 272,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Analogy: you are the model, and your roommate is the tool.**\n\nYou're studying and can't leave your desk. Your roommate is in the kitchen.\n\n- **You can only write notes.** You can't open the fridge. This is the model: it only produces text.\n- **You leave a note in a fixed format.** For example: \"Check the fridge: is there milk?\" The model doesn't run anything itself. It writes a request naming a tool and its inputs.\n- **Your roommate does the action.** They look in the fridge. This is your program running the tool.\n- **They slide the answer back under the door.** \"No milk.\" This is the tool result, added to the conversation.\n- **You read it and decide what next.** You may write another note (\"Then add milk to the shopping list\") or answer. This is the loop.\n\n**Why the tool descriptions matter:** you can only ask for chores you know the roommate can do. The model chooses tools from their written descriptions.\n\n**Where it breaks down:** a real roommate has judgment. Your program only does exactly what the note says.\n\nFor the makerspace assistant, the \"fridge\" is the booking calendar. The model writes \"check calendar: laser cutter, Friday\", your code looks it up, and the result comes back.\n\nQuick check: in this analogy, who actually opens the fridge, you or your roommate?",
+  "ttft_ms": 995,
+  "type": "result",
+  "duration_ms": 12256,
+  "uuid": "1adcd4d4-3b3e-48e2-9abe-d68102b911da",
+  "ttft_stream_ms": 587,
+  "time_to_request_ms": 138,
+  "first_content_frame_ms": 587,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

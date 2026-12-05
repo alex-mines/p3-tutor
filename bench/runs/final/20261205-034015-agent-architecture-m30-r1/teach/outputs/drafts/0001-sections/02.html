@@ -1,0 +1,124 @@
+<section id="s2">
+  <h2>What the model sees: tokens and the context window <span class="section-time">4 min</span></h2>
+
+  <p>Start with the makerspace request: a student asks, "Is the laser cutter free on Friday?" The model can answer only from what it is given on that call. This section defines what "given" means and how much fits.</p>
+
+  <h3>Two terms</h3>
+  <ul>
+    <li><dfn>Token</dfn>: a small chunk of text, either a word or part of one.
+      <ul>
+        <li>"Laser" may be one token; a long word such as "thickness" may be split into two or more.</li>
+        <li>The model reads and writes tokens, not characters or pages.</li>
+      </ul>
+    </li>
+    <li><dfn>Context</dfn>: the set of tokens included when sampling from a language model (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">source</a>).
+      <ul>
+        <li>In plain terms, it is everything the model is given on one call.</li>
+      </ul>
+    </li>
+    <li><dfn>Context window</dfn>: the size limit on that set.
+      <ul>
+        <li>Limits are up to 1M tokens on some models and 200k on others (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows documentation</a>).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Analogy: packing a backpack</h3>
+  <ul>
+    <li>Treat the window as a backpack for a day on campus.
+      <ul>
+        <li>Only what is in the bag is available in the lecture hall; the rest of your room is not.</li>
+        <li>The bag has a fixed capacity, and every item uses some of it.</li>
+      </ul>
+    </li>
+    <li>For the makerspace request, the model's "bag" holds the following.
+      <ul>
+        <li>The assistant's instructions and the descriptions of its tools.</li>
+        <li>The conversation so far and any tool results, such as a calendar lookup.</li>
+        <li>Room for the reply it is about to write.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>What counts toward the window</h3>
+  <ul>
+    <li>Everything in the request counts: the system prompt, every message (including tool results, images and documents), and the tool definitions (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">source</a>).</li>
+    <li>The output the model generates for the turn counts too, including its extended thinking.
+      <ul>
+        <li>Its own earlier replies count again once they sit in the history.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-labelledby="fig2-title">
+      <title id="fig2-title">One context window drawn as a bar split into instructions, tool descriptions, history, tool results, reply and free space</title>
+      <g stroke="currentColor" stroke-width="1.5" fill="none">
+        <rect x="20" y="40" width="600" height="50" rx="6"/>
+        <line x1="90" y1="40" x2="90" y2="90"/>
+        <line x1="170" y1="40" x2="170" y2="90"/>
+        <line x1="300" y1="40" x2="300" y2="90"/>
+        <line x1="400" y1="40" x2="400" y2="90"/>
+        <line x1="460" y1="40" x2="460" y2="90"/>
+      </g>
+      <rect x="461" y="41" width="158" height="48" rx="5" style="fill: var(--accent-soft)"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="55" y="70">Instr.</text>
+        <text x="130" y="70">Tool desc.</text>
+        <text x="235" y="70">History</text>
+        <text x="350" y="70">Tool results</text>
+        <text x="430" y="70">Reply</text>
+        <text x="540" y="70" style="fill: var(--accent)">Free space</text>
+        <text x="320" y="125">Instructions, tool descriptions, history, tool results and reply all count toward the limit.</text>
+        <text x="320" y="145">Only the free space on the right is still available.</text>
+        <text x="320" y="25">Context window (size limit)</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. One call's context window. The segment sizes are illustrative; what matters is that every filled segment uses capacity.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Consequence: when the filled segments reach the limit, nothing more fits.
+      <ul>
+        <li>The assistant must therefore decide what to keep, which the next sections address.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Sorting rule, then practice</h3>
+  <ul>
+    <li>Ask one question of each item: is it in the request sent on this call?
+      <ul>
+        <li>If yes, it counts, wherever it came from.</li>
+        <li>If it sits in storage and was not sent, it does not count.</li>
+      </ul>
+    </li>
+    <li>Apply it to six items from the makerspace request.
+      <ul>
+        <li>A. The calendar tool's result, "laser cutter free Friday 2-4", now in the conversation.</li>
+        <li>B. The assistant's own reply from two turns ago, still in the history.</li>
+        <li>C. The manual's other 200 pages, stored in a folder and never sent.</li>
+        <li>D. The instructions telling the assistant how to behave.</li>
+        <li>E. The student's saved training note, in a file that has not been loaded.</li>
+        <li>F. The definitions of the tools the assistant can call.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Which pair does not count toward the context window on the next call?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Item B is the model's own earlier reply. Once it is in the history it is sent again and counts.">Items B and E</button></li>
+      <li><button type="button" data-correct="true" data-why="Neither the unsent manual pages nor the unloaded note are part of the request, so neither takes capacity.">Items C and E</button></li>
+      <li><button type="button" data-correct="false" data-why="Item A is a tool result, and tool results are messages in the request, so they count.">Items A and C</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Items A, B, D and F count: a tool result, the model's own earlier reply, the instructions and the tool definitions are all in the request. Items C and E do not count, because they sit in storage and were never given to the model on this call.</p>
+    </details>
+  </div>
+
+  <p>Later lessons cover how tokens affect cost and how the assistant loads only what it needs.</p>
+</section>

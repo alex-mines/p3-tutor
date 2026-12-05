@@ -1,0 +1,64 @@
+  <section id="s3">
+    <h2>Tokens and the context window <span class="section-time">4 min</span></h2>
+
+    <p>This section sets the unit that cost is measured in, so that you can keep each request of the makerspace assistant within the sponsor's budget.</p>
+
+    <h3>Overview</h3>
+    <ul>
+      <li>A <dfn>token</dfn> is a chunk of text that the model reads and writes: a word, part of a word, or a punctuation mark.</li>
+      <li>The <dfn>context window</dfn> is the largest number of tokens the model can handle in one call.</li>
+      <li>Everything in the request counts toward the window. That includes the system prompt, every message, tool results, tool definitions and the output the model writes.</li>
+      <li>Providers bill per token, for input and for output. Cost therefore grows with the number of tokens processed.</li>
+    </ul>
+    <p>The documentation states it directly: "Everything in the request counts toward the context window: the system prompt, every message in <code>messages</code> (including tool results, images, and documents), and your tool definitions. The output Claude generates for the turn, including its extended thinking, counts too." (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+
+    <h3>Sizing tokens</h3>
+    <ul>
+      <li>For English text, one token is roughly 4 characters, or about three quarters of a word. This is an approximation.</li>
+      <li>Exact counts come from a token-counting endpoint (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Token counting</a>). A later lesson covers how to call it.</li>
+      <li>Current large models have windows from 200,000 to 1,000,000 tokens. Window size is rarely the limit for a makerspace manual question; cost and accuracy are.</li>
+    </ul>
+
+    <h3>Example</h3>
+    <p>Suppose you paste a whole textbook chapter into a chat to ask one question about a single formula.</p>
+    <ul>
+      <li>The chapter might be 10,000 words, which is about 13,000 tokens. All of it is input, and you are billed for all of it.</li>
+      <li>The one relevant paragraph is perhaps 200 tokens. The other 12,800 add cost, and they also give the model more irrelevant text to be distracted by.</li>
+      <li>If the conversation continues, the chapter is sent again with every later turn. Cost accumulates per request, not once.</li>
+    </ul>
+    <p>The assistant faces the same problem with machine manuals. Sending a whole manual with every student question is the textbook-chapter mistake at scale.</p>
+
+    <div class="box worked">
+      <span class="label">Worked tally for one assistant request</span>
+      <p>A student asks how to start the laser cutter. Count what the request carries, using illustrative sizes.</p>
+      <ol>
+        <li>System prompt: about 500 tokens, because it is sent with every request.</li>
+        <li>Tool definitions for manual search and booking: about 800 tokens, also sent every time.</li>
+        <li>The student's question: about 30 tokens.</li>
+        <li>Tool result, one manual page: about 2,700 tokens, billed as input once it is returned to the model.</li>
+        <li>The model's answer: about 300 tokens, billed as output.</li>
+      </ol>
+      <p>The total is about 4,330 tokens, and the question is under 1% of it. Cost control therefore means managing the other four lines.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The window only counts what I type." This is tempting because the typed question is the part you see. The window also holds the system prompt, tool definitions, tool results such as a manual page or a calendar lookup, and the reply the model writes. A short question can still produce a very large request.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A manual page for the laser cutter is 2,000 words of English. Which is the best estimate of its token count?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That divides 2,000 words by 4, mixing up characters and words. The rule gives about 0.75 words per token, so the count is far higher.">About 500 tokens, from four characters</button></li>
+        <li><button type="button" data-correct="false" data-why="That assumes exactly one token per word. A token is about three quarters of a word, so a word costs slightly more than one token.">About 2,000 tokens, one for each word</button></li>
+        <li><button type="button" data-correct="true" data-why="One token is about 0.75 words, so 2,000 / 0.75 is roughly 2,700 tokens. It is an estimate; the counting endpoint gives the exact figure.">About 2,700 tokens, from three quarters</button></li>
+        <li><button type="button" data-correct="false" data-why="That assumes four tokens per word, which reverses the rule. Four is the approximate number of characters in a token, not tokens in a word.">About 8,000 tokens, four for each word</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The answer is about 2,700 tokens. Divide the word count by 0.75: 2,000 / 0.75 is about 2,667. Because this page would be input in every request that includes it, it also sets a floor on that request's cost.</p>
+      </details>
+    </div>
+  </section>

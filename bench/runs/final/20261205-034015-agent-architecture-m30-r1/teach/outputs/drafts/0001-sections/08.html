@@ -1,0 +1,98 @@
+  <section id="s8">
+    <h2>Worked example: the makerspace assistant, step by step <span class="section-time">4 min</span></h2>
+    <p>This example applies all three decisions to one request: what to keep in context, what to save, and how to find the manual page. The parts were taught separately (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">retrieval of pieces</a>).</p>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student returns and writes: "Book the laser cutter for Friday. Can it cut 6 mm acrylic?"</p>
+      <ol>
+        <li><strong>Load the saved status note at session start.</strong>
+          <ul>
+            <li>The program reads the note and places it in context before the model's first call.</li>
+            <li>Reason: the model keeps nothing between sessions, and the note says this student is trained on the laser cutter.</li>
+          </ul>
+        </li>
+        <li><strong>Retrieve the manual pieces about cutting acrylic.</strong>
+          <ul>
+            <li>Only the few matching pieces enter context, not the whole manual.</li>
+            <li>Reason: the full manual would fill the window and raise the cost of every later call. How the pieces are matched is covered in a later lesson.</li>
+          </ul>
+        </li>
+        <li><strong>Call the calendar tool.</strong>
+          <ul>
+            <li>The model requests the call; the program runs it and returns Friday's open slots.</li>
+            <li>Reason: availability changes constantly, so it belongs in neither the note nor the manual.</li>
+          </ul>
+        </li>
+        <li><strong>Clear the calendar result once used.</strong>
+          <ul>
+            <li>After the model has chosen a slot, the program removes the full slot list and keeps only the chosen slot.</li>
+            <li>Reason: every later call re-reads the whole context, so a finished result only adds cost.</li>
+          </ul>
+        </li>
+        <li><strong>Book with the booking tool.</strong>
+          <ul>
+            <li>The model requests the booking; the program runs it and returns a short confirmation.</li>
+            <li>Reason: the model decides what to request, but only the program can change the calendar.</li>
+          </ul>
+        </li>
+        <li><strong>Write the updated note.</strong>
+          <ul>
+            <li>The program saves "trained on laser cutter; booked Friday" and discards the chat.</li>
+            <li>Reason: the next session needs the small stable facts, not the conversation.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <table>
+        <thead>
+          <tr><th>After step</th><th>In context</th><th>Saved outside</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Instructions, tool descriptions, status note, request</td><td>Note, manual</td></tr>
+          <tr><td>2</td><td>Step 1 items plus acrylic pieces</td><td>Note, manual</td></tr>
+          <tr><td>3</td><td>Step 2 items plus full slot list</td><td>Note, manual</td></tr>
+          <tr><td>4</td><td>Step 2 items plus chosen slot only</td><td>Note, manual</td></tr>
+          <tr><td>5</td><td>Step 4 items plus booking confirmation</td><td>Note, manual, booking</td></tr>
+          <tr><td>6</td><td>Unchanged; the session ends</td><td>Updated note, manual, booking</td></tr>
+        </tbody>
+      </table>
+      <p>Each call carries only what its step needs. A small model budget depends on that, because cost follows the tokens sent on every call.</p>
+    </div>
+
+    <p><strong>What to notice in the table:</strong></p>
+    <ul>
+      <li>Context grows at steps 2, 3 and 5, and shrinks at step 4.
+        <ul>
+          <li>The peak is step 3, so that is the most expensive call.</li>
+          <li>Clearing at step 4 keeps step 5 cheaper than it would otherwise be.</li>
+        </ul>
+      </li>
+      <li>The saved column never shrinks during the session.
+        <ul>
+          <li>The note, the manual and the booking persist outside context, so clearing context loses nothing that matters.</li>
+          <li>Only step 6 changes what the next session will see.</li>
+        </ul>
+      </li>
+      <li>The program, not the model, runs tools and does all loading and saving.
+        <ul>
+          <li>The model decides which request to make next.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In step 4, why clear the calendar result instead of leaving it for the rest of the session?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Clearing does not save anything across sessions. That is the job of the note in step 6.">It lets the assistant remember the slots next week.</button></li>
+        <li><button type="button" data-correct="false" data-why="The calendar itself still holds the data. Clearing only removes the copy in context.">It deletes the availability from the calendar.</button></li>
+        <li><button type="button" data-correct="true" data-why="Each later call re-reads the whole context, so a result that is no longer needed only adds tokens.">The finished result would be re-read, and paid for, on every later call.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option is correct. The slot list has served its purpose once a slot is chosen, and leaving it in context raises the token count of step 5 and later calls.</p>
+      </details>
+    </div>
+  </section>

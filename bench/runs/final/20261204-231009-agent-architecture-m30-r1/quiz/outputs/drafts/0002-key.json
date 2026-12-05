@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Anthropic defines workflows as systems orchestrated through predefined code paths and agents as systems where the LLM directs its own process and tool use. Picking b shows the belief that the number of model calls separates them; a prompt chain makes several calls and is still a workflow."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code fixes the order of steps (search, then write), so it is a workflow. In a, c and d the model chooses the tools, the order or when to stop, which is the agent pattern."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model only supplies a label, and the code fixes which paths exist and what each label triggers. A model call inside the system does not mean the model owns the control flow; a and c confuse using a model with being in control."
+    },
+    {
+      "id": "q4",
+      "answer": "lower, more predictable cost",
+      "accepted": ["cheaper", "lower cost", "predictable cost", "more predictable cost", "fewer model calls", "fewer calls", "it uses fewer model calls", "predictable and cheaper", "the steps are known so no model calls are spent deciding what to do next"],
+      "rationale": "When the steps are known in advance, a workflow gives predictability and consistency, and avoids the extra cost and latency that agents trade for flexibility. Any answer that ties the fixed steps to lower or more predictable model cost is correct."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Agents suit open-ended problems where the needed steps cannot be predicted and flexibility is worth the extra cost. b, c and d have the same fixed steps every time, so a workflow (or a single call) is cheaper and more consistent."
+    },
+    {
+      "id": "q6",
+      "answer": 200,
+      "tolerance": 0.5,
+      "rationale": "The agent makes 3 calls per booking (check_calendar, book_slot, confirmation) against the workflow's 2, so 1 extra call per booking, and 200 extra over 200 bookings. An answer of 600 or 400 counts the agent's or the workflow's total calls rather than the difference."
+    }
+  ]
+}

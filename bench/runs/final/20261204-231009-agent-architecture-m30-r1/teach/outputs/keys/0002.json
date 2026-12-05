@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between sessions; only text the program stores and sends again is available. Picking a, c or d shows the belief that the model remembers or learns from a chat by itself."
+    },
+    {
+      "id": "q2",
+      "answer": 3840,
+      "tolerance": 0,
+      "rationale": "Call 1 input = 900 + 50 = 950. Call 2 input = 950 + 30 + 400 = 1,380. Call 3 input = 1,380 + 30 + 100 = 1,510. Total = 950 + 1,380 + 1,510 = 3,840. An answer of 1,510 counts only the last call; 2,380 or similar leaves out the re-sent history."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The whole manual would be re-sent on every call, so token cost grows with each call and a crowded window can reduce recall. Option a is false because the manual fits; b and d misdescribe how the model works."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Availability changes in the booking calendar, so a saved copy would go stale; the assistant should check it live with a tool. The other items are small, durable facts about the student that belong in notes."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The model keeps nothing between calls and sees only what the program sends, so an item left out is invisible to it. The notes hold student facts, not loop history."
+    }
+  ]
+}

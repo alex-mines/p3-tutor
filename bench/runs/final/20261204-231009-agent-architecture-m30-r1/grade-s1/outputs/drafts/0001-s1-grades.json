@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. You identified the loop structure, not a prompt or model-size change, as what defines an agent. Next idea to link: a loop needs a stopping condition (see q3)."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. This assumes the model reaches into the booking system itself. Hint: the model only produces text. Ask what the program around it must receive in order to know which tool to run, and with which arguments."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. A step limit is the right safeguard because more context or stronger wording does not change a loop that repeats itself. In the assistant, also have it report what it tried when the limit is hit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. Your answer says the model runs the 3 tools itself, which is the same error as in q2. Hint: who executes a tool, and what does the model do after each result arrives? Count the times the model receives input and produces output."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. The 'what' is correct: the result goes back to the model. The 'why' is missing. Hint: what can the model do with that result that it could not do before, and what happens next in the loop?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10. The first part is correct: the model is given tool names and descriptions and picks the best fit. The added claim is wrong: the model does not remember earlier choices across sessions on its own. Hint: what does it have available in a new session unless the program supplies it?"
+    }
+  ],
+  "summary": "You have the loop structure and the stopping condition down (q1, q3), and you know the model chooses tools from descriptions. The idea to fix is who does what: the model outputs requests and the program runs the tools (q2, q4); also, memory between sessions is not automatic (q6). Next step: redraw the laser cutter request as a two-column trace, model output on one side and program action on the other, then count the model calls again. Also state the why when you describe the result being returned."
+}

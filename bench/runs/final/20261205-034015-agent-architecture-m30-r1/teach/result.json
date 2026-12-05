@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 871294,
+  "stop_reason": "end_turn",
+  "session_id": "5cb8304e-bac4-4328-a9cc-f51e373ec8e3",
+  "total_cost_usd": 3.41412629,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3246,
+    "cache_read_input_tokens": 388472,
+    "output_tokens": 209,
+    "output_tokens_details": {
+      "thinking_tokens": 69
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3246,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 85,
+        "cache_read_input_tokens": 195728,
+        "cache_creation_input_tokens": 262,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 262
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 256,
+      "outputTokens": 138595,
+      "cacheReadInputTokens": 5291107,
+      "cacheCreationInputTokens": 473125,
+      "webSearchRequests": 0,
+      "costUSD": 3.3708272000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 17634,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56608,
+      "outputTokens": 11290,
+      "cacheReadInputTokens": 4904,
+      "cacheCreationInputTokens": 15554,
+      "webSearchRequests": 3,
+      "costUSD": 0.043299090000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5750,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 16,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 12
+    },
+    "started_in_background": 11,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 16,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "section-writer": 10,
+      "lesson-facts-reviewer": 1,
+      "lesson-alignment-reviewer": 1,
+      "lesson-pedagogy-reviewer": 1,
+      "lesson-quality-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Nothing is left to continue, so I've stopped the loop. Lesson 0001, quiz 0002 and its key, the review record and `RESOURCES.md` are all written. The only open item is the unused `drafts/assemble.py`, which you can delete.",
+  "ttft_ms": 1234,
+  "type": "result",
+  "duration_ms": 2330,
+  "uuid": "d8889f04-ddf8-46c6-ad72-53482b8a66c6",
+  "ttft_stream_ms": 571,
+  "time_to_request_ms": 22,
+  "first_content_frame_ms": 571,
+  "queued_turn_count": 0,
+  "result_index": 11
+}

@@ -1,0 +1,113 @@
+<section id="s6">
+  <h2>Finding the right page in a long manual: retrieval <span class="section-time">4 min</span></h2>
+
+  <p>The assistant must answer from machine manuals that run to hundreds of pages. This section covers how it finds the right page.</p>
+
+  <h3>Why not load the whole manual</h3>
+  <ul>
+    <li>A full manual may not fit in the context window, and it would be re-sent on every step of the loop.
+      <ul>
+        <li>More tokens in means more cost per request.</li>
+      </ul>
+    </li>
+    <li>Even when it fits, a crowded context lowers recall, so the model is less likely to use the one relevant line.</li>
+    <li>The alternative is <dfn>just-in-time loading</dfn>: keep a cheap pointer to the material and load it only when a step needs it (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+  </ul>
+
+  <h3>The pattern</h3>
+  <ul>
+    <li>Split the manual in advance into <dfn>chunks</dfn>, which are pieces of a few paragraphs each.</li>
+    <li>When a question arrives, look up the few chunks that match it.</li>
+    <li>Put only those chunks in context, next to the question.
+      <ul>
+        <li>This is <dfn>retrieval</dfn>. A later lesson covers how the lookup is built.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig6-title">
+      <title id="fig6-title">A manual is split into pieces; a question selects a few pieces; only the chosen pieces go into the context.</title>
+      <defs>
+        <marker id="fig6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="20" y="20" width="120" height="70" rx="8"/>
+        <rect x="180" y="20" width="120" height="70" rx="8"/>
+        <rect x="340" y="20" width="120" height="70" rx="8" style="stroke: var(--accent)"/>
+        <rect x="500" y="20" width="120" height="70" rx="8"/>
+        <rect x="340" y="140" width="120" height="55" rx="8"/>
+        <line x1="140" y1="55" x2="176" y2="55" marker-end="url(#fig6-arrow)"/>
+        <line x1="300" y1="55" x2="336" y2="55" marker-end="url(#fig6-arrow)"/>
+        <line x1="460" y1="55" x2="496" y2="55" marker-end="url(#fig6-arrow)"/>
+        <line x1="400" y1="140" x2="400" y2="94" marker-end="url(#fig6-arrow)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="80" y="62">Manual</text>
+        <text x="240" y="62">Pieces</text>
+        <text x="400" y="52" style="fill: var(--accent)">Chosen</text>
+        <text x="400" y="74" style="fill: var(--accent)">pieces</text>
+        <text x="560" y="62">Context</text>
+        <text x="400" y="174">Question</text>
+      </g>
+    </svg>
+    <figcaption>Figure 6. The question picks a few pieces from the many; only those reach the context.</figcaption>
+  </figure>
+
+  <h3>Example: a hiking-gear manual</h3>
+  <ul>
+    <li>A tent manual has a page on wind limits and another on packing size.
+      <ul>
+        <li>Asked "how much wind can it take?", you open the wind page and ignore the rest.</li>
+      </ul>
+    </li>
+    <li>The assistant does the same with the laser cutter manual: it loads the chunk on cutting acrylic, not all 300 pages.</li>
+  </ul>
+
+  <h3>Walk-through: the laser cutter manual</h3>
+  <ol>
+    <li>The student asks, "Can I cut 6 mm acrylic on the laser cutter?"</li>
+    <li>The lookup returns three chunks: cutting acrylic, lens cleaning and the ventilation checklist.</li>
+    <li>Only those three enter the context, a few hundred tokens instead of the whole manual.</li>
+    <li>The model reads the acrylic chunk, finds the limit and answers; the other pages never cost a token.</li>
+  </ol>
+  <ul>
+    <li>The lookup returns a few chunks, not one, so a weak match still takes space and can distract the model.</li>
+    <li>Keep the number of chunks small and the labels clear.</li>
+  </ul>
+
+  <h3>Where retrieval fails</h3>
+  <ul>
+    <li>Retrieval can miss the right chunk, and then the model answers without it or guesses.</li>
+    <li>A chunk with no label is easy to miss.
+      <ul>
+        <li>"The limit is 5 mm." names no machine and no material, so a question about the laser cutter has nothing to match.</li>
+      </ul>
+    </li>
+    <li>The fix is a one-sentence note on where each chunk came from, added to the chunk before it is stored.
+      <ul>
+        <li>Example: "From the laser cutter manual, section on cutting acrylic. The limit is 5 mm."</li>
+        <li>Anthropic calls this technique Contextual Retrieval (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>A student asks the assistant, "What is the max thickness?" The manual chunk that answers it is "The limit is 5 mm." The assistant fails to find it. Explain why, and say what you would add and where.</p>
+    <details>
+      <summary>Show a hint</summary>
+      <p>Compare what the question names with what the chunk names. Ask what each one says about the machine.</p>
+    </details>
+    <details>
+      <summary>Show the answer</summary>
+      <ul>
+        <li>The question names no machine or material, and the chunk names none either, so nothing links them to the laser cutter.</li>
+        <li>Add a source note to the chunk: "From the laser cutter manual, section on cutting acrylic."</li>
+        <li>Also let the assistant ask which machine and material the student means before it searches.</li>
+      </ul>
+    </details>
+  </div>
+</section>

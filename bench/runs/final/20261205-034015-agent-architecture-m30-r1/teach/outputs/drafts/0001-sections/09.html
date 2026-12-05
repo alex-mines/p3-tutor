@@ -1,0 +1,80 @@
+<section id="s9">
+  <h2>Your turn: open examples <span class="section-time">3 min</span></h2>
+  <ul>
+    <li>Apply the four moves from the worked example to new assistants.
+      <ul>
+        <li>Context counts everything: instructions, history, tool results and the reply.</li>
+        <li>Clear old tool results once used.</li>
+        <li>Save small, stable facts to notes.</li>
+        <li>Retrieve just the pieces a step needs.</li>
+      </ul>
+    </li>
+    <li>Procedure for each task:
+      <ul>
+        <li>Attempt it on paper first.</li>
+        <li>Paste your answer into the chat. I will rate it 1-10 and give hints, not answers, unless you ask for the answer.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Task A: half done</span>
+    <p>A laundry-and-chores helper reminds a household what to do each week. Steps given: (1) load the saved household note; (2) ... Fill in the missing steps. For each, state what stays in context, what is saved, and what is retrieved.</p>
+    <details>
+      <summary>Hint 1</summary>
+      <p>Which facts about the household are small and stable, and which are one-off lookups?</p>
+    </details>
+    <details>
+      <summary>Hint 2</summary>
+      <p>After the helper reads the washing machine's long manual page, does it need that page in the next step?</p>
+    </details>
+    <details>
+      <summary>Hint 3</summary>
+      <p>The last step should write to storage outside the context. What would the next session need to know?</p>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <ul>
+        <li>(2) Retrieve only the manual section for the requested cycle, not the whole manual.</li>
+        <li>(3) Call the chore-calendar tool, then clear its result once the step is done.</li>
+        <li>(4) Write the updated note: who did which chore, and the detergent preference.</li>
+        <li>Not saved: the full conversation.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Task B: open</span>
+    <p>A hiking trip-planning assistant must remember each person's gear list across trips and read a long trail guide. Specify what is in context, what is saved, what is retrieved and what is cleared.</p>
+    <details>
+      <summary>Hint 1</summary>
+      <p>A gear list must survive the end of a session. Where does it live, and who writes it?</p>
+    </details>
+    <details>
+      <summary>Hint 2</summary>
+      <p>The trail guide is too long to load whole. How does the assistant get only the stretch the hikers ask about?</p>
+    </details>
+    <details>
+      <summary>Hint 3</summary>
+      <p>A weather lookup answered a question two steps ago. Should it still be counted?</p>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <ul>
+        <li>Save: one short gear note per person, loaded at the start of each trip.</li>
+        <li>Retrieve: the guide pieces for the chosen route, with a label naming the trail and section.</li>
+        <li>Clear: the weather result after it is used.</li>
+        <li>In context at any moment: instructions, the loaded notes, the retrieved pieces and the current question.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Task C: optional</span>
+    <p>Design a helper for your own CS course, using its syllabus and deadlines. State what is saved, what is retrieved and what is cleared, with one reason for each.</p>
+    <details>
+      <summary>Hint</summary>
+      <p>Compare it with the makerspace assistant: the syllabus is a long document, and a student's progress is a small, changing fact.</p>
+    </details>
+  </div>
+</section>

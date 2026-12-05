@@ -1,0 +1,98 @@
+  <section id="s5">
+    <h2>What to save between sessions: notes as memory <span class="section-time">3 min</span></h2>
+
+    <p>A student who certified on the laser cutter last week returns today. The assistant must know that without asking again.</p>
+
+    <h3>The problem</h3>
+    <ul>
+      <li>The model keeps nothing between calls or sessions.
+        <ul>
+          <li>Each new session starts with an empty context.</li>
+          <li>Whatever must persist has to live outside the context.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The pattern: notes outside the context</h3>
+    <ul>
+      <li><dfn>Structured note-taking</dfn> means the agent regularly writes notes to storage outside the context window.
+        <ul>
+          <li>These notes are pulled back into the context at later times.</li>
+          <li>Anthropic's examples are a to-do list, or an agent that maintains a <code>NOTES.md</code> file (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</li>
+        </ul>
+      </li>
+      <li>Analogy: a camping trip log.
+        <ul>
+          <li>You do not remember every trip, so you write down the site, the gear that failed and the water source.</li>
+          <li>Next trip, you read the log first.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Example: a training-status note</h3>
+    <pre><code>laser cutter: certified 2026-10-02
+3D printer: not trained</code></pre>
+    <ul>
+      <li>At the start of the next visit, the note is loaded into the context.
+        <ul>
+          <li>The assistant can then book the laser cutter and offer training for the 3D printer.</li>
+          <li>The student never has to repeat the status, and the note costs only a few tokens.</li>
+        </ul>
+      </li>
+      <li>Save small, stable facts, not whole chats.
+        <ul>
+          <li>A full chat is long, so it spends context on every later visit.</li>
+          <li>Short-lived results, such as one calendar lookup, are stale by next week.</li>
+        </ul>
+      </li>
+      <li>Update the note when a fact changes.
+        <ul>
+          <li>After the student completes 3D printer training, the second line is rewritten.</li>
+          <li>A stale note is worse than none, because the assistant will trust it.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Who does what</h3>
+    <ul>
+      <li>The model decides what is worth noting.</li>
+      <li>The program does the saving and loading, through a tool or a startup step.
+        <ul>
+          <li>The model cannot write to disk by itself.</li>
+          <li>A later lesson covers how to build this.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1</span>
+      <p>Which fact should the assistant save for the student's next visit?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A full chat is long and mostly irrelevant later. It would crowd the next context.">The complete chat text from today</button></li>
+        <li><button type="button" data-correct="false" data-why="Weather is short-lived and has no use on the next visit.">Today's weather at the makerspace</button></li>
+        <li><button type="button" data-correct="true" data-why="A certification is small and stable, and it changes what the assistant may book.">The student's laser cutter certification</button></li>
+        <li><button type="button" data-correct="false" data-why="A calendar result goes stale within days. The assistant should look it up again.">Last week's calendar lookup result</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The certification. It is small and stable, and it affects later decisions. The other three are long, short-lived or stale.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2</span>
+      <p>Who writes and reloads the training-status note?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="The model chooses the content. The program performs the storage and the loading.">The model chooses content; the program stores it</button></li>
+        <li><button type="button" data-correct="false" data-why="The model has no memory between sessions, so it cannot retain the note itself.">The model remembers it with no program</button></li>
+        <li><button type="button" data-correct="false" data-why="That puts the burden on the student and defeats the purpose.">The student retypes it at every visit</button></li>
+        <li><button type="button" data-correct="false" data-why="Hand-written notes do not scale, and the model can draft them.">Staff write every note by hand</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The model decides what to note, and the program saves and loads it through a tool or startup step.</p>
+      </details>
+    </div>
+  </section>

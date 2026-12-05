@@ -1,0 +1,13 @@
+<section id="s7">
+  <h2>Two common mix-ups <span class="section-time">1 min</span></h2>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>"A bigger window means the assistant remembers the student next week."</strong> This is tempting because chat apps appear to remember. However, the window (up to 1M tokens, depending on the model) limits what one call can hold, not how long anything lasts (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>). A new session starts with an empty context unless something was saved and loaded. Memory across weeks therefore comes from saving, never from window size.</p>
+  </div>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>"A fuller context always gives better answers."</strong> More material feels safer, but recall gets worse as tokens grow, an effect called <dfn>context rot</dfn> (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">effective context engineering</a>). A crowded window can bury the one fact the task needs. Keep in context only what the current task needs, and save the rest to load when it is relevant.</p>
+  </div>
+</section>

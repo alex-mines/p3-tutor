@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 835870,
+  "stop_reason": "end_turn",
+  "session_id": "34c82ffc-a750-4013-bc85-e79b973071e2",
+  "total_cost_usd": 3.3301100050000003,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 46422,
+    "cache_read_input_tokens": 891958,
+    "output_tokens": 26753,
+    "output_tokens_details": {
+      "thinking_tokens": 2036
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 46422,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 802,
+        "cache_read_input_tokens": 175018,
+        "cache_creation_input_tokens": 1601,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1601
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 262,
+      "outputTokens": 124541,
+      "cacheReadInputTokens": 5582814,
+      "cacheCreationInputTokens": 492226,
+      "webSearchRequests": 0,
+      "costUSD": 3.2781659000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15048,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 107805,
+      "outputTokens": 15133,
+      "cacheReadInputTokens": 12448,
+      "cacheCreationInputTokens": 27781,
+      "webSearchRequests": 3,
+      "costUSD": 0.051944105000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7882,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx9unq6l-17ec8df3"
+  },
+  "subagent_stats": {
+    "spawned": 18,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 18
+    },
+    "started_in_background": 15,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 18,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-planner": 1,
+      "section-writer": 10,
+      "lesson-facts-reviewer": 1,
+      "lesson-alignment-reviewer": 1,
+      "lesson-pedagogy-reviewer": 1,
+      "lesson-quality-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson, quiz and review record are written. I'm sending you the summary now.\n\n**Lesson:** `lessons/0001-context-and-memory.html`. It is 30 minutes and covers objective O3, with the reviewers' fixes applied. The learning records show no evidence from you yet, so I wrote no new records and left `NOTES.md` unchanged.\n\n- **Warm-up:** a recall of the agent loop and of who runs the tools.\n- **Overview:** three memory layers, which are the context window, saved notes and retrieval. A figure maps them to the makerspace assistant.\n- **Tokens and the window:** what counts toward the window and why it drives cost per request.\n- **What the loop re-sends:** each model call carries the whole history. A token table and figure show the input growing across three calls.\n- **Keeping the window useful:** context rot, clearing old tool results, and compaction.\n- **Notes between sessions:** a per-student training record, what to save and what to leave out.\n- **Retrieval:** sending a whole manual versus fetching only the relevant chunks.\n- **Worked example:** one student visit, with token arithmetic checked against an example budget.\n- **Practice:** three tasks with hints, and a summary.\n\nAll token counts in the examples are illustrative, not measured.\n\n**Other files:**\n- **Quiz:** `quizzes/0002.json` has five fresh items and its key is `keys/0002.json`. It is ready when you want it.\n- **Review record:** `review-records/0001-teach.md` lists each reviewer's findings and what I changed. Three of the changes are things to know when you read the lesson.\n  - **Token estimate:** the \"about 4 characters per token\" figure is labelled a rule of thumb, not a documented figure.\n  - **Caching caveat:** prompt caching makes repeated prefixes cheaper, but they still fill the window.\n  - **Plan fix:** the planner's section times added up to 29 minutes, so I corrected them to 30.\n- **Sources:** `RESOURCES.md` now lists the three primary sources.\n- **Cheat sheet:** I did not write one for this lesson.\n\nAsk me anything about the lesson in the chat. One question for you: should I add a community to `RESOURCES.md`? For now the lesson points you to the makerspace staff and your design-team instructor for testing the plan.",
+  "ttft_ms": 1210,
+  "type": "result",
+  "duration_ms": 137221,
+  "uuid": "c1ddf069-ba45-4241-b492-ebb3d34f03be",
+  "ttft_stream_ms": 531,
+  "time_to_request_ms": 20,
+  "first_content_frame_ms": 531,
+  "queued_turn_count": 0,
+  "result_index": 12
+}

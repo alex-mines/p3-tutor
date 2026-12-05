@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the defining feature is the loop of choose action, run it, feed the result back. Prompt length and model size change what a single call can do, not the system's structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the model emits a structured request (tool name plus arguments), and the surrounding program executes it. Keep this boundary in mind when you design the tool interface."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 2/10. The scenario states that the same edit and the same failing test have repeated 40 times. Ask what new information more steps would add, and what the loop needs in order to end when progress has stalled.\n- Analogy: scrubbing the same stain on the same spot 40 times does not remove it; something outside the scrubbing has to call a halt."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10. Your count and your breakdown of the calls are right. Your explanation of who runs the tools is off: compare it with your own q2 answer and ask which component executes each tool."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10. Correct: the result goes back in as the model's next input, and the model uses it to decide its next step. To make it complete, ask what the program must do next so that the model actually sees that result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10. The name is one piece of what the model sees, but your answer covers only the identifier. Consider two tools named check_calendar and check_training_record: what other text supplied with each tool would let the model choose between them?"
+    }
+  ],
+  "summary": "Rating: 7/10.\n- Solid: the loop structure (q1) and the model-requests, program-executes split (q2, q5).\n- Fix 1: your q4 reasoning slipped on who runs the tools; reread your own q2 answer.\n- Fix 2: a loop needs a stopping condition even when the context is not full (q3).\n- Fix 3: the model chooses tools from more than their names (q6).\n- Next step: write a two-sentence description for check_calendar that lets the model tell it apart from check_training_record."
+}

@@ -1,0 +1,48 @@
+  <section id="s8">
+    <h2>Worked example: one student visit <span class="section-time">3 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Priya, already trained on the laser cutter, asks: "Can I book the laser cutter Friday at 2 pm, and how do I change the lens?" The tools are <code>search_manual</code>, <code>check_calendar</code>, <code>book_slot</code> and <code>save_note</code>. All token counts are illustrative, not measured.</p>
+      <ol>
+        <li>Start: system prompt and tool definitions (1,200) plus Priya's loaded notes (150) plus her question (40). Call 1 reads 1,390 tokens and writes a 40-token <code>search_manual</code> call. Reason: the notes are loaded first, so the model sees her training without asking.</li>
+        <li>Call 2 re-sends everything (1,390), adds its own call (40) and the retrieved manual chunks (1,200): 2,630 in, a <code>check_calendar</code> call out.</li>
+        <li>Call 3 adds the call (40) and the calendar result (600): 3,270 in, a <code>book_slot</code> call out.</li>
+        <li>Call 4 adds the call (40) and the confirmation (60): 3,370 in, a <code>save_note</code> call out.</li>
+        <li>Call 5 adds the call (40) and the saved result (30): 3,440 in, and the 150-token final answer. Reason: each call re-reads the whole history, so input grows at every step.</li>
+      </ol>
+      <table>
+        <tr><th>Call</th><th>Input</th><th>Output</th></tr>
+        <tr><td>1</td><td>1,390</td><td>40</td></tr>
+        <tr><td>2</td><td>2,630</td><td>40</td></tr>
+        <tr><td>3</td><td>3,270</td><td>40</td></tr>
+        <tr><td>4</td><td>3,370</td><td>40</td></tr>
+        <tr><td>5</td><td>3,440</td><td>150</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>14,100</strong></td><td><strong>310</strong></td></tr>
+      </table>
+      <p>The request costs 14,100 + 310 = 14,410 tokens.</p>
+    </div>
+
+    <h3>The three decisions, made together</h3>
+    <ul>
+      <li>Notes: 150 tokens loaded first confirm the training, so the assistant does not ask again.</li>
+      <li>Retrieval: 1,200 tokens of chunks answer the lens question, instead of a whole manual in context.</li>
+      <li>Clearing: the 600-token calendar result first appears in call 3's input and is needed only to book. Dropped from calls 4 and 5, they read 2,770 and 2,840. Input falls by 2 &times; 600 = 1,200, from 14,100 to 12,900.</li>
+    </ul>
+    <p>Against a hypothetical team budget of 20,000 tokens per request, the visit uses 14,410 (72%). With clearing it uses 12,900 + 310 = 13,210 (66%), leaving 6,790 tokens of headroom instead of 5,590.</p>
+    <p>The saved note records the Friday 2 pm booking and that the lens topic was covered. Reason: the next session can then start from the booking and the lens topic, not from scratch. A later lesson covers how notes are written and stored.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>From which calls could the 600-token calendar result be dropped?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Call 2 comes before the result exists, and call 3 still needs it to choose the slot to book.">Calls 2 to 5</button></li>
+        <li><button type="button" data-correct="false" data-why="Call 3 reads the result to book the slot, so it must stay in call 3.">Calls 3 to 5</button></li>
+        <li><button type="button" data-correct="true" data-why="The result first appears in call 3 and is needed there. After the booking, calls 4 and 5 can omit it.">Calls 4 and 5</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Calls 4 and 5 only. The result appears first in call 3's input, where the booking needs it; after the booking is confirmed it is dead weight.</p>
+      </details>
+    </div>
+  </section>

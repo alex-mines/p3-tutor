@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells the makerspace assistant she prefers morning slots, then closes the chat. The next day she opens a new session. The program saved no notes. What can the model use from the earlier chat?",
+      "options": [
+        {"id": "a", "text": "The whole chat, because the model keeps recent sessions for a day"},
+        {"id": "b", "text": "Nothing, unless the program stored it and sends it again"},
+        {"id": "c", "text": "A short summary that the model writes by itself at the end"},
+        {"id": "d", "text": "Only her stated preference, because it is a short fact"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant makes 3 model calls to answer one request. The system prompt plus tool definitions are 900 tokens and the question is 50 tokens. Call 1 outputs a 30-token tool call, and its tool result is 400 tokens. Call 2 outputs a 30-token tool call, and its tool result is 100 tokens. Call 3 writes the final answer. Each call is sent the full history so far. What is the total number of input tokens across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The 3D printer manual is 120,000 tokens, which fits in the model's window. A student asks four unrelated questions in one session. Which is the strongest reason to retrieve a few chunks per question instead of putting the whole manual in the prompt?",
+      "options": [
+        {"id": "a", "text": "The manual is too large to fit inside any model's window"},
+        {"id": "b", "text": "The model forgets the manual after answering the first question"},
+        {"id": "c", "text": "Each call re-sends the manual, so cost grows and recall may drop"},
+        {"id": "d", "text": "Retrieval lets the model learn the manual permanently in training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team is deciding what the assistant should look up with a tool at the moment it is needed, instead of saving in its notes about a student. Which item fits that description?",
+      "options": [
+        {"id": "a", "text": "Whether the lathe is free tomorrow at 3 pm"},
+        {"id": "b", "text": "The date a student passed the lathe safety class"},
+        {"id": "c", "text": "The student's preferred machine for most projects"},
+        {"id": "d", "text": "The student's training status on the CNC router"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A developer changes the program so that, on call 4 of a loop, it leaves out the tool call and tool result from call 2 when building the input. What happens?",
+      "options": [
+        {"id": "a", "text": "The model still recalls them from its earlier calls in the loop"},
+        {"id": "b", "text": "The model asks the program to send the missing items again"},
+        {"id": "c", "text": "The model recovers them from the notes saved for the student"},
+        {"id": "d", "text": "The model has no record that the call 2 step ever happened"}
+      ]
+    }
+  ]
+}

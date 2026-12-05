@@ -1,0 +1,67 @@
+<section id="s6">
+  <h2>Memory between sessions: notes <span class="section-time">3 min</span></h2>
+
+  <p>Decision: what the assistant saves between sessions.</p>
+
+  <h3>Why notes are needed</h3>
+  <ul>
+    <li>The context window exists for one conversation only. When the session ends, the model keeps nothing.</li>
+    <li>A model's training does not change from chatting, so nothing a student says is learned permanently.</li>
+    <li>Anything that must survive goes into <dfn>notes</dfn>: stored outside the window, in a file or database.</li>
+  </ul>
+
+  <h3>How notes work</h3>
+  <ul>
+    <li>The program writes the notes to storage during or after a session. At the start of the next session, it reads them back into the context.</li>
+    <li>Anthropic describes this as structured note-taking, where an agent writes notes "persisted to memory outside of the context window" that "get pulled back into the context window at later times" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+    <li>A later lesson covers how the writing and reading are built.</li>
+  </ul>
+
+  <h3>Example: one student record</h3>
+<pre><code>{"student": "Priya",
+ "trained": ["laser cutter"],
+ "not_trained": ["3D printer"],
+ "last_visit": "2026-11-20"}</code></pre>
+  <ul>
+    <li>Loaded at session start, this costs a few dozen tokens.</li>
+    <li>The assistant can now decline a 3D printer booking for Priya without asking her to repeat her history.</li>
+  </ul>
+
+  <h3>The record across two visits</h3>
+  <ol>
+    <li>Visit one: staff sign Priya off on the laser cutter, and the sign-off system updates her record.</li>
+    <li>The session ends. The context window is gone, but the record remains in storage.</li>
+    <li>Visit two, nine days later: the program loads the record into a fresh context before Priya types anything.</li>
+    <li>She asks to book the 3D printer. The assistant sees "not_trained" and explains the training step instead of booking.</li>
+  </ol>
+
+  <h3>What to save and what to leave out</h3>
+  <ul>
+    <li>Save durable, small, structured facts the assistant needs again: training status, safety sign-offs, equipment preferences.</li>
+    <li>Leave out whole transcripts. They cost tokens every time they are loaded and clutter the window.</li>
+    <li>Leave out anything that changes in a source of truth elsewhere, such as the booking calendar. Re-check it with the tool.</li>
+  </ul>
+
+  <aside class="note">Design-review suggestion: training status is a safety-relevant record. Let the sign-off system or staff update it, not whatever a student types in chat.</aside>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"The model learns from the chat and remembers me." It is tempting because a good conversation feels continuous. Without saved notes, the next session starts blank, and Priya would be asked about her training again.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Which item belongs in the saved notes for a student?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="true" data-why="A sign-off is small, structured, durable and needed at every visit.">Laser cutter safety sign-off completed on 2026-11-20</button></li>
+      <li><button type="button" data-correct="false" data-why="A full transcript costs tokens at every load and clutters the window.">Full transcript of the last three student conversations</button></li>
+      <li><button type="button" data-correct="false" data-why="Availability changes in the calendar, so it would go stale. Re-check it with the tool.">Open laser cutter booking slots for next Friday afternoon</button></li>
+      <li><button type="button" data-correct="false" data-why="Free-text guesses from chat are unverified and not a safety record.">Student's own claim in chat to be fully trained</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The first option. It is a small, durable fact the assistant needs again. Transcripts are too large, calendar slots live in the booking calendar, and a chat claim is not a verified sign-off.</p>
+    </details>
+  </div>
+</section>

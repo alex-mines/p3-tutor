@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly separates an agent from a workflow?",
+      "options": [
+        {"id": "a", "text": "In an agent, the model chooses the next step and tool; in a workflow, code does"},
+        {"id": "b", "text": "In an agent, code chooses the next step and tool; in a workflow, the model does"},
+        {"id": "c", "text": "An agent calls tools and a workflow never calls any tools at all"},
+        {"id": "d", "text": "An agent uses one model call and a workflow always chains several"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's code makes one model call that labels each student message as \"booking\" or \"manual question\". The code then runs the fixed sequence of calls written for that label, and the model never picks a tool or decides when to stop. How should the team classify this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model decides which branch each message takes"},
+        {"id": "b", "text": "An agent, because it can call more than one tool across a request"},
+        {"id": "c", "text": "Neither, because a labelling call is not an agentic system at all"},
+        {"id": "d", "text": "A workflow, because the code owns the paths and the order of steps"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace task is the strongest candidate for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Answering a question whose answer may be spread across several machine manuals"},
+        {"id": "b", "text": "Booking a slot: check the calendar, create the booking, then send the confirmation"},
+        {"id": "c", "text": "Working out why a student's 3D print failed from their free-text description"},
+        {"id": "d", "text": "Planning a project that needs several machines under changing deadlines"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow makes exactly 2 model calls per request. An agent makes one model call per tool request plus one call for the final answer, and on average it requests 4 tools per request. Counting only model calls, how many more calls does the agent make than the workflow over 100 requests?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At the design review, a reviewer asks why the whole assistant is not a single agent. Which design does your team defend best, given its small model budget?",
+      "options": [
+        {"id": "a", "text": "Make everything one agent, so it can handle any request without extra code"},
+        {"id": "b", "text": "Make everything one workflow, so that no request ever needs an agent"},
+        {"id": "c", "text": "Run booking as a fixed workflow and use an agent only for open-ended manual questions"},
+        {"id": "d", "text": "Run booking as an agent and use a fixed workflow for open-ended manual questions"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, state the condition on a task that makes an agent a better choice than a fixed workflow, despite the agent's higher cost."
+    }
+  ]
+}

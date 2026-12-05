@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. The defining feature is the loop structure, not prompt length, model size or memory."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. This assumes the model reaches into the booking system itself. Consider a Python function you wrote: the model never runs it. What text could the model emit so that your program knows which function to call and with which arguments?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. Repeating the same failing step needs a stopping condition, and extra context or a stronger prompt does not provide one."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10. Your answer has the model running the 3 tools inside one call. Ask which component executes a tool, and what the model needs before it can pick its next step. Then count the calls: one per time the model receives new input."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10. The destination is right: the result goes back to the model. The reason is missing. Ask what the model could not do next if it never saw the result, and what that implies for the loop."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10. The tool list with names and descriptions is correct. The added claim that the model remembers earlier sessions on its own is wrong. Ask where such information would have to come from on a new call, if the program does not supply it."
+    }
+  ],
+  "summary": "Rating: 6/10.\n- What you have down:\n  - The agent loop and the need for a stopping condition (q1, q3).\n  - The model picks tools from their names and descriptions (q6).\n- What to fix:\n  - Who does what: for q2 and q4, decide which steps the model performs and which the program performs.\n  - Memory: ask what the model sees on a fresh call (q6).\n- Next step:\n  - Write the laser-cutter request as a numbered sequence, label each step model or program, and bring it back to check."
+}

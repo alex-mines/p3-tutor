@@ -1,0 +1,103 @@
+  <section id="s4">
+    <h2>What the loop re-sends at every step <span class="section-time">5 min</span></h2>
+    <ul>
+      <li>Each step of the agent loop is a separate model call, and the model keeps nothing between calls.</li>
+      <li>The program around the model re-sends the whole history every time: system prompt, tool definitions, all earlier messages, tool calls and tool results.
+        <ul>
+          <li>The plain reading is that the API is stateless: the caller supplies the history, not the model.</li>
+          <li>The documentation states the pattern: each user message and assistant response accumulates in the context window, previous turns are preserved completely, and each turn's input is all previous conversation history plus the current message (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</li>
+        </ul>
+      </li>
+      <li>Consequence: the context and the input cost of each step grow.</li>
+      <li>This closes the gap in the earlier loop record: the program runs the tools, and the model only asks for them.</li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked example (illustrative numbers)</span>
+      <p>Request: "Book the laser cutter for me on Friday at 2 pm." The system prompt is 800 tokens, the tool definitions 400, the question 30. All token counts here are made up for illustration.</p>
+      <ol>
+        <li>Call 1: the program sends the system prompt, tools and question. Input is 800 + 400 + 30 = 1,230 tokens. The model replies with a <code>check_calendar</code> call of 40 tokens.</li>
+        <li>The program runs the calendar lookup itself and gets a 600-token result.</li>
+        <li>Call 2: the program sends everything so far plus the new items. Input is 1,230 + 40 + 600 = 1,870 tokens. The model replies with a <code>book_slot</code> call of 40 tokens.</li>
+        <li>The program runs the booking and gets a 60-token confirmation.</li>
+        <li>Call 3: input is 1,870 + 40 + 60 = 1,970 tokens. The model writes the final answer, 80 tokens, and the loop stops.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Call</th><th>Input (re-sent history + new item)</th><th>Input tokens</th><th>Model output</th><th>Running input total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>800 + 400 + 30</td><td>1,230</td><td><code>check_calendar</code> call, 40</td><td>1,230</td></tr>
+          <tr><td>2</td><td>1,230 + 40 (call) + 600 (calendar result)</td><td>1,870</td><td><code>book_slot</code> call, 40</td><td>3,100</td></tr>
+          <tr><td>3</td><td>1,870 + 40 (call) + 60 (confirmation)</td><td>1,970</td><td>final answer, 80</td><td>5,070</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Total input across the 3 calls: 1,230 + 1,870 + 1,970 = 5,070 tokens.</li>
+        <li>New information in the whole exchange: 30 + 600 + 60 = 690 tokens.</li>
+        <li>The program pays for the same 1,230-token prefix three times, so a longer loop costs more than the sum of its new facts.</li>
+        <li>Under a small model budget, this growth is the cost to design around: a 10-step loop re-sends the early history 10 times.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Input size of three model calls, shown as stacked bars that grow with each call</title>
+        <g font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+          <text x="10" y="42">Call 1</text>
+          <text x="10" y="92">Call 2</text>
+          <text x="10" y="142">Call 3</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1">
+          <rect x="70" y="25" width="246" height="26" style="fill: var(--code-bg)"/>
+          <rect x="70" y="75" width="246" height="26" style="fill: var(--code-bg)"/>
+          <rect x="316" y="75" width="8" height="26" style="fill: var(--accent)"/>
+          <rect x="324" y="75" width="120" height="26" style="fill: var(--accent-soft)"/>
+          <rect x="70" y="125" width="246" height="26" style="fill: var(--code-bg)"/>
+          <rect x="316" y="125" width="8" height="26" style="fill: var(--accent)"/>
+          <rect x="324" y="125" width="120" height="26" style="fill: var(--accent-soft)"/>
+          <rect x="444" y="125" width="8" height="26" style="fill: var(--accent)"/>
+          <rect x="452" y="125" width="12" height="26" style="fill: var(--accent-soft)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+          <text x="325" y="42">1,230</text>
+          <text x="455" y="92">1,870</text>
+          <text x="475" y="142">1,970</text>
+          <text x="70" y="176">Gray: system prompt, tools, question. Dark: tool call. Light: tool result. 1 px = 5 tokens.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. The gray block is identical in every call, yet it is sent each time; the bars only grow.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers the previous step by itself." This is tempting because the loop feels like one continuous conversation. In fact the model is shown the history again each time. If the program leaves the calendar result out of call 3, the model does not know it exists.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the example, what is in the input of call 3?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Only the newest result would drop the question and the calendar result, so the model could not tell what to book.">Only the 60-token confirmation, because the model already saw the rest.</button></li>
+        <li><button type="button" data-correct="true" data-why="The program re-sends everything, including the earlier tool calls and the calendar result, which gives 1,970 tokens.">Everything before it, including both earlier tool calls and the calendar result.</button></li>
+        <li><button type="button" data-correct="false" data-why="The tool definitions are re-sent with every call; the model keeps nothing, so it needs them again.">The question and the confirmation, because tool definitions are sent once.</button></li>
+        <li><button type="button" data-correct="false" data-why="The model's earlier outputs are part of the history and are re-sent too; leaving them out would hide what it already did.">The system prompt, tools and question, but not its own earlier outputs.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Option 2. Call 3 carries the system prompt (800), tool definitions (400), question (30), the check_calendar call (40), the calendar result (600), the book_slot call (40) and the confirmation (60): 1,970 tokens in total.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Suppose the program drops the 600-token calendar result and its 40-token call from the history before call 3. Compute the new input size of call 3, then state what the model can no longer verify.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Input becomes 1,970 &minus; 600 &minus; 40 = 1,330 tokens, a saving of 640. The model can no longer see that the slot was free, so it cannot confirm that its booking matches the calendar.</p>
+      </details>
+    </div>
+
+    <p>For the makerspace assistant, this is the decision point: whatever stays in the history is paid for at every later step, and whatever the program drops is invisible to the model. A later lesson covers how to build that trimming.</p>
+  </section>

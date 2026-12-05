@@ -1,0 +1,100 @@
+  <section id="s3">
+    <h2>Context grows with every step <span class="section-time">3 min</span></h2>
+
+    <p>Every loop step is a fresh model call, and each call is sent the whole history again.</p>
+    <ul>
+      <li>The context window documentation states that each user message and assistant response accumulates within the context window, and previous turns are preserved completely (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).
+        <ul>
+          <li>Each turn's input contains all previous conversation history plus the current user message.</li>
+          <li>The output becomes part of the input for the next turn.</li>
+        </ul>
+      </li>
+      <li>A tool result is added to the history like any other message, so every later call reads it again.</li>
+    </ul>
+
+    <h3>Why it matters</h3>
+    <ul>
+      <li><dfn>Cost</dfn>, in this lesson, means only this: more tokens sent in means more charge.
+        <ul>
+          <li>A long history makes every later call larger.</li>
+          <li>Prices and caching belong to the next lesson.</li>
+        </ul>
+      </li>
+      <li>The window has a limit.
+        <ul>
+          <li>If the input alone is too large, the API returns an error.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Example: a booking request</h3>
+    <p>The student asks to book the laser cutter. The assistant makes three calls, with invented round token counts.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Three loop steps, each with a longer input bar: 2,000, then 3,600, then 4,100 tokens.</title>
+        <g font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+          <text x="10" y="45">Call 1</text>
+          <text x="10" y="115">Call 2</text>
+          <text x="10" y="185">Call 3</text>
+          <text x="540" y="45">2,000</text>
+          <text x="540" y="115">3,600</text>
+          <text x="540" y="185">4,100</text>
+          <text x="120" y="20" font-size="12">Instructions, tools, question</text>
+          <text x="340" y="90" font-size="12" style="fill: var(--accent)">Manual page (1,500)</text>
+          <text x="400" y="160" font-size="12" style="fill: var(--accent)">Calendar (400)</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="120" y="28" width="200" height="26" fill="none"/>
+          <rect x="120" y="98" width="200" height="26" fill="none"/>
+          <rect x="320" y="98" width="10" height="26" fill="currentColor"/>
+          <rect x="330" y="98" width="150" height="26" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <rect x="120" y="168" width="200" height="26" fill="none"/>
+          <rect x="320" y="168" width="10" height="26" fill="currentColor"/>
+          <rect x="330" y="168" width="150" height="26" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <rect x="480" y="168" width="10" height="26" fill="currentColor"/>
+          <rect x="490" y="168" width="40" height="26" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The input bar lengthens at every call. Solid slivers are the model's own 100-token replies.</figcaption>
+    </figure>
+
+    <ul>
+      <li>Call 1 reads 2,000 tokens and replies with a request to read a manual page (100 tokens).
+        <ul><li>The page comes back as 1,500 tokens.</li></ul>
+      </li>
+      <li>Call 2 reads 2,000 + 100 + 1,500 = 3,600 tokens and replies with a calendar check (100 tokens).
+        <ul><li>The calendar result is 400 tokens.</li></ul>
+      </li>
+      <li>Call 3 reads 3,600 + 100 + 400 = 4,100 tokens and books the slot.</li>
+      <li>Total tokens read: 2,000 + 3,600 + 4,100 = 9,700, although the new content added was only 2,100 tokens.</li>
+    </ul>
+
+    <h3>What this means for the design</h3>
+    <ul>
+      <li>Cost per request depends on the number of calls and on the size of the history at each call.
+        <ul>
+          <li>Each extra tool call re-reads everything before it.</li>
+          <li>A large result, such as a whole manual page, is paid for again on every later call.</li>
+        </ul>
+      </li>
+      <li>A request with many steps can approach the window limit.
+        <ul><li>The next section covers what to drop or summarize.</li></ul>
+      </li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In this booking, which call reads the most tokens, and why?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Call 1 reads the least, because no tool result exists yet.">Call 1, because it holds the instructions</button></li>
+        <li><button type="button" data-correct="false" data-why="The manual page is the largest single result, but call 2 is still shorter than call 3.">Call 2, because it holds the manual page</button></li>
+        <li><button type="button" data-correct="true" data-why="Call 3 re-reads everything from calls 1 and 2 and adds the calendar result.">Call 3, because it re-reads all earlier items</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Call 3 reads 4,100 tokens, the most. The history only grows, so the last call is always the longest.</p>
+      </details>
+    </div>
+  </section>

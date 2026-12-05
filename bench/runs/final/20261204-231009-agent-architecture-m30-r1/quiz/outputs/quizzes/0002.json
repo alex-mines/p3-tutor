@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At a design review, a teammate asks what separates a workflow from an agent in your makerspace assistant. Which answer is correct?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls any tools, while an agent calls tools in order to act"},
+        {"id": "b", "text": "A workflow makes a single model call, while an agent makes several of them"},
+        {"id": "c", "text": "In a workflow the code sets the steps; in an agent the model sets them"},
+        {"id": "d", "text": "A workflow is written as program code, while an agent is only a prompt"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace assistant designs is a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "The model gets three tools and a goal, and picks which tool to call, in what order, and when to stop"},
+        {"id": "b", "text": "The Python code runs the manual search first and then hands the result to the model to write the answer"},
+        {"id": "c", "text": "The model decides after each tool result whether to call another tool, ask the student a question, or answer"},
+        {"id": "d", "text": "The model is given the booking tools and makes its own plan for each request, looping until it judges the job done"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A model call reads each student message and returns the label \"manual\" or \"booking\". Python code then runs a separate pipeline for each label, and the code defines every step of both pipelines. Who owns the control flow of this system?",
+      "options": [
+        {"id": "a", "text": "The model, because its label decides which path the run takes"},
+        {"id": "b", "text": "The student, because their message decides what the run does"},
+        {"id": "c", "text": "The model, because every step of the run involves a model call"},
+        {"id": "d", "text": "The code, because it defines the paths and what each label triggers"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant has two parts: booking equipment time, and helping a student troubleshoot a failed print. Your sponsor's model budget is small. Which one part would you build as a fixed workflow rather than an agent? Answer with the part and a reason in one sentence."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which request is the strongest case for letting the model drive the steps, as an agent, instead of a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a print that fails differently each time, where the useful lookups depend on what each earlier lookup shows"},
+        {"id": "b", "text": "Reading the opening hours from one line of the information page, a lookup that has the same shape every time"},
+        {"id": "c", "text": "Sending a safety reminder before every booked session, a task that has the same few steps for every machine"},
+        {"id": "d", "text": "Listing a machine's free slots for tomorrow, a task that needs one calendar lookup and a formatted reply"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You can build booking as a fixed workflow or as an agent. The workflow makes 2 model calls per booking (one to read the request, one to write the confirmation), and its code runs the calendar and booking tools. The agent makes one model call per step, each requesting exactly one tool or writing the final answer: check_calendar, then book_slot, then the confirmation. Over 200 bookings in a semester, how many more model calls does the agent make than the workflow?",
+      "unit": "model calls"
+    }
+  ]
+}

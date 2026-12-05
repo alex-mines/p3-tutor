@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 14450,
+  "stop_reason": "end_turn",
+  "session_id": "242201d6-3cab-4a67-8207-e5db20ff4899",
+  "total_cost_usd": 0.1324009,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24962,
+    "cache_read_input_tokens": 150489,
+    "output_tokens": 1748,
+    "output_tokens_details": {
+      "thinking_tokens": 208
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24962,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 388,
+        "cache_read_input_tokens": 38950,
+        "cache_creation_input_tokens": 374,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 374
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1748,
+      "cacheReadInputTokens": 150489,
+      "cacheCreationInputTokens": 24962,
+      "webSearchRequests": 0,
+      "costUSD": 0.1324009,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 208,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Rating: 2/10.** The premise is false, and it matters for your design.\n\n**Correction**\n- A language model keeps nothing between calls. It sees only the text sent in that one call.\n- Chatbots seem to remember because the application re-sends the earlier messages each time.\n- Your assistant will not recall last week's conversation unless your program supplies it.\n\n**Why it is tempting**\n- A chat window shows the whole conversation, so it looks like the model holds it.\n- Every call actually starts from a blank slate plus whatever text you send.\n\n**Housework analogy**\n- A model is a housemate with no memory who reads the fridge whiteboard each morning.\n- Without a note on the board, they know nothing about last week.\n- The analogy breaks down because the model also has general knowledge from training, which is separate from your students' data.\n\n**Design consequence**\n- Your program must save what matters, for example a student's training status in a JSON file or database.\n- It must then load the relevant part into the context on the next visit.\n- Choosing what to save and what to reload is one of your mission goals, and it also affects cost.\n\n**Check:** Which two steps must your program do for the assistant to \"remember\" a student's laser cutter training next week?",
+  "ttft_ms": 827,
+  "type": "result",
+  "duration_ms": 15083,
+  "uuid": "1c4284fd-a358-4fcc-b2c4-39ca9085b56a",
+  "ttft_stream_ms": 683,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 683,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

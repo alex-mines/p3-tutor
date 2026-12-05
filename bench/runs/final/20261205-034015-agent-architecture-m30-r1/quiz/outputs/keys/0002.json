@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Control flow is who decides the next step: in a workflow, predefined code paths orchestrate the model and tools; in an agent, the model dynamically directs its own process and tool use. Option b swaps the two; c and d confuse the distinction with tool use or number of calls."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model's label only selects a path, but the program owns the paths and what happens next. Option a is the typical error of treating any model decision as agent control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Booking has known steps in a known order every time, which suits a workflow's predictability and lower cost. In the other tasks each result decides the next step, which is the model-owned control flow of an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 + 1 = 5 calls per request against 2, so 3 more per request, and 3 x 100 = 300. An answer of 500 is the agent's total, 200 is the workflow's total, and 200 is also what forgetting the final-answer call gives (4 - 2 = 2 per request, 100 requests)."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Use a fixed workflow where the steps are known (booking) and an agent loop only where the path cannot be predicted (open-ended manual questions). Option d reverses this; a spends agent cost on booking; b cannot adapt the number of lookups to the question."
+    },
+    {
+      "id": "q6",
+      "answer": "Booking has the same known steps every time, so a fixed workflow is more predictable and cheaper than an agent.",
+      "accepted": [
+        "booking steps are known in advance, so a workflow is cheaper",
+        "the steps are fixed and known, so a workflow is more predictable",
+        "an agent would cost more model calls for no benefit because the booking steps never change",
+        "booking is a well-defined task with a fixed sequence, so a workflow is more reliable and cheaper"
+      ],
+      "rationale": "A full answer says a workflow fits booking and gives a reason: the steps are known and the same each time (predictability), or an agent loop adds model calls, cost and latency for no gain. An answer with no reason, or one that says only 'agents are bad', is partial."
+    }
+  ]
+}

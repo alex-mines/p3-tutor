@@ -1,0 +1,32 @@
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Laundry day is a loop. You check the hamper, run a load, look at the result, and repeat until the hamper is empty.</p>
+    <p>The agent loop from the earlier lesson has the same shape, and today's topic depends on it.</p>
+
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>List, in order, the steps of the agent loop for the request "Is the laser cutter free on Friday?" Write them down before you open the answer.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ol>
+          <li>The model reads the request and asks for an action, such as a calendar lookup for Friday.</li>
+          <li>The program carries the lookup out.</li>
+          <li>The result goes back to the model.</li>
+          <li>The model either asks for another action or writes the final answer, such as "Yes, from 2 to 4 pm."</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>Who actually runs the calendar lookup: the model or something else?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The program around the model runs the tool; the model only requests it in text.</li>
+          <li>Every step is a separate model call, so each call must be given everything the model needs to know.</li>
+          <li>Deciding what goes into each call is today's topic.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

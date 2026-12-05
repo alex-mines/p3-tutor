@@ -1,0 +1,76 @@
+  <section id="s2">
+    <h2>Overview: three kinds of memory <span class="section-time">3 min</span></h2>
+    <p>Think of a kitchen. You keep what you are cooking with on the countertop, staples in the pantry, and bulk supplies at the grocery store. The assistant uses the same three tiers.</p>
+
+    <ul>
+      <li><strong>Layer 1: the context window (the working desk).</strong>
+        <ul>
+          <li>The <dfn>context window</dfn> is all the text a language model can reference when generating a response, including the response itself (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Anthropic docs</a>).</li>
+          <li>It is the set of tokens included when the model is sampled (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic engineering</a>). The next section defines tokens.</li>
+          <li>Kitchen analogy: the countertop. It is cleared when the session ends.</li>
+        </ul>
+      </li>
+      <li><strong>Layer 2: notes saved between sessions (the filing cabinet).</strong>
+        <ul>
+          <li>These are small facts the program writes to storage and reads back at the start of a later session.</li>
+          <li>Kitchen analogy: the pantry. It holds staples that survive from one meal to the next.</li>
+        </ul>
+      </li>
+      <li><strong>Layer 3: retrieval (the library).</strong>
+        <ul>
+          <li>Long manuals stay outside the window. Only the relevant pages are fetched in (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic retrieval write-up</a>).</li>
+          <li>Kitchen analogy: the grocery store. You bring home only what tonight's recipe needs.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Three memory layers: the context window, saved notes and retrieved manual pages</title>
+        <defs>
+          <marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="20" width="600" height="80" rx="8" style="stroke: var(--accent)"/>
+          <rect x="20" y="130" width="600" height="80" rx="8"/>
+          <rect x="20" y="240" width="600" height="80" rx="8"/>
+          <line x1="320" y1="130" x2="320" y2="104" marker-end="url(#fig1-arrow)"/>
+          <line x1="320" y1="240" x2="320" y2="214" marker-end="url(#fig1-arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="55" style="fill: var(--accent)">Context window: the working desk</text>
+          <text x="320" y="82">Everything the model sees in one call</text>
+          <text x="320" y="165">Saved notes: the filing cabinet</text>
+          <text x="320" y="192">Small facts kept between sessions</text>
+          <text x="320" y="275">Retrieval: the library</text>
+          <text x="320" y="302">Manuals outside; relevant pages fetched</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Only the top layer is read by the model. The lower two layers feed it by being loaded in.</figcaption>
+    </figure>
+
+    <p>For the makerspace assistant, the three decisions map directly onto the layers.</p>
+    <ul>
+      <li><strong>Desk:</strong> the current conversation, such as "Can I book the laser cutter Friday?"</li>
+      <li><strong>Filing cabinet:</strong> each student's training status and booking preferences.</li>
+      <li><strong>Library:</strong> the full laser-cutter and lathe manuals.</li>
+      <li>The later sections of this lesson take each decision in turn.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Riley's team wants the assistant to know that student Priya passed the laser-cutter safety class last month, when she visits again next week. Which layer holds it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The window is cleared when the session ends, so it will not survive until next week.">The context window, kept open until her next visit</button></li>
+        <li><button type="button" data-correct="true" data-why="It is a small fact that must outlive the session, so the program saves it and reads it back.">Saved notes, written by the program and read back later</button></li>
+        <li><button type="button" data-correct="false" data-why="Retrieval fetches pages from long manuals. A single student fact is not a manual page.">Retrieval, fetched from the laser-cutter manual each time</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Saved notes. The fact is small and must survive between sessions, which the context window cannot do. It is also not part of a manual, so retrieval does not apply.</p>
+      </details>
+    </div>
+  </section>

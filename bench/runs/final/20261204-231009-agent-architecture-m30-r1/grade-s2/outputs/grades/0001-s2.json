@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct. The defining feature is the loop structure, not the prompt, the model size or memory."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Correct. The model only emits a structured request; the surrounding program executes it.\n- Keep this division of labor in mind for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 1/10.\n- The premise is 40 identical failing steps with the whole history in context. Ask what in the program would change step 41 if nothing else changes.\n- Compare a Python `while True` loop with no `break` and no iteration counter: what happens when the exit condition is never met?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10.\n- The count of 4 is correct, and the one-request-per-call structure is right.\n- Check your claim that the model runs the tools against your own answer to q2. Which component runs each tool, and which is called each time?"
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10.\n- Correct. You gave the what (the result goes back in as the next input) and the why (so the model can decide its next step).\n- To reach 10, say what the program does right after it appends the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10.\n- The name is one real input, but it is only part of what the model sees.\n- Consider a tool named `tool_7`, or two tools with similar names. Like a function's docstring and signature in a CS course, what text would the program send alongside each name so the model could choose correctly?"
+    }
+  ],
+  "summary": "Rating: 7/10 overall.\n- What you have:\n  - The loop structure and the model/program division (q1, q2, q5).\n  - A correct count of model calls (q4).\n- To fix:\n  - Stopping conditions (q3): a loop needs a guard that does not depend on the model succeeding.\n  - Who runs tools (q4): recheck your reasoning against q2.\n  - How the model chooses a tool (q6): the name is not the whole story.\n- Next step: write a description for the check_calendar tool that would let the model choose it correctly, and bring it back for review."
+}

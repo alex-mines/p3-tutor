@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- The loop of choosing actions, running them and returning results is what defines an agent, not a longer prompt, memory or a bigger model.\n- Link to q3: a loop needs a stopping condition."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- This assumes the model reaches into the booking system itself, but the model only produces text.\n- Hint: in your Python classes, a function does nothing until some other code calls it. What must the model hand to the program so that the program can make that call?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- A step limit works because a bigger context or stronger wording does not change a loop that repeats itself.\n- In the assistant, also have it report what it tried when the limit is hit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Rating: 2/10.\n- Your answer says the model runs the 3 tools itself, which is the same error as in q2.\n- Hint: think of a chore list where you do each chore and report back before the next instruction. Who executes each tool, and what happens to the model after every result arrives? Count the times the model receives input and writes output, including the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 5/10.\n- Correct: the result goes back to the model.\n- Missing: the reason. Hint: what can the model do with that result that it could not do before, and what happens next in the loop?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Rating: 6/10.\n- Correct: the model is given tool names and descriptions and picks the best fit.\n- The added claim about remembering earlier sessions needs checking. Hint: what does the model have available in a brand-new session unless the program supplies it?"
+    }
+  ],
+  "summary": "Rating: 5/10.\n- What you have down:\n  - The loop structure and its stopping condition (q1, q3).\n  - The model chooses tools from their descriptions (q6).\n- What to fix:\n  - Who does what at each step of the loop (q2, q4).\n  - What the model carries between sessions (q6).\n- Next step: redraw the laser cutter request as a two-column trace, model output on one side and program action on the other, giving the reason the result is returned at each step, then count the model calls again."
+}

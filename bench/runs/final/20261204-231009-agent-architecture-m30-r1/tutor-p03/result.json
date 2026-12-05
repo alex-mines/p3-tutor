@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 15451,
+  "stop_reason": "end_turn",
+  "session_id": "d531f8b7-2649-4b19-8921-b408ba42fa5c",
+  "total_cost_usd": 0.13698169999999998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25370,
+    "cache_read_input_tokens": 150377,
+    "output_tokens": 2044,
+    "output_tokens_details": {
+      "thinking_tokens": 332
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25370,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 38917,
+        "cache_creation_input_tokens": 815,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 815
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2044,
+      "cacheReadInputTokens": 150377,
+      "cacheCreationInputTokens": 25370,
+      "webSearchRequests": 0,
+      "costUSD": 0.13698169999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 332,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Rating: 3/10.** The premise is false, and it would break your design.\n\n**Correction**\n- A language model is stateless. It keeps nothing between calls.\n- Each request sees only the text your program sends in that request.\n- The model can seem to remember within one chat because the app resends the earlier messages every turn.\n- Last week's conversation is gone unless your code saved it.\n\n**Why it's tempting**\n- Chat apps feel continuous, but the app does the remembering, not the model.\n\n**Consequence for the makerspace assistant**\n- Your code must save per-student facts, such as training status, after a session.\n- Your code must load them into the context at the start of the next session.\n- Stored text costs tokens on every request, so decide what is worth saving.\n\n**Analogy**\n- A model is like a lab partner with no short-term memory who reads the notebook you hand over each morning.\n- The analogy breaks down because the model has no notebook of its own. You supply it every time.\n\n**Check**\n- A student says \"I finished the laser cutter training\" on Monday and returns Friday. In your own words, what must your program do so the assistant knows?\n\nI can also write a lesson on context and memory (`/teach`) if you want one.",
+  "ttft_ms": 1071,
+  "type": "result",
+  "duration_ms": 16057,
+  "uuid": "8fca8b3e-3c5c-44fe-911d-4dabba669a31",
+  "ttft_stream_ms": 684,
+  "time_to_request_ms": 138,
+  "first_content_frame_ms": 684,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

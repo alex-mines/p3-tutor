@@ -1,0 +1,52 @@
+<section id="s7">
+  <h2>Finding the right page in a long manual <span class="section-time">3 min</span></h2>
+
+  <p>Example first: a student asks how to change the coolant on the lathe. The lathe manual is about 60,000 tokens (an illustrative figure), and the answer sits on one or two pages.</p>
+
+  <h3>Option 1: send everything</h3>
+  <ul>
+    <li>Put the whole manual in the prompt. Anthropic states that if a knowledge base is smaller than 200,000 tokens (about 500 pages), you can include all of it in the prompt, with no need for retrieval (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, Contextual Retrieval</a>).</li>
+    <li>It is simple, but every call re-sends it (section 4), and a crowded window degrades the model's attention (section 5).</li>
+    <li>Fitting under the limit is therefore not the same as being affordable.</li>
+    <li>Sending everything stays reasonable when the material is small, the questions are many per session, or the budget is generous.</li>
+  </ul>
+
+  <h3>Option 2: retrieve</h3>
+  <ul>
+    <li><dfn>Retrieval</dfn> means keeping the manuals outside the window, finding the relevant pages first, and putting only those in.</li>
+    <li><dfn>RAG</dfn> (retrieval-augmented generation) is retrieval whose results are added to the prompt so the model answers from them.</li>
+  </ul>
+
+  <h4>How basic RAG works</h4>
+  <ul>
+    <li>Break the manuals into chunks, usually no more than a few hundred tokens each.</li>
+    <li>Convert each chunk into a vector, a list of numbers that encodes its meaning, and store the vectors in a database searched by similarity.</li>
+    <li>At question time, convert the question the same way and add the most similar chunks to the prompt.</li>
+  </ul>
+  <p>For the lathe question, the search returns 3 chunks of about 400 tokens: 1,200 tokens instead of 60,000. The model reads about 2% of the manual, and the other 58,800 tokens are never paid for. A later lesson covers how this is built.</p>
+
+  <aside class="note">Similarity by meaning can miss exact strings such as an error code "TS-999" or a part number. Manuals are full of these, so systems often add exact keyword search (BM25) alongside.</aside>
+
+  <h4>Two ways to trigger retrieval</h4>
+  <ul>
+    <li><strong>Pre-retrieval:</strong> the program fetches pages before the model runs.</li>
+    <li><strong>Just-in-time:</strong> the model calls a <code>search_manual</code> tool and loads pages as needed. Anthropic describes agents that keep lightweight identifiers and use them to load data into context at runtime using tools (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering</a>).</li>
+    <li>The trade-off: runtime exploration is slower than retrieving pre-computed data.</li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The team's manuals total about 150,000 tokens, and each student visit asks one question. Which design is most defensible?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="It fits, which is the tempting part. But a single question would still re-send all 150,000 tokens on every call.">Send everything, because 150,000 tokens fits under the 200,000 limit.</button></li>
+      <li><button type="button" data-correct="false" data-why="Nothing is wrong with the manuals being outside the window, but the model needs some source of pages. Without retrieval it has no manual to answer from.">Send nothing, and let the model answer from what it learned in training.</button></li>
+      <li><button type="button" data-correct="true" data-why="Correct. Retrieval keeps each call small, which matters under a small budget, and one question per visit makes the extra search step cheap.">Retrieve a few relevant chunks, because sending 150,000 tokens on every call costs too much.</button></li>
+      <li><button type="button" data-correct="false" data-why="Summaries lose exact details such as part numbers and settings, and they still occupy the window on every call.">Send one short summary of each manual, because it removes the need for search.</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Retrieve. The manuals fit in the window, but every call would re-send 150,000 tokens, and with one question per visit that cost buys almost nothing. Sending everything would be defensible only if the manuals were small or the budget were large.</p>
+    </details>
+  </div>
+</section>

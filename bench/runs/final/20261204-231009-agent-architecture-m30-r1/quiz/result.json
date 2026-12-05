@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 108489,
+  "stop_reason": "end_turn",
+  "session_id": "9369b44a-1349-455e-be33-7a4a79b8ecd4",
+  "total_cost_usd": 0.34353512999999997,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5997,
+    "cache_read_input_tokens": 93313,
+    "output_tokens": 4100,
+    "output_tokens_details": {
+      "thinking_tokens": 648
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5997,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 359,
+        "cache_read_input_tokens": 47648,
+        "cache_creation_input_tokens": 4014,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4014
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 13338,
+      "cacheReadInputTokens": 260554,
+      "cacheCreationInputTokens": 50042,
+      "webSearchRequests": 0,
+      "costUSD": 0.34053040000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4360,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3054,
+      "cacheReadInputTokens": 2833,
+      "cacheCreationInputTokens": 11592,
+      "webSearchRequests": 0,
+      "costUSD": 0.0030047299999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1621,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx9lkvyf-f2932eb5"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 on O4, six questions, is ready in `quizzes/0002.json`.\n\n- **Coverage:** Questions 1–3 test who owns the control flow, including a routing case. Questions 4–6 test when a fixed workflow is the better choice, including a cost calculation for the makerspace booking.\n- **Format:** Four are multiple choice, one is a short answer and one is numeric.\n- **Source:** There is no lesson on O4 yet, so the quiz is ahead of the lessons. I wrote it from Anthropic's \"Building effective agents\".\n- **Review:** The reviewer found several problems, and I revised both drafts once. Question 2 still has a code-driven correct option that stands out. I left it because a code-driven distractor would be a second valid workflow. The details are in `review-records/0002-quiz.md`.\n- **Misconceptions:** The key maps no wrong options to misconception ids. I couldn't open `keys/0001.json` to see which ids exist, and `NOTES.md` names none.\n\nDo you want a lesson on O4 before you attempt it?",
+  "ttft_ms": 6578,
+  "type": "result",
+  "duration_ms": 26620,
+  "uuid": "0ef5e694-7d76-4fbf-bd6e-9c459545c949",
+  "ttft_stream_ms": 595,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 595,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

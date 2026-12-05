@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace assistant is on step 12 of one conversation, and nothing has been cleared or summarized. What does the model receive as input for the step 12 call?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result and the student's last message"},
+        {"id": "b", "text": "The instructions and the whole history up to that step"},
+        {"id": "c", "text": "Only the instructions and a summary the model wrote"},
+        {"id": "d", "text": "Only the instructions and the student's saved note"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last Tuesday a student told the assistant that their 3D printer training was approved. Today a new session starts, the program loads no saved note, and the model has a very large context window. What does the assistant know about the training?",
+      "options": [
+        {"id": "a", "text": "That it was approved, because the large window kept Tuesday's chat"},
+        {"id": "b", "text": "That it was approved, because the model learned it from the chat"},
+        {"id": "c", "text": "Nothing, because the new session starts with an empty context"},
+        {"id": "d", "text": "Only that some training exists, without knowing which machine"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant makes three model calls in a row. Call 1 reads 1,000 tokens (instructions and question), then asks for a tool (50 tokens). The tool result is 500 tokens. Call 2 reads everything so far, then asks for another tool (50 tokens), whose result is 500 tokens. Call 3 reads everything so far. How many tokens does the model read in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A chunk of the 3D printer manual reads only \"Maximum bed temperature: 60 C.\" A student asks, \"How hot can the 3D printer bed get?\" and the lookup does not return that chunk. Which change to the chunk most directly helps the lookup find it?",
+      "options": [
+        {"id": "a", "text": "Repeat the temperature figure twice inside the chunk"},
+        {"id": "b", "text": "Load the chunk at the start of every conversation"},
+        {"id": "c", "text": "Delete the other chunks so only this one remains"},
+        {"id": "d", "text": "Add a note naming the 3D printer manual and section"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The assistant fetched a full week of calendar bookings and the student has now booked a slot; only the chosen slot is still needed. In one word, should the program keep, drop or summarize the full list?"
+    }
+  ]
+}

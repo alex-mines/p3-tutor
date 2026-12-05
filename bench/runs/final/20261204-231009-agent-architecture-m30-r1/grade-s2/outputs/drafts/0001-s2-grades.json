@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. The defining feature is the loop structure, not the prompt, the model size or memory."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct. The model only emits a structured request; the surrounding program executes it. Keep this division of labor in mind for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 1/10. The premise is that the agent has repeated the same edit and received the same failure 40 times. Ask what, in the program, would change its behavior on step 41 if nothing else changes. Consider what every loop needs in order to terminate."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10. The count of 4 is correct, and the one-request-per-call structure is right. The stated reason is not: the model does not run any tool. Revisit q2 and decide which component executes each tool, and which component is called each time."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10. Correct. You gave both the what (result returned as next input) and the why (to decide the next step). To reach 10, also state that the program calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10. The name is one input, but it is incomplete. Consider a tool with a misleading name, and what else the program supplies to the model about each tool. Identify what that additional information would contain."
+    }
+  ],
+  "summary": "Rating: 7/10 overall. You have the loop structure and the model/program division down (q1, q2, q5). Two items need work. First, stopping conditions: q3 shows a belief that a looping agent will eventually succeed. Second, your q4 reasoning slipped back to the model running tools itself, and q6 relied on the tool name alone. Next step: for a makerspace tool such as check_calendar, write out everything the model would need to see to choose it correctly, and list the stopping conditions your loop would enforce."
+}

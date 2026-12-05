@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 101554,
+  "stop_reason": "end_turn",
+  "session_id": "d4e4a5c6-1b5a-4d62-8e1a-6a7b8f88b39b",
+  "total_cost_usd": 0.33412310000000006,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5696,
+    "cache_read_input_tokens": 91398,
+    "output_tokens": 3505,
+    "output_tokens_details": {
+      "thinking_tokens": 283
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5696,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 337,
+        "cache_read_input_tokens": 46828,
+        "cache_creation_input_tokens": 3438,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3438
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 12282,
+      "cacheReadInputTokens": 332598,
+      "cacheCreationInputTokens": 48532,
+      "webSearchRequests": 0,
+      "costUSD": 0.33131380000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3443,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2706,
+      "cacheReadInputTokens": 2740,
+      "cacheCreationInputTokens": 11428,
+      "webSearchRequests": 0,
+      "costUSD": 0.0028093,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1745,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx9v852j-1ce64381"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: \"Workflows, agents and who owns the control flow\", six items on O4. It's in `quizzes/0002.json`, with its key in `keys/0002.json`.\n\n- **Format:** four multiple-choice items, one numeric item on call counts and cost, and one short item where you argue a design choice.\n- **Mission link:** the items use makerspace scenarios, including booking and open-ended manual questions.\n- **Ahead of the lessons:** no lesson on O4 exists yet, so I based the items on Anthropic's \"Building effective agents\".\n- **Review:** the reviewer found stems and options that gave away answers, a wrong note in the q4 rationale, and no item that asked for an argument. I revised once, and `review-records/0002-quiz.md` has the details.\n- **Not covered:** the key maps no wrong options to misconception ids, because the workspace doesn't name any for O4 yet.\n\nDo you want a lesson on O4 before you take the quiz, or should I give you the quiz now?",
+  "ttft_ms": 2851,
+  "type": "result",
+  "duration_ms": 22023,
+  "uuid": "a2fb6dfa-cd41-4a32-9bcc-53b977de7f52",
+  "ttft_stream_ms": 518,
+  "time_to_request_ms": 18,
+  "first_content_frame_ms": 518,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

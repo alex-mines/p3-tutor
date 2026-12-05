@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each call is sent the instructions plus the full history, because nothing was cleared. An answer of a or c shows the idea that the model carries a private memory of earlier steps, when it only sees what is sent."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The window limits one call, not time, and nothing was saved or loaded, so the new session starts empty. A pick of a shows the belief that a bigger window means memory across sessions."
+    },
+    {
+      "id": "q3",
+      "answer": 4650,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 1,000. Call 2 reads 1,000 + 50 + 500 = 1,550. Call 3 reads 1,550 + 50 + 500 = 2,100. Total 1,000 + 1,550 + 2,100 = 4,650. An answer of 2,100 counts only the last call; 2,100 is the size of the final history, but each earlier call was also paid for."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The chunk names no machine, so a question about the 3D printer has nothing to match; a one-sentence source note fixes that. Repeating the figure or loading the chunk always does not address the missing label."
+    },
+    {
+      "id": "q5",
+      "answer": "drop",
+      "accepted": ["drop it", "drop the list", "drop the full list", "clear", "clear it"],
+      "rationale": "The raw list has served its purpose and only adds tokens to every later call; the chosen slot is kept. Summarize would keep a gist nobody needs, and keep would leave stale tokens in every later call."
+    }
+  ]
+}

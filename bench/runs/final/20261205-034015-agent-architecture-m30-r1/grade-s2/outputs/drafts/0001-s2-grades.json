@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the defining feature is the loop of choose action, run it, feed the result back. Prompt length and model size change what a single call can do, not the system's structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Correct: the model emits a structured request (tool name plus arguments), and the surrounding program executes it. Keep this boundary in mind when you design the tool interface."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Rating: 2/10. The scenario states that the same edit and the same failing test have repeated 40 times. Ask what new information more steps would add, and what an agent loop needs in order to end when progress has stalled. Assuming it will eventually succeed treats the loop as if it had no stopping condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Rating: 6/10. Your count of 4 is correct and your breakdown of the calls is right. The reasoning is off: the model does not run the tools. Check what the model outputs in each call (see your q2 answer) and which component executes the tool. Redo the explanation with that division of labor."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 9/10. Correct on both parts: the result goes back in as the model's next input, and the model uses it to decide its next step. To make it complete, state explicitly that the program calls the model again with it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 4/10. The name is part of what the model sees, but it is not the whole of it. Consider the case of two tools with similar names, such as check_calendar and check_training_record: what else would the model need in order to choose correctly? Think about what the program supplies for each tool."
+    }
+  ],
+  "summary": "Rating: 7/10. You have the loop structure and the model-requests, program-executes split down for q1, q2 and q5. Two things to work on. First, the model never runs tools; your q4 reasoning slipped back to that idea. Second, stopping conditions: revisit why a loop needs a limit even when its context is not full. For q6, rewrite your answer using everything a tool definition gives the model, then compare it with your tool description plans for the makerspace assistant."
+}
