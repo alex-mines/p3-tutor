@@ -1,0 +1,86 @@
+  <section id="practice-worked">
+    <h2>Worked example: tracing one request <span class="section-time">4 min</span></h2>
+    <p>This trace applies all three decisions to one request. Each step resends the whole context, so the cost of a step is the size of everything in context at that moment (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</p>
+    <aside class="note">All token numbers below are invented round numbers for illustration. Real counts depend on the model and the text.</aside>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Request: "Can I book the laser cutter Friday? I did the training last week."</p>
+      <ol>
+        <li><strong>Start.</strong> The context holds the system prompt and tool descriptions (1,500) plus the request (50).
+          <ul>
+            <li>Input for this call: 1,550.</li>
+            <li>The model asks to look up the student's saved notes, because "I did the training" is a claim to verify.</li>
+          </ul>
+        </li>
+        <li><strong>Saved-notes lookup.</strong> The notes return "laser cutter training completed 2 Nov" (150 with the model's request).
+          <ul>
+            <li>Added: 150. Input for this call: 1,700.</li>
+            <li>The model then asks for the laser cutter manual search.</li>
+          </ul>
+        </li>
+        <li><strong>Manual search.</strong> Retrieval returns three manual pages (3,000).
+          <ul>
+            <li>Added: 3,000. Input for this call: 4,700, the peak.</li>
+            <li>The model finds the rule: booking needs completed training. It then asks for the calendar.</li>
+            <li>Trimmed: the raw pages are replaced by a 150-token extract of the rule. Context drops to 1,850 (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">tool result clearing</a>).</li>
+          </ul>
+        </li>
+        <li><strong>Calendar check.</strong> Friday's open slots return (300).
+          <ul>
+            <li>Added: 300. Input for this call: 2,150.</li>
+          </ul>
+        </li>
+        <li><strong>Booking.</strong> The booking tool returns a confirmation (100).
+          <ul>
+            <li>Added: 100. Input for this call: 2,250.</li>
+            <li>The model writes the answer and saves one note: "booked laser cutter, Friday". The note is stored outside the context, so it costs nothing until a later session loads it.</li>
+          </ul>
+        </li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Call</th><th>Input size</th><th>Without trimming</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1,550</td><td>1,550</td></tr>
+          <tr><td>2</td><td>1,700</td><td>1,700</td></tr>
+          <tr><td>3</td><td>4,700</td><td>4,700</td></tr>
+          <tr><td>4</td><td>2,150</td><td>5,000</td></tr>
+          <tr><td>5</td><td>2,250</td><td>5,100</td></tr>
+          <tr><th>Total</th><th>12,350</th><th>18,050</th></tr>
+        </tbody>
+      </table>
+      <p>Trimming the manual pages after the answer was found saves about 5,700 input tokens on this one request.</p>
+      <p><strong>What to notice, by decision:</strong></p>
+      <ul>
+        <li>Keep in context: the system prompt, tool descriptions, training status and the extracted rule.
+          <ul><li>Every later step needs them.</li></ul>
+        </li>
+        <li>Trim: the raw manual pages.
+          <ul><li>They were needed once, to find one rule, and they were the largest item.</li></ul>
+        </li>
+        <li>Save between sessions: the booking note.
+          <ul><li>The next visit can load it (<a href="https://platform.claude.com/en/docs/agents-and-tools/tool-use/memory-tool">memory tool</a>) instead of asking the student again.</li></ul>
+        </li>
+        <li>Find on demand: the manual pages and the calendar.
+          <ul><li>Loading the whole manual up front would make every call as large as the peak.</li></ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The student asks a follow-up in the same session: "What about Saturday instead?" Which design keeps the cost of that call lowest without losing facts?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Keeping the raw pages resends 3,000 tokens on every later call, and the rule is already extracted.">Keep the raw manual pages in context in case they are needed again</button></li>
+        <li><button type="button" data-correct="false" data-why="Clearing the history would also drop the training result and the extracted rule that the next steps need.">Clear the whole history and start the session over</button></li>
+        <li><button type="button" data-correct="true" data-why="The trimmed context still holds the training status and the rule, so only the new calendar result is added.">Keep the trimmed context, then add a new calendar check</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. The context is about 2,250 tokens, with the training status and the booking rule still in it. The new call adds only the Saturday calendar result.</p>
+      </details>
+    </div>
+  </section>

@@ -1,0 +1,67 @@
+  <section id="s4">
+    <h2>Saving between sessions: notes as memory <span class="section-time">5 min</span></h2>
+
+    <h3>Overview</h3>
+    <ul>
+      <li>The model keeps nothing when a session ends. The next session starts with an empty context.</li>
+      <li>The program supplies the continuity. It saves chosen facts to storage and loads them into the next session's context.</li>
+      <li>Your decision as designer: which facts to save, and which to look up fresh each time.</li>
+    </ul>
+
+    <h3>Example: a roommate chore chart</h3>
+    <p>A chore chart on the fridge lets four roommates share state across weeks. Nobody has to remember whose turn it is for the bathroom, because the chart records it.</p>
+    <ul>
+      <li>The chart is <dfn>storage</dfn>: a place outside anyone's head that survives between weeks.</li>
+      <li>Each week someone reads the chart first, then acts, then updates it.</li>
+      <li>A chart that lists every dish anyone ever washed would be unreadable, so only the useful facts go on it.</li>
+    </ul>
+    <p>The assistant works the same way. <dfn>Notes as memory</dfn> means the agent writes short notes to storage outside the context window, and those notes are pulled back into the context window later. Anthropic calls this structured note-taking and lists a to-do list or a <code>NOTES.md</code> file as examples (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). Anthropic's memory tool follows the same pattern: Claude creates, reads, updates and deletes files that persist between sessions, and the application runs the storage (<a href="https://platform.claude.com/en/docs/agents-and-tools/tool-use/memory-tool">Memory tool</a>). A later lesson covers building it.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers the student." This is tempting because the assistant greets a returning student as if it knew them. The model remembers nothing. The program loaded a saved note, such as "completed laser cutter training on 3 March", into the new context before the model read the question. If the note was never saved, the model has no way to know the student exists.</p>
+    </div>
+
+    <h3>What to save and what to re-check</h3>
+    <ul>
+      <li>Save facts that stay true for a long time and are costly to re-establish.
+        <ul>
+          <li>Training status, with the date it was recorded.</li>
+          <li>Standing preferences, such as the machines a student uses most.</li>
+        </ul>
+      </li>
+      <li>Re-check facts that go stale quickly by asking the live source.
+        <ul>
+          <li>Calendar availability: a slot saved on Monday may be booked by Tuesday.</li>
+          <li>A saved copy of such a fact is worse than none, because the model will state it with confidence.</li>
+        </ul>
+      </li>
+      <li>Skip facts with no future use, such as a passing question about a machine's warm-up time.</li>
+      <li>Keep every note short. Saved notes are loaded into the context of later sessions, so each one costs tokens on every future request, and your budget is small.</li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student finishes the 3D printer safety training and asks the assistant to book the printer on Friday. What happens to each fact?</p>
+      <ol>
+        <li>Training status: save "3D printer training passed, 12 Nov", because it will still be true next semester and the student should not repeat the check.</li>
+        <li>The Friday slot: do not save the slot as a fact about availability. Query the calendar at the moment of booking, because it can change at any time.</li>
+        <li>Next visit: the program loads the training note, and the model sees it before the student types. It still queries the calendar fresh.</li>
+      </ol>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student reports that their laser cutter training is complete, books the cutter for Thursday at 2 pm, and asks in passing how long the cutter takes to warm up. Which plan fits best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Saving everything is tempting, but the warm-up question has no future use and the booking can go stale, so the note costs tokens and may mislead.">Save all three facts as notes.</button></li>
+        <li><button type="button" data-correct="false" data-why="Re-checking the training status each visit is safe but wasteful: it is stable and cheap to store, and re-establishing it costs the student time.">Save nothing; ask or look up everything each visit.</button></li>
+        <li><button type="button" data-correct="true" data-why="Training status is stable and dated, so save it. The booking lives in the calendar, which is the source of truth, so re-read it. The warm-up question is not worth saving.">Save the training status with its date; re-read the booking from the calendar; do not save the warm-up question.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Save the training status with the date: stable and expensive to re-establish. Treat the booking as live data in the calendar and re-check it when it matters, since it can be changed or cancelled. Drop the passing question: it serves no later session.</p>
+      </details>
+    </div>
+  </section>

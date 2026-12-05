@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions; the program saves chosen facts and loads them into the next context. Picking a, b or d shows the belief that the model itself remembers the student."
+    },
+    {
+      "id": "q2",
+      "answer": 7100,
+      "tolerance": 0,
+      "rationale": "Each call resends everything: 2,000 + 100 + five results of 1,000 = 7,100 tokens. An answer of 2,100 or 3,100 forgets that earlier results are resent; 8,100 counts a sixth result that has not been returned yet."
+    },
+    {
+      "id": "q3",
+      "answer": "the booking calendar, looked up live",
+      "accepted": ["calendar", "the calendar", "booking calendar", "live calendar", "a live lookup of the calendar", "live lookup", "the booking calendar"],
+      "rationale": "Availability goes stale quickly, so it is re-checked in the live calendar, not saved in notes. An answer of saved notes shows the stale-copy mistake."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Retrieval can miss, so for safety-critical content the assistant needs a fallback such as saying the page was not found. Loading the whole manual or a larger window removes the budget benefit and does not stop a wrong answer."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Context rot: accuracy and recall degrade as the context grows, so a crowded context can bury the needed fact. The other options describe things that do not happen."
+    }
+  ]
+}

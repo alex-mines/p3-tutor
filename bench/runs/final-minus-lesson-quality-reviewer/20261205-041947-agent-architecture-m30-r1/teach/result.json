@@ -1,0 +1,125 @@
+{
+  "duration_api_ms": 720456,
+  "stop_reason": "end_turn",
+  "session_id": "d65ad380-6acb-4765-993e-dd58efbb4f92",
+  "total_cost_usd": 2.94422577,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 58785,
+    "cache_read_input_tokens": 1045843,
+    "output_tokens": 31225,
+    "output_tokens_details": {
+      "thinking_tokens": 2144
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58785,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 840,
+        "cache_read_input_tokens": 166746,
+        "cache_creation_input_tokens": 1427,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1427
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 242,
+      "outputTokens": 106848,
+      "cacheReadInputTokens": 5148797,
+      "cacheCreationInputTokens": 429677,
+      "webSearchRequests": 0,
+      "costUSD": 2.8887527000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12017,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 71831,
+      "outputTokens": 12117,
+      "cacheReadInputTokens": 2897,
+      "cacheCreationInputTokens": 17620,
+      "webSearchRequests": 4,
+      "costUSD": 0.055473070000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5955,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxa8y8or-cc895748"
+  },
+  "subagent_stats": {
+    "spawned": 14,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 14
+    },
+    "started_in_background": 13,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 14,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "section-writer": 9,
+      "lesson-facts-reviewer": 1,
+      "lesson-alignment-reviewer": 1,
+      "lesson-pedagogy-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson, quiz and cheat sheet are written. The lesson is `lessons/0001-context-and-memory.html`, a 30-minute lesson on objective O3.\n\n**What it covers**\n- **Opening:** it starts with a warm-up on your earlier work (what a model knows, and what happens after a tool call).\n- **Overview:** the three places information can live. These are the context, saved notes and the manual store.\n- **Context window and tokens:** why the program resends the whole history at every step.\n- **Keep, trim or summarise:** how to decide what stays in context between steps.\n- **Saving between sessions:** notes as memory.\n- **Retrieval:** finding the right manual page, up front or on demand.\n- **Worked example:** one makerspace booking request traced step by step, with invented round token numbers.\n- **Practice:** three tasks. Send me your attempts in the chat and I'll rate them 1–10, with hints before answers.\n\n**Files**\n- **Quiz:** `quizzes/0002.json` with its key in `keys/0002.json`. It has five items, all different from the lesson's practice questions. Ask when you want to take it.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`.\n- **Reference files:** `RESOURCES.md` and `review-records/0001-teach.md`.\n\n**Review outcome**\n- **Facts fixes:** the facts reviewer's corrections are in. Cost wording now says \"resent and counted\" rather than \"billed\", and the retrieval-miss figure is labelled as Anthropic's own.\n- **Plan fix:** I cut three sections by a minute each, because the plan's labels added up to 33 minutes.\n- **Time and length:** the labels now total 30 minutes. I didn't recount the final words. The section writers' counts totalled 4,689 words before the review edits, which is inside the 2,700–6,750 range for 30 minutes.\n- **Not applied:** I didn't move the camping example earlier in the \"kept between steps\" section, as the pedagogy reviewer suggested.\n- **Key without `distractors`:** I left the `distractors` map out of the key. I couldn't see the existing misconception ids, because key 0001 is off-limits to me, and I didn't want to invent new ones.\n- **No learning record:** I wrote none yet, since this lesson shows what was covered, not what you've shown you understand. A record will follow once you answer the practice tasks or the quiz.\n\nQuestion for you: do you want quizzes 0001 (two submissions waiting) graded before you take this one?",
+  "ttft_ms": 1918,
+  "type": "result",
+  "duration_ms": 163719,
+  "uuid": "82a0ff91-5c8b-45b3-85d4-2c033b581b7d",
+  "ttft_stream_ms": 574,
+  "time_to_request_ms": 20,
+  "first_content_frame_ms": 574,
+  "queued_turn_count": 0,
+  "result_index": 12
+}

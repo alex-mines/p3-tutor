@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student visits the makerspace assistant for the second time, and it already knows their name and that they passed 3D printer training. What makes this possible?",
+      "options": [
+        {"id": "a", "text": "The model keeps a private memory of every student it has talked to"},
+        {"id": "b", "text": "The model's training data included this makerspace's student records"},
+        {"id": "c", "text": "The program loaded a saved note into the new session's context"},
+        {"id": "d", "text": "The context window stays open and continues across all sessions"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request, the system prompt and tool descriptions take 2,000 tokens and the student's question takes 100 tokens. The assistant makes five tool calls, each returning a result of 1,000 tokens, and nothing is trimmed. Ignoring the model's own output, how many input tokens does the sixth model call carry?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks whether the laser cutter is free on Friday at 2 pm. Should the assistant answer from its saved notes or from a live lookup? Name the source it should use for this fact."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant's manual search returns the wrong chapter for a question about the resin printer's ventilation rules, and the model answers from it. Which design change best protects students from this?",
+      "options": [
+        {"id": "a", "text": "Let the assistant admit when the retrieved pages do not answer the question"},
+        {"id": "b", "text": "Load the whole manual into every request so that no page is missed"},
+        {"id": "c", "text": "Choose a model whose context window is larger than the manual is long"},
+        {"id": "d", "text": "Save the wrong answer as a note so the model can learn from it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes keeping every tool result in context for the whole session, because the window is large enough to hold them. Besides cost, what is the main risk of this plan?",
+      "options": [
+        {"id": "a", "text": "The model forgets the system prompt once any tool result is added"},
+        {"id": "b", "text": "The program is no longer able to save notes outside the window"},
+        {"id": "c", "text": "The window empties itself at the start of every later step"},
+        {"id": "d", "text": "A crowded context can make the model miss the facts it needs"}
+      ]
+    }
+  ]
+}

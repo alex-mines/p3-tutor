@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    a { color: #9a4517; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Three places information lives</h2>
+  <table>
+    <tr><th>Place</th><th>Lasts</th><th>Makerspace example</th></tr>
+    <tr><td>Context</td><td>One model call</td><td>Question, tool results just returned</td></tr>
+    <tr><td>Saved notes</td><td>Between sessions</td><td>Training status with date</td></tr>
+    <tr><td>Manual store</td><td>Permanent, looked up on demand</td><td>Laser cutter manual pages</td></tr>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The model keeps nothing between calls; the program resends the history every step, so input grows each step.</li>
+    <li>System prompt, tool descriptions, messages, tool results and the reply all count toward the window.</li>
+    <li>More context is not better: long contexts cost more and can bury facts (context rot).</li>
+  </ul>
+
+  <h2>Keep, trim or summarise</h2>
+  <ul>
+    <li>Keep: the current goal, standing instructions, facts still needed.</li>
+    <li>Trim: raw tool results already used (keep the conclusion).</li>
+    <li>Summarise: long finished stretches of history (risk: a dropped detail).</li>
+  </ul>
+
+  <h2>Save or re-check</h2>
+  <ul>
+    <li>Save: stable, costly-to-redo facts (training status, dated).</li>
+    <li>Re-check live: fast-changing facts (calendar availability).</li>
+    <li>Skip: facts with no future use. Keep notes short; they are loaded into later contexts.</li>
+  </ul>
+
+  <h2>Retrieval timing</h2>
+  <ul>
+    <li>Up front: fast, one search, can start from wrong pages.</li>
+    <li>On demand: model chooses and can look again, but adds loop steps.</li>
+    <li>Any search can miss; for safety content, plan a "page not found" fallback.</li>
+  </ul>
+</body>
+</html>

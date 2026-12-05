@@ -1,0 +1,116 @@
+  <section id="s2">
+    <h2>The context window and tokens <span class="section-time">5 min</span></h2>
+
+    <p>Start with the backpack. You walk into an exam and may carry only what fits in one backpack. Anything you left at home does not exist for you during the exam.</p>
+
+    <h3>The example: a study-notes pile</h3>
+    <ul>
+      <li>You pack your notes for one course. The backpack has a fixed size.
+        <ul>
+          <li>Pack a thick pile and you must leave other notes at home.</li>
+          <li>Whatever is not in the backpack cannot help you answer.</li>
+        </ul>
+      </li>
+      <li>The model works the same way on every call.
+        <ul>
+          <li>It sees only what the program put in the request this call.</li>
+          <li>It cannot reach back for anything else.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The idea: the context window</h3>
+    <ul>
+      <li>The <dfn>context window</dfn> is all the text a language model can reference when generating a response, including the response itself (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows documentation</a>).
+        <ul>
+          <li>The <dfn>context</dfn> is the set of tokens included when the model generates (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">effective context engineering</a>).</li>
+          <li>The window is the size limit on that set.</li>
+        </ul>
+      </li>
+      <li>A <dfn>token</dfn> is a piece of text, roughly a short word or a word fragment.
+        <ul>
+          <li>Size limits and usage are measured in tokens, not in pages or characters.</li>
+          <li>A later lesson on budgeting covers exact counts and prices.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Why the program resends everything</h3>
+    <ul>
+      <li>The model has no memory of its own between calls.
+        <ul>
+          <li>Each call starts blank, like a fresh exam with an empty backpack.</li>
+          <li>The program must pack everything the model needs, every time.</li>
+        </ul>
+      </li>
+      <li>Recall that every step of the agent loop is a separate model call (learning record 0002).
+        <ul>
+          <li>Each call's input holds all previous conversation history plus the newest message (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows documentation</a>).</li>
+          <li>So the program resends the history at every step, and the pile grows.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>What takes space</h3>
+    <ul>
+      <li>Everything in the request counts toward the window.
+        <ul>
+          <li>The system prompt: the standing instructions the program gives the model.</li>
+          <li>The tool descriptions: what each tool does and how to call it.</li>
+          <li>The earlier messages, and the results that tools returned.</li>
+        </ul>
+      </li>
+      <li>Output counts too.
+        <ul>
+          <li>The model's own reply takes space in the window.</li>
+          <li>Once the reply is part of the history, it is resent as input on the next step.</li>
+        </ul>
+      </li>
+      <li>Responses report how many tokens were used in a <code>usage</code> field, so the program can track it.</li>
+    </ul>
+
+    <h3>Why this touches the budget</h3>
+    <ul>
+      <li>Cost grows with the tokens sent.
+        <ul>
+          <li>A step late in the loop resends more than an early step did.</li>
+          <li>A long manual page in a tool result is resent on every later step.</li>
+        </ul>
+      </li>
+      <li>For the makerspace assistant, a small budget means a small, deliberate pile in the backpack.</li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Trace the pile</span>
+      <p>A student asks, "Is the laser cutter free Friday?" Each step below is one model call.</p>
+      <ol>
+        <li>Step 1 sends the system prompt, the tool descriptions and the question.</li>
+        <li>Step 2 sends all of that, plus the model's calendar request and the calendar result.</li>
+        <li>Step 3 sends all of that, plus a manual lookup and the page it returned.</li>
+        <li>Step 4 sends everything above, and the model writes the final answer.</li>
+      </ol>
+      <p>The system prompt and tool descriptions are paid for at every step. Only the history changes, and it only grows.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers our conversation." It feels true because chat replies stay consistent. In fact the program resends the transcript each time, and the model reads it fresh.</p>
+    </div>
+
+    <aside class="note">Later sections cover what to trim, what to save between sessions and how to fetch only the needed manual page. Here the goal is only to see why the pile matters.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The assistant runs a loop. At step 1 it receives the student's question. At step 4 it has made three tool calls. Why does step 4 cost more than step 1?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The model does not get slower or pricier through use. Each call is independent, and cost follows the tokens in that call.">The model tires as it handles more calls in a row</button></li>
+        <li><button type="button" data-correct="true" data-why="Each step is a separate call, and the program resends the history, so step 4 carries the question, three actions and three results.">Step 4 resends the question, three actions and three results</button></li>
+        <li><button type="button" data-correct="false" data-why="The model has no memory between calls. If the program did not resend the history, the model would not know the earlier steps.">The model remembers earlier steps, so it charges for them</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Step 4 resends the question, three actions and three results. Every step is a separate call with no memory between calls, so the program packs the whole history into each one, and the input grows with each step.</p>
+      </details>
+    </div>
+  </section>

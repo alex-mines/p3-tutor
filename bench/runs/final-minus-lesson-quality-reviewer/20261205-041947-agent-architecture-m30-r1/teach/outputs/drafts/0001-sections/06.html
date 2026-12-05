@@ -1,0 +1,97 @@
+  <section id="s5">
+    <h2>Finding the right manual page: retrieval <span class="section-time">4 min</span></h2>
+
+    <h3>Example first: one question, one chapter</h3>
+    <ul>
+      <li>A student asks: "What speed should I use to cut 3 mm plywood on the laser cutter?"
+        <ul>
+          <li>The laser cutter manual runs to 120 pages. Most of them (safety rules, maintenance, troubleshooting) do not help with this question.</li>
+          <li>Loading all 120 pages into context would cost tokens on every step of the loop, and the lesson on context showed that those tokens add up.</li>
+        </ul>
+      </li>
+      <li>A person would use the index: look up "materials", turn to that chapter, read two pages.
+        <ul>
+          <li>The assistant should do the same: find the few relevant pieces and load only those.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The idea</h3>
+    <ul>
+      <li><dfn>Retrieval</dfn> is searching a store of documents for the few pieces that match the current question, then placing only those pieces in context.
+        <ul>
+          <li>The manual stays in storage. Context holds only what was retrieved.</li>
+          <li>This is the third place from the overview: the store that is looked up on demand.</li>
+        </ul>
+      </li>
+      <li>This lesson covers the decision of when to retrieve. A later lesson on retrieval design covers how the search is built.</li>
+    </ul>
+
+    <h3>Two timings</h3>
+    <table>
+      <thead>
+        <tr><th>Timing</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up front</td>
+          <td>The program searches the manual before the model's first step and puts the best pieces in context.</td>
+          <td>Fast. The answer can start with the pages already in hand.</td>
+          <td>The search runs once, on the raw question. If it picks wrong, the model starts with the wrong pages.</td>
+        </tr>
+        <tr>
+          <td>On demand (just-in-time)</td>
+          <td>The agent keeps lightweight references, such as a file path or a stored query, and loads content with a tool call when the loop needs it.</td>
+          <td>The model chooses what to load, and can look again if the first page was wrong.</td>
+          <td>Each lookup is an extra loop step, so it is slower and costs extra calls.</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Anthropic describes both patterns: many applications retrieve context before the model runs, while just-in-time agents keep references and "dynamically load data into context at runtime using tools."
+        <ul>
+          <li>It notes that "runtime exploration is slower than retrieving pre-computed data."</li>
+          <li>Claude Code uses a hybrid of the two (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked example: the plywood question, both ways</span>
+      <ol>
+        <li>Up front: the program searches the manual for the question's words and finds the "Materials and settings" pages. The model reads them and answers in one step.</li>
+        <li>On demand: the model sees only a list of chapter names, calls a tool to open "Materials and settings", reads it, then answers. This takes one extra step.</li>
+        <li>If the search had returned "Maintenance" instead, the up-front model would answer from the wrong pages. The on-demand model could notice and open another chapter.</li>
+      </ol>
+    </div>
+
+    <h3>The trade-off: fewer tokens against a possible miss</h3>
+    <ul>
+      <li>Retrieval cuts the tokens per request, which protects the sponsor's budget.</li>
+      <li>The cost is that the search can miss: the right page is not among the pieces returned.
+        <ul>
+          <li>In Anthropic's own evaluation, the right content was absent from the top 20 retrieved chunks 5.7% of the time for a baseline and 2.9% for their improved method. This is a vendor-reported figure, used here only to show that misses occur (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, contextual retrieval</a>).</li>
+        </ul>
+      </li>
+      <li>A miss is dangerous because the model still answers, using whatever pages it was given.
+        <ul>
+          <li>Design consequence: for safety-critical manual content, plan a fallback, such as telling the student the page was not found.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>For the assistant, how should it get the laser cutter manual and the booking calendar into context, and why?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Loading the live calendar up front is tempting because it saves a step, but it fills context with slots the question may never need, and the data can change.">Load both up front, because loading early saves one step per request.</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. The manual is fixed and nearly every question needs a page of it. The calendar is live and needed only for booking questions.">Retrieve manual pages up front; fetch the calendar on demand when needed.</button></li>
+        <li><button type="button" data-correct="false" data-why="The reasoning is backwards: size is not the deciding factor. The calendar changes constantly, so a pre-loaded copy can be stale.">Fetch the manual on demand; preload the calendar since it is bigger.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. The manual is static and almost every question needs part of it, so retrieving pieces before the first step is fast and cheap. The calendar is live data that matters only for booking questions, so the agent fetches it with a tool call when the loop needs it. Fetching the manual on demand is also defensible when questions vary widely; this is the hybrid pattern.</p>
+      </details>
+    </div>
+  </section>

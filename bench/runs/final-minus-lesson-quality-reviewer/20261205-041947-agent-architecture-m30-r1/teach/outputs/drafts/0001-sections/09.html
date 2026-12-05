@@ -1,0 +1,56 @@
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Information reaches the assistant from three places.
+          <ul>
+            <li>Training: general knowledge, frozen at a cutoff date.</li>
+            <li>The context window: the text the model sees on this call.</li>
+            <li>External stores: notes and documents kept outside the model.</li>
+          </ul>
+        </li>
+        <li>The context window has a size limit.
+          <ul>
+            <li>The model keeps nothing between calls, so the application resends the needed text every time.</li>
+            <li>Anything not resent is gone.</li>
+          </ul>
+        </li>
+        <li>More context is not better context.
+          <ul>
+            <li>Long, cluttered windows cost more and can bury the facts that matter.</li>
+            <li>Include the smallest set of text that supports the answer.</li>
+          </ul>
+        </li>
+        <li>Notes act as memory.
+          <ul>
+            <li>Write durable facts, such as a student's training status, to a store outside the window.</li>
+            <li>Read them back at the start of the next visit.</li>
+          </ul>
+        </li>
+        <li>Retrieval selects from long material.
+          <ul>
+            <li>For a long machine manual, fetch only the relevant passages instead of loading the whole manual.</li>
+            <li>A later lesson covers how retrieval is built.</li>
+          </ul>
+        </li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain why the makerspace assistant forgets a student between visits, and how you would fix it.</p>
+      <ul>
+        <li>Name where the missing information should live.</li>
+        <li>Say when it should enter the window, and what should stay out.</li>
+        <li>Use a concrete case, such as a student who completed laser cutter training last week.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, the best next step because it covers how to choose what enters the window, which is the decision this lesson trained.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: how the limit works and what counts toward it.</li>
+      <li><a href="https://platform.claude.com/en/docs/agents-and-tools/tool-use/memory-tool">Memory tool</a>: one way to store notes outside the window and read them back.</li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a>: how to fetch the right passages from long documents.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> there is no external community to point to here. Take your design to your own design-review team and to the makerspace staff, who know which questions students actually ask and which training records matter. Ask them to try to break it with a returning student.</p>
+    <p>The next lesson covers tool descriptions and workflows; it is not yet written.</p>
+  </section>

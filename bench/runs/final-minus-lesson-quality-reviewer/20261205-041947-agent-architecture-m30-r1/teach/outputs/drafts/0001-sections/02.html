@@ -1,0 +1,95 @@
+  <section id="s1">
+    <h2>Overview: three places information can live <span class="section-time">3 min</span></h2>
+    <p>Start with the map. Every fact the makerspace assistant uses sits in one of three places, and the design decision is choosing which place each fact belongs in.</p>
+    <p>Housework gives the same split. A sponge in your hand is available immediately, the list on the fridge survives until tomorrow, and the cupboard holds far more than you can carry, so you look in it only when needed.</p>
+
+    <ul>
+      <li><strong>Context: this call only</strong>
+        <ul>
+          <li>Anthropic defines <dfn>context</dfn> as "the set of tokens included when sampling from a large-language model" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). A token is a small chunk of text.</li>
+          <li>Kitchen version: the item in your hands.</li>
+          <li>Makerspace example: the student's current question and the calendar result just returned.</li>
+          <li>Context is a finite resource, so it cannot hold everything.</li>
+        </ul>
+      </li>
+      <li><strong>Saved notes: between sessions</strong>
+        <ul>
+          <li>Kitchen version: the list on the fridge.</li>
+          <li>Makerspace example: each student's training status, which the assistant must remember between visits.</li>
+          <li>Section 5 covers this.</li>
+        </ul>
+      </li>
+      <li><strong>The manual store: looked up on demand</strong>
+        <ul>
+          <li>Kitchen version: the cupboard you look in.</li>
+          <li>Makerspace example: the machine manuals, from which the assistant pulls only the relevant page.</li>
+          <li>Section 6 covers this.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 170" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Three places information can live: context, saved notes and the manual store, with arrows into context</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="230" y="15" width="180" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="20" y="105" width="260" height="50" rx="8"/>
+          <rect x="360" y="105" width="260" height="50" rx="8"/>
+          <line x1="150" y1="105" x2="260" y2="88" marker-end="url(#arrow2)"/>
+          <line x1="490" y1="105" x2="380" y2="88" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+          <text x="320" y="46" style="fill: var(--accent)">Context</text>
+          <text x="320" y="68" style="fill: var(--accent)">this call</text>
+          <text x="150" y="126">Saved notes</text>
+          <text x="150" y="146">between sessions</text>
+          <text x="490" y="126">Manual store</text>
+          <text x="490" y="146">looked up on demand</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The model reads only the context. Notes and manual pages reach it by being loaded in.</figcaption>
+    </figure>
+
+    <p>Now follow one request, "Can I book the laser cutter Friday?", through the map. The outline shows which place supplies each piece.</p>
+    <ul>
+      <li><strong>Question and calendar result</strong>
+        <ul>
+          <li>Both sit in context, because the model needs them right now.</li>
+          <li>Neither is worth saving, since the calendar changes daily.</li>
+        </ul>
+      </li>
+      <li><strong>Training status</strong>
+        <ul>
+          <li>It is read from saved notes and placed in context for this call.</li>
+          <li>It is written back to the notes if it changes.</li>
+        </ul>
+      </li>
+      <li><strong>Laser cutter safety rules</strong>
+        <ul>
+          <li>Only the relevant page is pulled from the manual store.</li>
+          <li>Loading the whole manual would waste the small model budget.</li>
+        </ul>
+      </li>
+    </ul>
+    <p>The rest of this lesson takes the three decisions in turn: what stays in context, what gets saved, and how the right page is found. No mechanics are needed yet.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student told the assistant last week that they finished laser cutter training. Where should that fact live?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Context lasts one call, so the fact would vanish before the next visit.">In context only</button></li>
+        <li><button type="button" data-correct="false" data-why="The manual store holds shared documents, not facts about one student.">In the manual store</button></li>
+        <li><button type="button" data-correct="true" data-why="It must outlast a session, so it belongs in saved notes and is loaded into context when needed.">In saved notes</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Saved notes. The fact must survive between visits, like a fridge list, and is loaded into context when a booking needs it.</p>
+      </details>
+    </div>
+  </section>

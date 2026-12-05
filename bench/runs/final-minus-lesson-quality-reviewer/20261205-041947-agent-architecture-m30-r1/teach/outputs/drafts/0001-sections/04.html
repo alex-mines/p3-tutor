@@ -1,0 +1,133 @@
+<section id="s3">
+  <h2>What is kept between steps, and why more is not better <span class="section-time">5 min</span></h2>
+
+  <p>Overview first: after each step of the loop, the program decides what goes back into the context for the next call. There are three options.</p>
+  <ul>
+    <li><strong>Keep everything.</strong>
+      <ul>
+        <li>Simple and loses nothing.</li>
+        <li>Cost and clutter grow with every step.</li>
+      </ul>
+    </li>
+    <li><strong>Trim old tool results.</strong>
+      <ul>
+        <li>Remove the raw output of a tool call once it has been used.</li>
+        <li>Keep the model's own conclusions drawn from it.</li>
+      </ul>
+    </li>
+    <li><strong>Summarise older steps.</strong>
+      <ul>
+        <li>Replace a long stretch of history with a short account of what was decided.</li>
+        <li>Carry on from the summary.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Why not keep everything</h3>
+  <ul>
+    <li>The context is a limited resource, and each extra token has a cost.
+      <ul>
+        <li>Anthropic's engineering team calls it "a finite resource with diminishing marginal returns" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        <li>Their goal is the smallest set of high-signal tokens, meaning only the text that helps the next decision.</li>
+      </ul>
+    </li>
+    <li>A long context can also make the model less accurate.
+      <ul>
+        <li>"As the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases."</li>
+        <li>This is called <dfn>context rot</dfn>: accuracy and recall degrade as the context grows. The Claude documentation states that "more context isn't automatically better" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Example: a camping trip</h3>
+  <p>Before a weekend trip you write a packing list, then revise it three times. On the drive you do not re-read all four lists.</p>
+  <ul>
+    <li>You keep the final list, which is the current state.</li>
+    <li>You drop the old drafts, which are raw results you have already used.</li>
+    <li>If someone asks how the list changed, you give a one-line summary: "added a stove, dropped the second tent."</li>
+  </ul>
+  <p>The assistant treats its history the same way.</p>
+
+  <h3>The two ways to shrink the context</h3>
+  <ul>
+    <li><strong>Trimming tool results</strong> is one of the safest, lightest-touch forms of shrinking.
+      <ul>
+        <li>The source asks: "once a tool has been called deep in the message history, why would the agent need to see the raw result again?"</li>
+        <li>A 40-line calendar dump from step 2 is not needed at step 6 if the model already noted "Friday 14:00 is free."</li>
+        <li>The documentation describes context editing, which can clear old tool results.</li>
+      </ul>
+    </li>
+    <li><strong>Summarising</strong> is called <dfn>compaction</dfn>: taking a conversation nearing the context window limit, summarising its contents, and starting a new context window with the summary.
+      <ul>
+        <li>The documentation names server-side compaction as the primary strategy for long-running work.</li>
+        <li>The risk is that a summary can drop a detail that later matters.</li>
+      </ul>
+    </li>
+  </ul>
+  <p>How either is implemented is for a later lesson. For the design review, you need to know which one fits which item.</p>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"A bigger window means paste in everything." It is tempting because the space exists, so filling it feels free. It is not free: every token is billed on every call, and a crowded context can make the model miss the one line that matters. A bigger window raises the limit; it does not make the extra text useful.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: item 1 of 4</span>
+    <p>Step 2 of a booking request returned a 40-line calendar listing, and the model has already noted that Friday 14:00 is free. What should happen to the listing?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Keeping it costs tokens on every later call for a fact already noted.">Keep it</button></li>
+      <li><button type="button" data-correct="false" data-why="A summary is for a long stretch of history; one used result needs only removal.">Summarise it</button></li>
+      <li><button type="button" data-correct="true" data-why="The raw result has been used and its conclusion is noted, so it can be trimmed.">Trim it</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Trim it. The conclusion is kept; the raw output is not needed again.</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: item 2 of 4</span>
+    <p>The student's request, "Book the laser cutter Friday, I did training last week." Keep, trim or summarise?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Trimming would remove the very task the model is working on.">Trim it</button></li>
+      <li><button type="button" data-correct="true" data-why="It is short, current and defines the goal, so it stays.">Keep it</button></li>
+      <li><button type="button" data-correct="false" data-why="It is already one sentence; summarising saves nothing and risks losing the day.">Summarise it</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Keep it. It is the goal of the whole loop.</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: item 3 of 4</span>
+    <p>Twelve steps of back-and-forth about which of three printers suits a student's part, now settled on printer B. Keep, trim or summarise?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="true" data-why="The reasoning is long, but the decision and its reasons still matter, so a short account replaces it.">Summarise it</button></li>
+      <li><button type="button" data-correct="false" data-why="Dropping it all would lose the decision itself.">Trim it</button></li>
+      <li><button type="button" data-correct="false" data-why="Twelve steps of history would crowd the context for one outcome.">Keep it</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Summarise it: "Printer B chosen; the part fits its bed and uses PLA."</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself: item 4 of 4</span>
+    <p>A 3,000-word manual chapter loaded at step 3, whose answer ("replace the nozzle at 210 degrees") was already given to the student. Keep, trim or summarise?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The chapter would sit in every later call for no benefit.">Keep it</button></li>
+      <li><button type="button" data-correct="false" data-why="Nothing in the chapter needs a running account once its answer is given.">Summarise it</button></li>
+      <li><button type="button" data-correct="true" data-why="It is a large raw tool result that has served its purpose.">Trim it</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Trim it, keeping the one-line answer. If the chapter is needed again, the assistant can fetch it again.</p>
+    </details>
+  </div>
+</section>

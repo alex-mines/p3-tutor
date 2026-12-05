@@ -1,0 +1,70 @@
+  <section id="practice">
+    <h2>Practice tasks <span class="section-time">3 min</span></h2>
+    <ul>
+      <li>Attempt each task on paper first, then open the hint only if stuck.</li>
+      <li>Send me your answer in the chat and I will rate it 1-10 and give hints that lead you.</li>
+      <li>Open the solution only after you have tried, or ask me for it.</li>
+    </ul>
+
+    <div class="check">
+      <span class="label">Task 1 &middot; Trace a request (faded steps)</span>
+      <p>Request: "How do I change the 3D printer nozzle, and is it free tomorrow?" For each step, write what enters the context and whether you would keep, trim or save it. Row 1 is done.</p>
+      <table>
+        <tr><th>Step</th><th>What enters the context</th><th>Keep, trim or save</th></tr>
+        <tr><td>1</td><td>System prompt, tool descriptions, the student's question. The model asks for a manual search.</td><td>Keep all of it</td></tr>
+        <tr><td>2</td><td>?</td><td>?</td></tr>
+        <tr><td>3</td><td>?</td><td>?</td></tr>
+        <tr><td>4</td><td>?</td><td>?</td></tr>
+        <tr><td>5</td><td>?</td><td>?</td></tr>
+      </table>
+      <details>
+        <summary>Hint</summary>
+        <p>Two questions are in one message, so the loop calls two tools. Ask which tool result is bulky and which is already used up once the answer is written.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Step 2: the nozzle-change pages come back from the manual. Keep them while the model writes that part of the answer.</li>
+          <li>Step 3: the model asks the calendar for tomorrow's printer slots. Keep the request.</li>
+          <li>Step 4: the calendar result returns. It is small, so keep it.</li>
+          <li>Step 5: the final answer is added. Afterwards, trim the manual pages if the chat continues.</li>
+          <li>Save nothing unless the student's training status was checked.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task 2 &middot; Open design</span>
+      <p>Decide what the assistant saves about each student between visits, and what it must not save. Give one reason per item.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Sort facts by how fast they go stale and by how costly a wrong value is. Then ask whether the assistant needs the fact at all.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Save slow-changing facts such as completed trainings and which machines the student uses, because they shorten later sessions.</li>
+          <li>Do not save the calendar's free slots, because they go stale. Check them live.</li>
+          <li>Do not save private chat content or anything with no use. Less stored means less to load and less to leak.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task 3 &middot; Open design</span>
+      <p>Argue a context plan for a 300-page manual under the sponsor's small budget. State what is loaded up front, what is fetched on demand, and the risk you accept.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Think of one trip to a textbook's index. Count what each extra loaded page costs on every later step, since history is resent. Then name how a search could fail.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <ul>
+          <li>Load nothing from the manual up front. Fetch only the few pages that match each question.</li>
+          <li>Trim fetched pages once answered, so later steps do not resend them.</li>
+          <li>Accepted risk is that retrieval misses the right page. Mitigate by letting the assistant search again, or say it could not find the answer.</li>
+          <li>A later lesson covers how the search is built.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

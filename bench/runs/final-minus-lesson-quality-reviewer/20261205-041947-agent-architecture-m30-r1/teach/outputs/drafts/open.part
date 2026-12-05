@@ -1,0 +1,28 @@
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can decide what the makerspace assistant keeps in its context, what it saves between sessions, and how it finds the right page in a long manual.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the agent loop (learning record 0002)</span>
+    </div>
+  </header>
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Three places information can live</a></li>
+      <li><a href="#s2">The context window and tokens</a></li>
+      <li><a href="#s3">What is kept between steps</a></li>
+      <li><a href="#s4">Saving between sessions</a></li>
+      <li><a href="#s5">Finding the right manual page</a></li>
+      <li><a href="#practice-worked">Worked example</a></li>
+      <li><a href="#practice">Practice tasks</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>

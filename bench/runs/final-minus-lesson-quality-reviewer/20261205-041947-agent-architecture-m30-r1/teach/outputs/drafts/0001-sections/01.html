@@ -1,0 +1,48 @@
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+
+    <div class="box mission">
+      <span class="label">Why this matters</span>
+      <p>By the end of this lesson you can decide what the makerspace assistant keeps in context, what it saves between sessions, and how it finds one manual page in a long manual.</p>
+      <ul>
+        <li>Your design review is in five weeks, and you must defend these choices there.
+          <ul>
+            <li>A reviewer will ask why the assistant holds what it holds, and "it seemed fine" is not an answer.</li>
+          </ul>
+        </li>
+        <li>Every piece of text the model reads costs budget, and the sponsor's budget is small.
+          <ul>
+            <li>Keeping too much is expensive; keeping too little makes the assistant answer wrongly.</li>
+          </ul>
+        </li>
+        <li>Each decision rests on two ideas you already have, so recall them first.</li>
+      </ul>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall 1 of 2</span>
+      <p>Besides what it learned in training, what does a language model know when it answers your question? Answer in one sentence before you open the reveal.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Nothing else: it knows only what it learned in training, plus the text it is given for this request.</li>
+          <li>Example: the model has never seen your makerspace's laser cutter manual. If the relevant page is not in the text it is given, it cannot know the answer and may guess confidently.</li>
+          <li>Today's link: deciding what text to give it is the core of this lesson.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall 2 of 2</span>
+      <p>The model asks to call a tool, such as the booking calendar. What happens next? Name who runs the tool and where the result goes.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The program, not the model, runs the tool.</li>
+          <li>The program sends the result back to the model as new input, and the loop repeats until the model has a final answer.</li>
+          <li>Example: a calendar lookup returns a list of free slots, and those slots become new text the model reads.</li>
+          <li>Today's link: each pass through the loop adds text the model must read again, so the text grows and so does the cost.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
