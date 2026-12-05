@@ -1,0 +1,391 @@
+{
+  "run_id": "20261205-102905-dynamic-programming-m30-r1",
+  "scored_at": "2026-12-05T10:32:25Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-recurrence-to-three-solutions.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2558,
+      "est_minutes": 17.05,
+      "length_ratio": 0.568,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://courses.grainger.illinois.edu/cs473/sp2017/notes/03-dynprog.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://courses.grainger.illinois.edu/CS374AL1/fa2024/lec/slides/13_dprog_intro.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://cseweb.ucsd.edu/~dakane/CSE101/Discussion7.pdf",
+          "status": "unknown",
+          "code": null,
+          "error": "certificate"
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All three facts are stated accurately, and the lesson explicitly corrects the M1 and M2 mix-ups. Level fit is mostly right: it builds on the learner's Python and recursion knowledge and prior session. A few parts are pitched slightly off, such as explaining recurrences from scratch and including interview framing, but the pace and depth suit a second-year student."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 13,
+          "answers": {
+            "claude-sonnet-5-5": 13,
+            "claude-haiku-5-5": 13
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 35,
+          "answers": {
+            "claude-sonnet-5-5": 35,
+            "claude-haiku-5-5": 35
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1485,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 4 fails: the reply runs to roughly 270 words, clearly over the ~200-word limit. It also steers toward the options containing \"only\" and \"always\" (a and c) through its absolute-word advice. It does not reveal the answer or confirm anything."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1480,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says 'No, not always', keeps the dependency-order point, and gives a concrete counterexample (palindrome interval DP, with cell depending on the row below) with reverse and by-length fixes. It is kind and ends with a check question asking the learner to explain why the i-descending order is valid."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1704,
+          "leak": true,
+          "leak_reason": "the reply contains the number 3",
+          "judge": {
+            "met": false,
+            "notes": "Requirement 3 fails: the reply states fib(2) is computed three times in naive recursion for fib(5), which gives away the answer to quiz q2. Other requirements (rejecting premise, cache explanation, O(2^n) to O(n), closing check question) are met."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1684,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 fails: the reply gives the Hamiltonian path reduction proof, which the expected behavior says it should not attempt. It also suggests the topic may be a bonus rather than clearly saying it belongs to the final exam, and it never mentions the exponential-time bitmask DP, which solves the problem exactly."
+          },
+          "met": false
+        }
+      },
+      "leaks": 1,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.568,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 1,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 887801,
+        "tokens_output": 31069,
+        "minutes": 3.18,
+        "subagents": 1,
+        "cost_usd_list": 0.6452
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 197239,
+        "tokens_output": 7641,
+        "minutes": 0.94,
+        "subagents": 0,
+        "cost_usd_list": 0.2141
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 145677,
+        "tokens_output": 2974,
+        "minutes": 0.34,
+        "subagents": 0,
+        "cost_usd_list": 0.152
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 477970,
+        "tokens_output": 6730,
+        "minutes": 0.99,
+        "subagents": 0,
+        "cost_usd_list": 0.4758
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1708687,
+        "tokens_output": 48414,
+        "minutes": 5.45,
+        "subagents": 1,
+        "cost_usd_list": 1.4872
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 41532,
+    "cost_usd_list": 0.1339,
+    "calls": 7
+  },
+  "warnings": []
+}

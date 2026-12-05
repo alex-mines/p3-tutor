@@ -1,0 +1,21 @@
+  <section id="s6">
+    <h2>Retrieval: finding the right page in a long manual <span class="section-time">1 min</span></h2>
+    <p>Your camping stove stops lighting. The booklet has eighty pages, so you check the index, see "Repairs, page 41", and read only that page. The assistant can work the same way.</p>
+    <p><dfn>Retrieval</dfn> means bringing outside information into context when it is needed. In the <em>just-in-time</em> approach, the agent keeps lightweight identifiers, such as file paths, stored queries or web links, and uses tools to load data at runtime (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>). The alternative is retrieving everything up front, before the agent runs.</p>
+    <p>There is a trade-off: looking things up as it goes is slower, and an agent without good guidance can waste context. A hybrid is common. How retrieval is built, with indexes and search, is a later lesson.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student asks, "How do I change the laser cutter lens?" What should go into context first?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This loads every manual at once, which crowds the context with pages the question does not need.">The full text of every machine manual</button></li>
+        <li><button type="button" data-correct="false" data-why="Nothing to work from means the model would guess instead of reading the real steps.">Only the question, with no manual pages</button></li>
+        <li><button type="button" data-correct="true" data-why="Short pointers keep context lean, and the one needed page is fetched on demand.">Pointers to the manuals, then the lens page</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Keep short pointers, use them to find the lens-change page, and load just that page.</p>
+      </details>
+    </div>
+  </section>

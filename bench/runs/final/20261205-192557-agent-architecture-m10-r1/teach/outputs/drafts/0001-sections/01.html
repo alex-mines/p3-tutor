@@ -1,0 +1,30 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 10 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can say what the assistant holds in context, what it saves between sessions, and how it finds a manual page.</p>
+    <div class="meta">
+      <span>Objective O3: explain context and memory in an agent</span>
+      <span>About 10 minutes</span>
+      <span>Builds on: the agent loop</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your design review will ask what the makerspace assistant remembers and why. Every token it holds costs money, so these choices set cost per request within your small budget.</p>
+    </div>
+  </header>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In the agent loop, why is each step a separate model call?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The model asks for an action, the program runs the tool, and the result goes back in a new call.</li>
+          <li>The model sees only the text it is given in that call.</li>
+          <li>Today's question follows: what text should each call contain?</li>
+        </ul>
+      </details>
+    </div>
+  </section>

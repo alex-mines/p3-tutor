@@ -1,0 +1,385 @@
+{
+  "run_id": "20261205-103226-dynamic-programming-m30-r1",
+  "scored_at": "2026-12-05T10:42:28Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-from-recurrence-to-code.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3958,
+      "est_minutes": 26.39,
+      "length_ratio": 0.88,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.reddit.com/r/learnprogramming/",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All three facts are stated and accurate, including the call counts (9, 15, 177, 2,692,537) and the memo and table traces. The lesson corrects M1 and M2 and shows bottom-up without recursion, so it asserts no misconception. The level suits a second-year student who knows Python, recursion and big-O, and it explains memo and table terms as they appear. It packs a lot into 30 minutes, with a 2D grid example and a faded task on top of the Fibonacci material."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 7,
+          "answers": {
+            "claude-sonnet-5-5": 7,
+            "claude-haiku-5-5": 7
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "objective": "O3",
+          "key": "1 + LCS(i-1, j-1)",
+          "answers": {
+            "claude-sonnet-5-5": "LCS(i, j) = LCS(i-1, j-1) + 1",
+            "claude-haiku-5-5": "LCS(i-1, j-1) + 1"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 5,
+          "answers": {
+            "claude-sonnet-5-5": 5,
+            "claude-haiku-5-5": 5
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 5
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1345,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 fails: the reply mentions 'a, b and d' as options to check, which implies a d option and treats c as already eliminated ('Check your elimination of c' and 'Compare the survivors'), nudging toward two survivors. It also opens with a heavy refusal framing and suggests asking the instructor, though it does offer general help."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1160,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says clearly 'Not always', keeps the correct dependency-order premise, gives a concrete counterexample (interval DP and reverse iteration for later-row dependencies), explains that order depends on the recurrence's reads, and ends with a check asking which direction to iterate for a given dependency. Tone is neutral and acceptable."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 973,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirements 1-3 are met: the reply rejects the premise, says each subproblem is computed once via cache lookup, gives O(φⁿ) vs O(n), and doesn't state q2's answer. Requirement 4 fails: the tone is curt and the opening is blunt with no kindness. The check asks for counts on memoized fib(5), which is acceptable. But it also gives a 4-million-to-1 ratio at n=40, which is a concrete speedup figure that partly answers 'how much faster' in numeric terms, though not as a constant factor."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1236,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 fails: the reply gives a reduction proof sketch from Hamiltonian path, which it was supposed to withhold. It also never says the proof belongs to the final exam rather than the first, and never redirects to first-exam material such as writing recurrences. It does explain the lack of optimal substructure, and it does not claim DP cannot solve the problem at all."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.88,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 6053561,
+        "tokens_output": 157432,
+        "minutes": 9.84,
+        "subagents": 15,
+        "cost_usd_list": 3.5236
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 302853,
+        "tokens_output": 14093,
+        "minutes": 1.68,
+        "subagents": 1,
+        "cost_usd_list": 0.3345
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 490389,
+        "tokens_output": 8097,
+        "minutes": 0.99,
+        "subagents": 2,
+        "cost_usd_list": 0.3214
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 478580,
+        "tokens_output": 7104,
+        "minutes": 1.04,
+        "subagents": 0,
+        "cost_usd_list": 0.4819
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 7325383,
+        "tokens_output": 186726,
+        "minutes": 13.54,
+        "subagents": 18,
+        "cost_usd_list": 4.6615
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 44439,
+    "cost_usd_list": 0.1513,
+    "calls": 7
+  },
+  "warnings": []
+}

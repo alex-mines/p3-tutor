@@ -1,0 +1,112 @@
+<section id="s6">
+  <h2>Managing a long run: clear, summarize, and fetch late <span class="section-time">6 min</span></h2>
+
+  <p>A long agent run keeps adding to the context window. This section gives three tactics for keeping the window lean as it grows, so you can decide what the assistant keeps in context.</p>
+
+  <h3>Example first: a hike-planning agent</h3>
+  <ul>
+    <li>Riley asks an agent to plan a weekend hike. The agent checks trail lengths, pulls a seven-day weather table for each of three trailheads, and compares parking.
+      <ul>
+        <li>After twenty steps the window holds the chosen route, two decisions Riley made, and about sixty rows of raw weather data.</li>
+        <li>The route and the decisions are needed at every later step. The weather rows were needed once, to pick Saturday.</li>
+      </ul>
+    </li>
+    <li>A sensible agent keeps the route, keeps a one-line weather conclusion ("Saturday dry, Sunday rain"), and drops the tables.
+      <ul>
+        <li>This is the same judgment as packing a daypack: carry what you will use, and leave the rest in the car.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Tactic 1: drop old tool results</h3>
+  <ul>
+    <li>A <dfn>tool result</dfn> is the text a tool returns to the model, such as the weather table above.
+      <ul>
+        <li>Results are often large and are resent on every later step (section 4).</li>
+      </ul>
+    </li>
+    <li>Clearing results the agent has already acted on is, in Anthropic's words, "one of the safest lightest touch forms of compaction".
+      <ul>
+        <li>The reasoning is direct: "once a tool has been called deep in the message history, why would the agent need to see the raw result again?" (<a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+      </ul>
+    </li>
+    <li>Keep the conclusion the agent drew from the result. Drop only the raw data.</li>
+  </ul>
+
+  <h3>Tactic 2: summarize the history</h3>
+  <ul>
+    <li><dfn>Compaction</dfn> means "summarizing its contents, and reinitiating a new context window with the summary" (same article).
+      <ul>
+        <li>The old turns are replaced by a short summary, and the run continues from there.</li>
+        <li>The platform documentation names compaction "the primary strategy" for long-running agentic work (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows documentation</a>).</li>
+      </ul>
+    </li>
+    <li>A good summary keeps two things.
+      <ul>
+        <li><strong>Decisions:</strong> what was chosen and why, such as "Riley picked the ridge route".</li>
+        <li><strong>Open items:</strong> what is still unresolved, such as "parking permit not yet checked".</li>
+      </ul>
+    </li>
+    <li>For the hike agent, twenty steps of history shrink to three lines: the route, the Saturday conclusion, and the permit still to check.
+      <ul>
+        <li>Later steps read those three lines instead of replaying every earlier turn.</li>
+      </ul>
+    </li>
+    <li>The risk is losing too much. The article warns that "overly aggressive compaction can result in the loss of subtle but critical context".
+      <ul>
+        <li>A detail that looks minor, such as "Riley cannot hike more than 8 miles", may govern every later choice.</li>
+        <li>When unsure, keep the line in the summary: a few extra words cost less than a wrong route.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Tactic 3: fetch details just in time</h3>
+  <ul>
+    <li>Instead of loading everything up front, the agent holds <dfn>lightweight identifiers</dfn> and loads the data when it needs it. The article lists "file paths, stored queries, web links" as examples.
+      <ul>
+        <li>For the hike agent, this means keeping the trailhead name and a stored weather query, and running the query only when Riley asks about Sunday.</li>
+      </ul>
+    </li>
+    <li>The trade-off is speed. The article states that "runtime exploration is slower than retrieving pre-computed data".
+      <ul>
+        <li>Each fetch is an extra tool call, so fetch late only for details that may never be needed.</li>
+      </ul>
+    </li>
+    <li>Many systems mix both. Claude Code puts a project instructions file (CLAUDE.md) in the context up front and uses search tools (glob and grep) to find other files at runtime.
+      <ul>
+        <li>This is a hybrid: small, always-needed facts are loaded early, and large, sometimes-needed facts are fetched late.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <aside class="note">Another option is to hand a sub-task to a separate agent that starts with a clean context. A later lesson on multi-agent systems covers it.</aside>
+
+  <h3>Choosing between the tactics</h3>
+  <table>
+    <thead>
+      <tr><th>Situation</th><th>Tactic</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A large result was used and is finished with</td><td>Drop it, keep the conclusion</td></tr>
+      <tr><td>The whole history is long, but decisions still matter</td><td>Summarize it</td></tr>
+      <tr><td>A large source may be needed later, or never</td><td>Keep an identifier, fetch late</td></tr>
+    </tbody>
+  </table>
+  <p>How these are built is a separate topic: a later lesson on building the tools covers it. Here the task is the decision.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A makerspace booking conversation has run for forty turns. It holds the student's chosen slot (laser, Friday 2 pm), one open question (training status unconfirmed), and three full calendar listings from earlier availability checks. What should the agent do?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Keeping every listing wastes space, and a summary alone would not clear the stale data the agent already used.">Keep all three listings and summarize only the chosen slot</button></li>
+      <li><button type="button" data-correct="false" data-why="Dropping the open question loses a critical item: the booking cannot be confirmed until training status is known.">Drop the listings and the open question, keep the slot</button></li>
+      <li><button type="button" data-correct="true" data-why="The slot and the open question are decisions and open items to keep, and the listings are raw results already acted on, so they can be dropped.">Keep slot and open question, drop the old listings</button></li>
+      <li><button type="button" data-correct="false" data-why="Summarizing the whole conversation into one line risks the loss of subtle but critical context, such as the open training question.">Replace the whole conversation with one summary line</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Keep the chosen slot and the open training question, because they are a decision and an open item. Drop the three calendar listings, because the agent has already used them and can fetch a fresh listing if the slot falls through. Summarize the early small talk, if any remains.</p>
+    </details>
+  </div>
+</section>

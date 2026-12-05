@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.55; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <h2>Terms</h2>
+  <ul>
+    <li><strong>Context</strong>: the tokens the model reads on one call; rebuilt every step.</li>
+    <li><strong>Context window</strong>: the limit on what one call can hold, including the reply.</li>
+    <li><strong>Context rot</strong>: recall of details falls as the context grows.</li>
+    <li><strong>Session</strong>: one visit; a new one starts with an empty context.</li>
+    <li><strong>Memory</strong>: notes the program saves outside the context and reloads next session.</li>
+    <li><strong>Retrieval</strong>: loading outside information into context only when a step needs it.</li>
+  </ul>
+  <h2>Decisions for the makerspace assistant</h2>
+  <ul>
+    <li><strong>Keep</strong>: the request, the chosen result, the tool descriptions.</li>
+    <li><strong>Clear</strong>: old tool results, such as a long calendar listing.</li>
+    <li><strong>Save</strong>: short, durable facts, such as training status and bookings made.</li>
+    <li><strong>Fetch</strong>: one manual page per question, through short pointers.</li>
+  </ul>
+  <p>Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

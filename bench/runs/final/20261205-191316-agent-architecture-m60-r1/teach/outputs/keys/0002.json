@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls and its weights do not change during chats, so a new session starts blank; only text the program saved and loads into the call reaches the model. Option a shows the belief that the window persists, and option b the belief that the assistant learns from chats."
+    },
+    {
+      "id": "q2",
+      "answer": 14000,
+      "tolerance": 0,
+      "rationale": "The inputs are 2,000, 3,000, 4,000 and 5,000 tokens, and 2,000 + 3,000 + 4,000 + 5,000 = 14,000. An answer of 5,000 counts only the last call and misses that every call is billed for what it reads."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "150 x 3,000 = 450,000 characters, and 450,000 / 3.5 is about 128,600 tokens, under 200,000 (about 167,000 with a 30% margin, still under). So the rule suggests including it, while the repeated per-call cost is worth watching."
+    },
+    {
+      "id": "q4",
+      "answer": "Save the training status outside the context window (in a note, file or database) so it can be loaded into the next session",
+      "accepted": [
+        "save it to a file",
+        "save the training status in a note or database and load it next session",
+        "write the training status to storage that the program reads back on Thursday",
+        "store it outside the chat and read it into the next session",
+        "write a note about the student's training and load it later"
+      ],
+      "rationale": "A new session starts with an empty message list, so only a fact the program wrote to storage on Monday and reads back on Thursday can reach the model. An answer that relies on the model remembering the chat shows the belief that the model keeps memory between sessions."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Context rot: as the number of tokens in the window grows, the model's ability to recall information from it decreases gradually, even under the limit. The call is not rejected (a), saved notes are a separate matter (b), and resent tokens are billed once per call, not twice (c)."
+    }
+  ]
+}

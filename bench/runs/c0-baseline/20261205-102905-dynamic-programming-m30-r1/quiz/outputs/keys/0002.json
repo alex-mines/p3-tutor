@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A subproblem must be a smaller instance of the same question, so its input is a smaller target amount a (0 to A) with the same coins: minCoins(a). The other options describe the history of a solution (which coin, how many coins, which coins) rather than a smaller instance of the problem; picking them shows the subproblem being confused with the path taken to reach it.",
+      "distractors": {
+        "a": "M4",
+        "c": "M4",
+        "d": "M4"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 13,
+      "tolerance": 0.5,
+      "rationale": "Let f(n) be the number of ways to reach stair n. The last move was 1, 2 or 3 stairs, so f(n) = f(n-1) + f(n-2) + f(n-3), with f(0) = 1 (one way to stand at the start) and f(negative) = 0. Then f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 7, f(5) = 13. An answer of 7 or 8 usually means the recurrence was built with only two terms or the base cases were set wrongly."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The recurrence steps from (i, j) to (i-1, j), (i, j-1) and (i-1, j-1), so it can reach any cell where one index is 0 while the other is not. An empty prefix has no common subsequence with anything, so the whole row i=0 and column j=0 are 0. Option a covers only one corner and leaves L(i, 0) and L(0, j) undefined; options b and d are not true in general or not enough.",
+      "distractors": {
+        "a": "M5",
+        "b": "M5",
+        "d": "M5"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Either the thief skips house i, which gives best(i-1), or robs it, which forces skipping house i-1, which gives v[i] + best(i-2). Take the larger. Options b and c add v[i] to a best(i-1) that may already include house i-1, breaking the no-neighbours rule; option d adds both and is not a choice at all.",
+      "distractors": {
+        "b": "M6",
+        "c": "M6",
+        "d": "M6"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": 35,
+      "tolerance": 0.5,
+      "rationale": "i takes the values 0 to 4, which is 5 values, and w takes the values 0 to 6, which is 7 values. Every pair is a distinct subproblem, so there are 5 * 7 = 35. An answer of 24 counts only 1..n and 1..W and forgets the base cases at 0; 10 adds instead of multiplying."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "ways(2) = ways(1) + ways(0) must equal 2 (1+1 and 2), so ways(0) = 1: there is exactly one way to climb zero stairs, the empty sequence of moves. Option a gives ways(2) = 1, which is wrong, and shows the 'nothing to do means 0' error. Options b and c give the wrong value for ways(2), which would make later values wrong too (ways(2) is 2, not 1 or 3).",
+      "distractors": {
+        "a": "M7",
+        "b": "M7",
+        "c": "M7"
+      }
+    }
+  ]
+}

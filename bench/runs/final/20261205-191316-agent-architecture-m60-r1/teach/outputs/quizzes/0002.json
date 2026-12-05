@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes a chat with your assistant at 5 pm. At 9 am the next day the same student opens a new chat. Which statement about the model in the new chat is correct?",
+      "options": [
+        {"id": "a", "text": "It still holds yesterday's chat, because its context window persists overnight"},
+        {"id": "b", "text": "It has learned from yesterday's chat, so its stored weights now include it"},
+        {"id": "c", "text": "It sees yesterday's chat only if the program saved it and loads it in"},
+        {"id": "d", "text": "It sees yesterday's chat only if the student types the date at the start"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent request makes 4 model calls. The first call reads 2,000 tokens, and every later call reads 1,000 tokens more than the call before it, because the program resends the whole history plus the new result. How many input tokens are processed across the 4 calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team has one 150-page equipment manual. Assume 3,000 characters per page and 3.5 characters per token, and use the rule of thumb that a knowledge base under 200,000 tokens can simply be included in the prompt. What does the rule suggest?",
+      "options": [
+        {"id": "a", "text": "Include it all, since about 129,000 tokens is under the rule's limit"},
+        {"id": "b", "text": "Retrieve pieces, since any manual over 100 pages must be split up"},
+        {"id": "c", "text": "Retrieve pieces, since pasted text does not count toward the window"},
+        {"id": "d", "text": "Include it all, since retrieval is always less accurate than pasting"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student's chat ends on Monday, and on Thursday the assistant must know that the student finished laser-cutter training. In one sentence, what must the program do on Monday for that to work?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A call carries 150,000 tokens of history and manual text, well under the model's window limit. Which risk remains for the quality of the answer?",
+      "options": [
+        {"id": "a", "text": "The API rejects the call because the history is too long"},
+        {"id": "b", "text": "The model forgets the previous session's saved notes entirely"},
+        {"id": "c", "text": "The program bills every token twice because it was resent"},
+        {"id": "d", "text": "The model may recall details in the long text less accurately"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+  <section id="s8">
+    <h2>Paste or retrieve? <span class="section-time">5 min</span></h2>
+
+    <h3>The college example</h3>
+    <ul>
+      <li>Suppose a course folder holds every lecture slide, and a student needs the answer to one exam question.
+        <ul>
+          <li>Option one: read the whole folder before answering.</li>
+          <li>Option two: search the folder, open the one or two slides that match, and answer from those.</li>
+        </ul>
+      </li>
+      <li>The assistant faces the same choice with a machine manual.
+        <ul>
+          <li><strong>Pasting</strong> puts the whole manual into the prompt on every call (option one).</li>
+          <li><dfn>Retrieval</dfn> fetches only the relevant parts of a knowledge base and appends them to the user's prompt (option two; <a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, contextual retrieval</a>).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The trade-off</h3>
+    <ul>
+      <li>Pasting is simple.
+        <ul>
+          <li>There is nothing to build, and the model sees every page, so no page can be missed.</li>
+          <li>Every pasted token is re-sent and billed on every call, as section 5 showed.</li>
+        </ul>
+      </li>
+      <li>Retrieval is cheaper per call.
+        <ul>
+          <li>Only a few excerpts travel with the question, so each call carries fewer tokens.</li>
+          <li>It can miss the right page, and then the model answers without it.</li>
+        </ul>
+      </li>
+      <li>Retrieval also has a build cost.
+        <ul>
+          <li>Someone must write and test the search step.</li>
+          <li>A later section covers how it is built; here the task is only the decision.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>The rule of thumb</h3>
+    <ul>
+      <li>Anthropic's advice: if the knowledge base is smaller than 200,000 tokens (about 500 pages), include all of it in the prompt, with no need for retrieval.
+        <ul>
+          <li>It dates from 2024 and is a rule of thumb, not a law.</li>
+          <li>Context length also affects quality: even large windows are subject to context pollution and information relevance concerns (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</li>
+        </ul>
+      </li>
+      <li>Its general advice is to do the simplest thing that works.
+        <ul>
+          <li>For a small document, the simplest thing is pasting.</li>
+          <li>Add retrieval only when the document is too big, or the bill is too high.</li>
+        </ul>
+      </li>
+      <li>Do not trust the page count alone.
+        <ul>
+          <li>At 3,000 characters per page, 200,000 tokens is about 233 pages, not 500, because pages differ in density.</li>
+          <li>Compute the token count of your own manuals with the section 3 rule (characters divided by 3.5), and compare that with 200,000.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Three cases, worked</h3>
+    <table>
+      <thead>
+        <tr><th>Case</th><th>Size</th><th>Tokens</th><th>Decision</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>One 40-page manual</td><td>40 &times; 3,000 = 120,000 characters</td><td>120,000 / 3.5 &asymp; 34,000</td><td>Paste: far under 200,000.</td></tr>
+        <tr><td>12 manuals, 4,000 pages</td><td>4,000 &times; 3,000 = 12 million characters</td><td>12M / 3.5 &asymp; 3.4 million</td><td>Retrieve: about 17 times the limit.</td></tr>
+        <tr><td>A 2-page policy</td><td>6,000 characters</td><td>6,000 / 3.5 &asymp; 1,700</td><td>Paste: retrieval would cost more than it saves.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>A decision order</h3>
+    <ol>
+      <li>Estimate the tokens: characters divided by 3.5.
+        <ul>
+          <li>Newer tokenizers give about 30% more tokens, so leave a margin when the result is close to the limit.</li>
+        </ul>
+      </li>
+      <li>If the total is far under 200,000, paste.
+        <ul>
+          <li>Check that the paste leaves room for instructions, history and the reply, which share the same window.</li>
+        </ul>
+      </li>
+      <li>If it is over, or if the repeated bill is too high for the sponsor's budget, retrieve.
+        <ul>
+          <li>Pasting 34,000 tokens on each of ten calls bills 340,000 input tokens, while ten retrieved excerpts of about 1,200 tokens bill 12,000.</li>
+          <li>The saving is real, but it is only worth taking if the excerpts reliably contain the right page.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think that a bigger window removes the need for retrieval. A large window only raises the size limit; it does not remove the per-call bill or the drop in focus that long contexts bring.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Use the rule above. Which choice is right for the 40-page manual, the 12 manuals and the 2-page policy, in that order?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Retrieval everywhere looks cheaper per call, but for 34,000 tokens and 1,700 tokens it adds a search step that can miss a page, and saves little.">Manual: retrieve. Twelve manuals: retrieve. Policy: retrieve.</button></li>
+        <li><button type="button" data-correct="true" data-why="The manual and the policy fit easily under 200,000 tokens. The 12 manuals total about 3.4 million tokens, far over the limit, so they need retrieval.">Manual: paste. Twelve manuals: retrieve. Policy: paste.</button></li>
+        <li><button type="button" data-correct="false" data-why="Pasting 3.4 million tokens exceeds the size of the window, so the call would be rejected (section 5), long before cost became the concern.">Manual: paste. Twelve manuals: paste. Policy: paste.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Paste the 40-page manual (about 34,000 tokens), retrieve from the 12 manuals (about 3.4 million tokens) and paste the 2-page policy (about 1,700 tokens). Only the 12 manuals exceed the 200,000-token rule of thumb.</p>
+      </details>
+    </div>
+
+    <aside class="note">The makerspace manuals are Riley's own case: count their characters, divide by 3.5, and decide before building anything. Section 12 asks for this decision, defended in two sentences.</aside>
+  </section>

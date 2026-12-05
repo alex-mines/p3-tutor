@@ -1,0 +1,78 @@
+  <section id="summary">
+    <h2>Summary <span class="section-time">5 min</span></h2>
+    <p>This lesson gave you three decisions for the makerspace assistant: what it keeps in context, what it saves between sessions, and how it finds the right page in a long manual. The points below hold the whole lesson.</p>
+    <div class="box summary">
+      <span class="label">Key points</span>
+      <ul>
+        <li>The context window is finite and counts everything.
+          <ul>
+            <li>Instructions, tool descriptions, history, tool results and the reply all share one fixed budget of tokens.</li>
+            <li>Anything outside the window, the model cannot see.</li>
+          </ul>
+        </li>
+        <li>History is resent on every step, so cost grows.
+          <ul>
+            <li>The model has no memory of its own; the program sends the whole conversation again each call.</li>
+            <li>Step 10 therefore costs more than step 2, even for the same question.</li>
+          </ul>
+        </li>
+        <li>Keep the context lean, because of context rot.
+          <ul>
+            <li>More text is not better: relevant facts get lost among noise.</li>
+            <li>Drop old tool results, summarize long history, and fetch details only when needed.</li>
+          </ul>
+        </li>
+        <li>Notes bridge sessions.
+          <ul>
+            <li>A new session starts empty, so the assistant writes what matters (training status, preferences) to a file and reads it back at the start.</li>
+            <li>Save facts, not the transcript.</li>
+          </ul>
+        </li>
+        <li>Retrieval finds the page.
+          <ul>
+            <li>A long manual stays outside the window; the assistant searches it and loads only the few passages that answer the question.</li>
+            <li>Each passage should carry its machine name and section.</li>
+          </ul>
+        </li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain what the makerspace assistant keeps in context, what it saves between sessions, and what it fetches from the manuals. Give one fact for each, and say why it belongs there.</p>
+    </div>
+
+    <h3>The three decisions at a glance</h3>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Makerspace example</th><th>Test to apply</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Keep in context</td><td>Today's question, the calendar result for Friday</td><td>Is it needed for the next step?</td></tr>
+        <tr><td>Save between sessions</td><td>A student's training status</td><td>Will it matter at the next visit?</td></tr>
+        <tr><td>Fetch when needed</td><td>The lens-cleaning page of the laser manual</td><td>Is it too long to hold, but easy to look up?</td></tr>
+      </tbody>
+    </table>
+    <p>Apply these three tests whenever a new fact arrives. They also apply to the design you bring to your team.</p>
+
+    <h3>Next</h3>
+    <p>The following lessons build on this design.</p>
+    <ul>
+      <li>Building the tools: how summarizing, clearing old results and writing notes are actually implemented.</li>
+      <li>Workflows versus agents: when a fixed sequence of steps is a better choice than an agent that decides its own steps.</li>
+      <li>Multi-agent systems: how work can be split across several agents, each with its own context.</li>
+    </ul>
+    <p>How retrieval is designed in detail also has its own later lesson. Today you only needed the decision.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, the best next step because it covers the same problem you just worked on: choosing the smallest useful set of information for each step of an agent. It also names the tactics from this lesson, including summarizing, clearing old results, fetching just in time and keeping notes.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: what the window holds, how it fills as a conversation grows, and what happens at the limit.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: how an assistant writes notes to files and reads them in a later session. Read it for the pattern; the details belong to the lesson on building the tools.</li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Introducing Contextual Retrieval</a>: why a piece cut out of a long document can lose its meaning, and how to keep it findable. This is the idea behind labelling each passage with its machine and section.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> no community has been vetted yet, so I am not pointing you to one. Ask the tutor, and I can look for a suitable one for you. The real test is closer to home: bring your team's memory design to your own design review. Defend what stays in context, what is saved, and what is fetched, and see which questions your teammates raise.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>

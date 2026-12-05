@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "D(i,j) needs the row below and the cell to its right, so rows must run last to first and each row right to left. Options a and c read cells below that are not filled yet; option b reads the right neighbour before it is filled."
+    },
+    {
+      "id": "q2",
+      "answer": 41,
+      "tolerance": 0,
+      "rationale": "table[2] = 2*1 + 1 = 3, table[3] = 2*3 + 1 = 7, table[4] = 2*7 + 3 = 17, table[5] = 2*17 + 7 = 41. An answer of 17 stops one step early."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "fib_memo(4) calls fib_memo(3), then fib_memo(2), then fib_memo(1), which is a base case and is stored first. Choosing n = 4 shows the belief that top-down computes the top answer first. Choosing n = 0 forgets that fib_memo(n-1) runs before fib_memo(n-2)."
+    },
+    {
+      "id": "q4",
+      "answer": "no",
+      "accepted": ["no.", "No", "no, it does not", "it does not", "no it does not", "nope"],
+      "rationale": "Without a lookup before computing, the stored values are never reused, so every subproblem is still recomputed and the call count equals the naive count. Both halves are needed: look up before computing, and store before returning."
+    },
+    {
+      "id": "q5",
+      "answer": 11,
+      "tolerance": 0,
+      "rationale": "Row 0: 1 1 1 1. Row 1: 1 2 3 4. Row 2: 1 0 3 7, because P(2,1) = 0 is closed, P(2,2) = 3 + 0 = 3 and P(2,3) = 4 + 3 = 7. Row 3: 1 1 4 11, because P(3,1) = 0 + 1 = 1, P(3,2) = 3 + 1 = 4 and P(3,3) = 7 + 4 = 11."
+    }
+  ]
+}

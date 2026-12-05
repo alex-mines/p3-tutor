@@ -1,0 +1,38 @@
+  <section id="s5">
+    <h2>Memory between sessions: notes <span class="section-time">1 min</span></h2>
+    <p>Example first: a hiker writes a trail log after each trip and reads it before the next.</p>
+    <ul>
+      <li><strong>The model keeps nothing between calls.</strong>
+        <ul>
+          <li>A new session starts with an empty context.</li>
+        </ul>
+      </li>
+      <li><dfn>Memory</dfn> is the program writing notes outside the context window, then reading them back at the start of the next session.
+        <ul>
+          <li>Anthropic describes an agent that "regularly writes notes persisted to memory outside of the context window", such as a <code>NOTES.md</code> file (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</li>
+          <li>A memory tool can store these notes as files in a directory the developer manages (<a href="https://www.anthropic.com/news/context-management">Context management</a>).</li>
+        </ul>
+      </li>
+      <li>Makerspace case: the assistant saves "student completed laser cutter training" and reads it at the next visit.</li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers earlier chats on its own." It does not: only notes the program saved and reloaded reach a new session.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which fact is worth saving for the next visit?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Saving the whole transcript refills the next context with mostly irrelevant text.">The full transcript of today's chat</button></li>
+        <li><button type="button" data-correct="true" data-why="Training status is short, durable, and needed again at the next visit.">Student finished laser cutter training</button></li>
+        <li><button type="button" data-correct="false" data-why="A one-off weather question has no value at the next visit.">Student asked about today's weather</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The training status. Save short facts that stay true and that a later session needs. Skip the transcript and one-off questions. A later lesson covers how the saving is built.</p>
+      </details>
+    </div>
+  </section>

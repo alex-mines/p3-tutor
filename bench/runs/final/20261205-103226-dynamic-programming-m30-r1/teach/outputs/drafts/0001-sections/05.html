@@ -1,0 +1,75 @@
+<section id="s5">
+  <h2>Misconception: top-down does not compute the top answer first <span class="section-time">3 min</span></h2>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>Wrong idea:</strong> top-down computes the answer for n first, then fills in the smaller cases.</p>
+    <ul>
+      <li>Why it is tempting: the call begins at the top, with <code>fib_memo(n)</code>.
+        <ul><li>"Top-down" describes where the recursion starts, not the order in which answers are produced.</li></ul>
+      </li>
+      <li>What is true: <code>fib_memo(n)</code> cannot return until <code>fib_memo(n-1)</code> and <code>fib_memo(n-2)</code> return.
+        <ul><li>The first value stored in the memo is therefore a base case, never F(n).</li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>The code being traced</h3>
+  <pre><code>fib_memo(n, memo):
+    if n in memo: return memo[n]
+    if n &lt;= 1: memo[n] = n; return n
+    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    return memo[n]</code></pre>
+  <pre><code>def fib_memo(n, memo):
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        memo[n] = n
+        return n
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]</code></pre>
+
+  <div class="box worked">
+    <span class="label">Worked trace: fib_memo(5), empty memo</span>
+    <p>Python evaluates <code>fib_memo(n-1)</code> completely before it starts <code>fib_memo(n-2)</code>.</p>
+    <ol>
+      <li>Call 5, then 4, then 3, then 2, then 1. Each call waits; nothing is stored yet.</li>
+      <li><code>fib_memo(1)</code> is a base case. <strong>Store F(1) = 1</strong> and return.</li>
+      <li>Call 2 now makes its second call, <code>fib_memo(0)</code>. <strong>Store F(0) = 0</strong>.</li>
+      <li>Call 2 has both values. <strong>Store F(2) = 1</strong>.</li>
+      <li>Call 3 needs <code>fib_memo(1)</code>: a memo hit, no new store. <strong>Store F(3) = 2</strong>.</li>
+      <li>Call 4 needs <code>fib_memo(2)</code>: a hit. <strong>Store F(4) = 3</strong>.</li>
+      <li>Call 5 needs <code>fib_memo(3)</code>: a hit. <strong>Store F(5) = 5</strong>.</li>
+    </ol>
+    <p>Order of first stores: F(1), F(0), F(2), F(3), F(4), F(5). The top answer is stored last.</p>
+  </div>
+
+  <ul>
+    <li>Quick test for any top-down trace: ask which call reaches a base case first.
+      <ul><li>With <code>fib_memo(n-1)</code> written first, the leftmost chain of calls reaches n = 1 before any call returns.</li></ul>
+    </li>
+    <li>Outdoor analogy: planning a hike from the summit back to the trailhead.
+      <ul><li>You name the summit first, but you cannot confirm the total distance until every leg below it is measured.</li></ul>
+    </li>
+    <li>Housework analogy: to clear a stack of dishes, you start at the top plate.
+      <ul><li>You cannot report the stack finished until the bottom plate is washed, so the result is completed from the bottom up.</li></ul>
+    </li>
+    <li>Consequence for exams: tracing top-down code means following calls down, then recording values as they return up.
+      <ul><li>This is the same dependency order that bottom-up uses; top-down only discovers it through recursion (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).</li></ul>
+    </li>
+  </ul>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Trace <code>fib_memo(4)</code> with an empty memo, using the code above. List the calls in order, marking each memo hit. Then state the order in which memo cells are first filled.</p>
+    <details>
+      <summary>Show the answer</summary>
+      <ol>
+        <li>Calls: 4, 3, 2, 1 (store F(1)), 0 (store F(0)).</li>
+        <li>Call 2 returns (store F(2)); call 3 calls 1 (hit); call 3 returns (store F(3)).</li>
+        <li>Call 4 calls 2 (hit); call 4 returns (store F(4)).</li>
+      </ol>
+      <p>First-fill order: F(1), F(0), F(2), F(3), F(4). The top cell, F(4), is filled last.</p>
+    </details>
+  </div>
+</section>

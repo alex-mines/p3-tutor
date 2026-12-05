@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Quiz 2: From recurrence to code",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A bottom-up table D has rows 0 to 4 and columns 0 to 4. Each cell D(i,j) is computed from D(i+1,j) and D(i,j+1), and the last row and last column are already filled. Which fill order is valid for the remaining cells?",
+      "options": [
+        {"id": "a", "text": "Rows first to last, each left to right"},
+        {"id": "b", "text": "Rows last to first, each left to right"},
+        {"id": "c", "text": "Columns first to last, each top to bottom"},
+        {"id": "d", "text": "Rows last to first, each right to left"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A recurrence is T(0) = 1, T(1) = 1, and T(n) = 2*T(n-1) + T(n-2) for n >= 2. A bottom-up loop fills table[2], table[3], and so on up to table[5]. What value does table[5] hold when the loop ends?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A top-down function fib_memo(n, memo) returns the stored answer if n is in memo. Otherwise, for n <= 1 it stores n and returns it, and for larger n it calls fib_memo(n-1, memo), then fib_memo(n-2, memo), stores their sum and returns it. Starting with an empty memo, fib_memo(4, memo) is called. Which entry is stored in the memo first?",
+      "options": [
+        {"id": "a", "text": "The entry for n = 4"},
+        {"id": "b", "text": "The entry for n = 3"},
+        {"id": "c", "text": "The entry for n = 1"},
+        {"id": "d", "text": "The entry for n = 0"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A student converts naive recursive f(n) = f(n-1) + f(n-2) by adding the line memo[n] = result just before the return, but never checks the memo before computing. Compared with the naive version, does the number of recursive calls fall? Answer yes or no."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Campus paths use P(r,c) = P(r-1,c) + P(r,c-1), with P(0,c) = 1 and P(r,0) = 1, except that P(r,c) = 0 for the closed block (2,1). Rows and columns are numbered from 0. What is P(3,3)?"
+    }
+  ]
+}

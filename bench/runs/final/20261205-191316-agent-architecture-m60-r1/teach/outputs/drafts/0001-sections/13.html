@@ -1,0 +1,26 @@
+  <section id="summary">
+    <h2>Summary <span class="section-time">3 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Every memory choice decides what text goes into the next model call. The model keeps nothing between calls; the program resends what it chooses.</li>
+        <li>Keep in context only the smallest set of high-signal text, measured in tokens (about 3.5 characters each). Each step resends the history, so total cost grows faster than the number of steps, and long contexts lower recall gradually.</li>
+        <li>Save between sessions only what the program writes down, such as one short note per student. Read it at the start of a visit and update it after a booking.</li>
+        <li>Find the right page by size. Under about 200,000 tokens, paste the manual; above that, retrieve a handful of small pieces, matched by meaning or by exact wording.</li>
+        <li>Trim when the window fills. Clear old tool results first, and summarise only when needed, because a summary can lose a detail.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain why the assistant forgets between sessions and what the team should save so it does not.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic Engineering), the best next step because it extends this lesson's central rule: keep the smallest set of high-signal text in context. Read it before the design review and note which of its techniques your assistant already uses.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: what counts toward the limit and what happens when you reach it. Use it to check your token estimates.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: file-based notes that your own application runs. Compare its pattern with your per-student record.</li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a>: retrieval (RAG), chunking and the 200,000-token rule. Read it when the manuals outgrow the window.</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/glossary">Glossary</a>: definitions of token and context window, for quick reference.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the makerspace's own staff and the senior design team's faculty advisor. Ask the staff for the questions students really ask, and run the assistant on those questions against the real manuals. Show the advisor your paste-or-retrieve choice and your saved record, with the reasons.</p>
+    <p><strong>Coming next:</strong> the next lessons cover tools, workflows versus agents, and multi-agent designs.</p>
+  </section>

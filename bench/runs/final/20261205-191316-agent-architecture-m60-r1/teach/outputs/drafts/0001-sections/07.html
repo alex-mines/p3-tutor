@@ -1,0 +1,135 @@
+<section id="s7">
+  <h2>Notes as memory: training status <span class="section-time">5 min</span></h2>
+
+  <p>Section 6 ended with a rule: nothing survives a session unless the program saves it. This section shows what to save for the makerspace assistant, using one concrete case.</p>
+
+  <h3>The case</h3>
+  <ul>
+    <li>Priya completes the laser-cutter training on Monday.
+      <ul>
+        <li>On Thursday she asks the assistant to book the laser cutter.</li>
+        <li>The assistant starts with an empty window, so it must find out whether she is trained.</li>
+      </ul>
+    </li>
+    <li>Pasting every past chat into the window would cost tokens on every call (section 3).
+      <ul>
+        <li>The assistant needs one fact, not the history.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The pattern: structured note-taking</h3>
+  <ul>
+    <li><dfn>Structured note-taking</dfn> means the agent regularly writes notes that are persisted to memory outside the context window.
+      <ul>
+        <li>The notes are pulled back into the context window at later times (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</li>
+        <li>That post's examples are a to-do list and a <code>NOTES.md</code> file.</li>
+      </ul>
+    </li>
+    <li>For the makerspace, the note is one small record per student.
+      <ul>
+        <li>Read it at the start of a visit, and put only that record in the window.</li>
+        <li>Update it after something changes, such as a completed training.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Example record</h3>
+  <p>Riley already reads JSON, so the record is a plain dict. Each field answers a question the assistant will ask on the next visit.</p>
+  <pre><code>{
+  "student_id": "s-1042",
+  "trainings": [
+    {"machine": "laser cutter", "completed": "2026-11-02"},
+    {"machine": "band saw", "completed": "2026-09-21"}
+  ],
+  "last_updated": "2026-11-02"
+}</code></pre>
+  <ul>
+    <li>An identifier, not a chat log, names the student.</li>
+    <li><code>last_updated</code> lets the assistant tell a fresh record from a stale one.</li>
+  </ul>
+
+  <h3>Design table</h3>
+  <table>
+    <thead>
+      <tr><th>Question</th><th>Decision</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>What to write</td><td>Machine, completion date, last-updated date</td><td>These are the facts a booking decision needs.</td></tr>
+      <tr><td>When to write</td><td>After a training is confirmed, not mid-conversation</td><td>One write per change keeps the record correct.</td></tr>
+      <tr><td>What to leave out</td><td>The chat transcript, manual text, anything copied from elsewhere</td><td>Each extra line is paid for in tokens on every later read.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>One visit, step by step</h3>
+  <ol>
+    <li>Priya opens a chat on Thursday, and the program reads her record, <code>s-1042</code>.
+      <ul>
+        <li>Only that record, about 60 tokens, enters the window.</li>
+      </ul>
+    </li>
+    <li>The assistant sees the laser-cutter training dated 2026-11-02 and proceeds with the booking.</li>
+    <li>She mentions finishing the band-saw refresher.
+      <ul>
+        <li>After the front desk confirms it, the program updates the record and <code>last_updated</code>.</li>
+      </ul>
+    </li>
+    <li>The chat ends and the window is discarded, but the record remains for the next visit.</li>
+  </ol>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"A note is only useful if it holds everything." The opposite holds: a note is read on every visit, so each unneeded line is a recurring cost. If a fact is never used in a decision, leave it out.</p>
+  </div>
+
+  <h3>Who does the saving</h3>
+  <ul>
+    <li>The model cannot write to disk; the program does.
+      <ul>
+        <li>This is the loop from record 0002: the model requests an action and the program carries it out.</li>
+      </ul>
+    </li>
+    <li>Anthropic's memory tool follows this split.
+      <ul>
+        <li>It is client-side: "Claude requests file operations, and your application runs them" (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool docs</a>).</li>
+        <li>A <code>/memories</code> directory is mapped to real storage, such as a per-user directory or database keys.</li>
+      </ul>
+    </li>
+    <li>Safety is the program's job.
+      <ul>
+        <li>The docs state: "Your application runs every file operation Claude requests, so these safeguards are your responsibility."</li>
+        <li>In practice that means validating every path the model asks to open and capping file sizes.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <aside class="note">Your team may choose a database instead of the memory tool, with one row per student. The lesson teaches the idea: a small record, kept outside the window, read back when relevant. Tool definitions, and how the program runs these operations, come in a later lesson.</aside>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>A student, s-2210, has just completed the 3D-printer training today, 2026-12-05. She has no earlier record.</p>
+    <ul>
+      <li>Write the record the assistant should save.</li>
+      <li>Name one thing you deliberately left out, and say why.</li>
+    </ul>
+    <details>
+      <summary>Show a suggested record</summary>
+      <pre><code>{
+  "student_id": "s-2210",
+  "trainings": [
+    {"machine": "3D printer", "completed": "2026-12-05"}
+  ],
+  "last_updated": "2026-12-05"
+}</code></pre>
+      <ul>
+        <li>The record is new, so it holds one training entry.</li>
+        <li>Left out: the conversation in which she reported the training.
+          <ul>
+            <li>The booking decision needs only the machine and the date, and a transcript would be paid for on every later read.</li>
+          </ul>
+        </li>
+        <li>If she already had a record, you would append to <code>trainings</code> and update <code>last_updated</code>, not replace the record.</li>
+      </ul>
+    </details>
+  </div>
+</section>

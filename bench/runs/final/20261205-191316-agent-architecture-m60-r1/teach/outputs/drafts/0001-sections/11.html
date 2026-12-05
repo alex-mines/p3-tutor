@@ -1,0 +1,89 @@
+<section id="worked">
+  <h2>Worked example: tracing a booking request <span class="section-time">7 min</span></h2>
+
+  <p>This section applies all three decisions to one request, with exact arithmetic. Riley types: <em>"Book the laser cutter for Friday 2 pm and tell me the maximum material thickness."</em></p>
+
+  <aside class="note">Every number below is an illustrative assumption chosen to make the arithmetic checkable. Measure the real values for your own prompts and tools before you size a budget.</aside>
+
+  <h3>Assumptions</h3>
+  <ul>
+    <li>The system prompt plus tool descriptions total 1,500 tokens, and Riley's message is 30 tokens. Both are resent on every call.</li>
+    <li>Each model request for a tool adds about 50 tokens to the history. The final reply is 100 tokens.</li>
+    <li>Tool results: saved note 200, calendar 800, manual excerpt 1,200 (the 3 best chunks), booking confirmation 50.</li>
+  </ul>
+
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p>Trace the five model calls. Input size means everything the model reads in that call.</p>
+    <ol>
+      <li><strong>Fix the base: 1,500 + 30 = 1,530 tokens.</strong> Reason: the model keeps nothing itself, so the program resends the instructions and the question every call.</li>
+      <li><strong>Call 1 reads 1,530.</strong> The model requests <code>read_student_note</code> (50 tokens). The program loads the saved note and returns it (200 tokens). Reason: the note lives outside the window, and only the loaded text enters it.</li>
+      <li><strong>Call 2 reads 1,530 + 50 + 200 = 1,780.</strong> The model requests <code>check_calendar</code> (50); the result is 800. Reason: the history now holds the first request and its result.</li>
+      <li><strong>Call 3 reads 1,780 + 50 + 800 = 2,630.</strong> The model requests <code>search_manuals</code> (50); the result is the 1,200-token excerpt. Reason: only 3 chunks come back, not the whole manual.</li>
+      <li><strong>Call 4 reads 2,630 + 50 + 1,200 = 3,880.</strong> The model requests <code>book_slot</code> (50); the result is 50. Reason: it now has the free slot and the thickness limit, so it can act.</li>
+      <li><strong>Call 5 reads 3,880 + 50 + 50 = 3,980.</strong> The model writes the 100-token reply. Final context: 3,980 + 100 = 4,080. Reason: the reply is also text in the window.</li>
+      <li><strong>Add the inputs: 1,530 + 1,780 + 2,630 + 3,880 + 3,980 = 13,800 tokens processed.</strong> Reason: each call is billed for what it reads, so the total is far more than the final 4,080.</li>
+    </ol>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Call</th><th>Model output</th><th>Result added after</th><th>Input size</th><th>Running total of inputs</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>read_student_note (50)</td><td>200</td><td>1,530</td><td>1,530</td></tr>
+      <tr><td>2</td><td>check_calendar (50)</td><td>800</td><td>1,780</td><td>3,310</td></tr>
+      <tr><td>3</td><td>search_manuals (50)</td><td>1,200</td><td>2,630</td><td>5,940</td></tr>
+      <tr><td>4</td><td>book_slot (50)</td><td>50</td><td>3,880</td><td>9,820</td></tr>
+      <tr><td>5</td><td>final reply (100)</td><td>none</td><td>3,980</td><td>13,800</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Check by a second route.</strong> Each input is the previous input plus 50 plus the previous result. The increments are 250, 850, 1,250 and 100. Then 1,530 + 250 = 1,780; + 850 = 2,630; + 1,250 = 3,880; + 100 = 3,980. All four match the table. Output totals 4 &times; 50 + 100 = 300 tokens; outputs are usually priced differently from inputs, so this lesson counts inputs only.</p>
+
+  <p><strong>Where the 13,800 goes.</strong> Count how many calls reread each piece of text.</p>
+  <ul>
+    <li>Base text: 1,530 &times; 5 calls = 7,650, about 55% of the total.</li>
+    <li>Saved note: 200 &times; 4 calls = 800. Calendar: 800 &times; 3 calls = 2,400. Excerpt: 1,200 &times; 2 calls = 2,400. Confirmation: 50 &times; 1 call = 50.</li>
+    <li>Model requests: 50 &times; (4 + 3 + 2 + 1) = 500.</li>
+    <li>Sum: 7,650 + 800 + 2,400 + 2,400 + 50 + 500 = 13,800, matching the table.</li>
+  </ul>
+  <p>Early results are reread the most, so a large result that arrives early is the costliest to keep.</p>
+
+  <h3>Three design changes</h3>
+  <p>Each change below is applied to the baseline alone, and the call shape stays at five calls for comparison.</p>
+
+  <ol>
+    <li><strong>(a) Paste the 34,000-token manual instead of retrieving.</strong> The manual becomes part of the fixed text, so every call grows by 34,000. Reason: pasting is simple, but the model rereads the manual on every call. Five calls add 5 &times; 34,000 = 170,000 tokens, so the total is 13,800 + 170,000 = 183,800, about 13 times the baseline. Dropping the search step would trim 1,250 tokens from calls 4 and 5, which is minor against 34,000.</li>
+    <li><strong>(b) Clear the 800-token calendar result before call 4.</strong> Assume the model has already settled on the free Friday 2 pm slot, so the raw calendar is no longer needed. Reason: the cleared text is not resent. Calls 4 and 5 each shrink by 800, saving 1,600 in total. Clearing only before call 5 would save 800.</li>
+    <li><strong>(c) Skip the saved note and ask Riley's training status instead.</strong> Call 1 now ends with a 50-token question and Riley answers in 30 tokens (assumed). Later calls carry 80 tokens instead of 250, a saving of 170 per call over four calls. Reason: the question is cheaper than the note read, but it costs Riley a turn on every visit and relies on what the student remembers.</li>
+  </ol>
+
+  <table>
+    <thead>
+      <tr><th>Design</th><th>Inputs for calls 1 to 5</th><th>Total processed</th><th>Final context</th><th>Change in total</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Baseline</td><td>1,530 / 1,780 / 2,630 / 3,880 / 3,980</td><td>13,800</td><td>4,080</td><td>none</td></tr>
+      <tr><td>(a) Paste manual</td><td>35,530 / 35,780 / 36,630 / 37,880 / 37,980</td><td>183,800</td><td>38,080</td><td>+170,000</td></tr>
+      <tr><td>(b) Clear calendar</td><td>1,530 / 1,780 / 2,630 / 3,080 / 3,180</td><td>12,200</td><td>3,280</td><td>&minus;1,600</td></tr>
+      <tr><td>(c) Re-ask status</td><td>1,530 / 1,610 / 2,460 / 3,710 / 3,810</td><td>13,120</td><td>3,910</td><td>&minus;680</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Re-verification.</strong> (a) 35,530 + 35,780 + 36,630 + 37,880 + 37,980 = 183,800, which equals 13,800 + 170,000. (b) 1,530 + 1,780 + 2,630 + 3,080 + 3,180 = 12,200, which equals 13,800 &minus; 1,600. (c) 1,530 + 1,610 + 2,460 + 3,710 + 3,810 = 13,120, which equals 13,800 &minus; 680.</p>
+
+  <p>The ranking is the finding. Pasting the manual moves the total by two orders more than trimming does, so the page-finding decision dominates this budget. Trimming helps modestly, and the note helps by saving Riley's time rather than tokens. How retrieval and trimming are built is for a later lesson.</p>
+
+  <h3>Design choices and why</h3>
+  <table>
+    <thead>
+      <tr><th>Decision</th><th>Choice for the makerspace assistant</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Kept in context</td><td>Instructions, tool descriptions, the request, and current results (calendar, excerpt, confirmation); old results cleared once used</td><td>The model can only use text in the window, and everything in it is resent each call.</td></tr>
+      <tr><td>Saved between sessions</td><td>One short note per student with training status, read at the visit start</td><td>The window is empty next session; a 200-token note beats re-asking every visit.</td></tr>
+      <tr><td>How the page is found</td><td>Retrieve the best 3 chunks, about 1,200 tokens, for a 34,000-token manual</td><td>It cuts 34,000 tokens per call to 1,200 once, at the risk of missing the right page.</td></tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,117 @@
+  <section id="s4">
+    <h2>Top-down: add a memo <span class="section-time">4 min</span></h2>
+    <p>Top-down needs no new recursion. It takes the naive recursion and adds two lines around it. A <dfn>memo</dfn> is a lookup table (a dictionary) that remembers each answer already computed.</p>
+    <ul>
+      <li>Before computing: if the input is in the memo, return the stored answer.
+        <ul><li>This is a <em>memo hit</em>. It costs one lookup and makes no further calls.</li></ul>
+      </li>
+      <li>Before returning: store the computed answer in the memo.
+        <ul><li>Every later call with the same input then becomes a hit.</li></ul>
+      </li>
+    </ul>
+    <p>Think of mowing a lawn by sections. You write each finished section on a card, and you skip any section already on the card.</p>
+
+<pre><code>fib_memo(n, memo):
+    if n in memo: return memo[n]
+    if n &lt;= 1: result = n
+    else: result = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    memo[n] = result
+    return result</code></pre>
+
+<pre><code>def fib_memo(n, memo):
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        result = n
+    else:
+        result = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    memo[n] = result
+    return result
+
+fib_memo(5, {})   # 5</code></pre>
+
+    <ul>
+      <li>The memo is one dictionary shared by every call.
+        <ul><li>The caller passes a fresh empty one, <code>{}</code>, and the recursive calls pass the same object down.</li></ul>
+      </li>
+      <li>The store happens before the return, on every path.
+        <ul><li>If a branch returned without storing, its answer would be recomputed later.</li></ul>
+      </li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 350" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Call tree of fib_memo(5). Six calls compute a value; three calls are memo hits and stop at once.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="400" y1="48" x2="270" y2="72"/>
+          <line x1="400" y1="48" x2="540" y2="72"/>
+          <line x1="260" y1="108" x2="175" y2="132"/>
+          <line x1="260" y1="108" x2="380" y2="132"/>
+          <line x1="170" y1="168" x2="100" y2="192"/>
+          <line x1="170" y1="168" x2="270" y2="192"/>
+          <line x1="95" y1="228" x2="55" y2="252"/>
+          <line x1="95" y1="228" x2="140" y2="252"/>
+        </g>
+        <g fill="none" stroke-width="2">
+          <rect x="360" y="12" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="220" y="72" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="130" y="132" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="55" y="192" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="15" y="252" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="100" y="252" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="480" y="72" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+          <rect x="320" y="132" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+          <rect x="210" y="192" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="400" y="36">fib(5)</text>
+          <text x="260" y="96">fib(4)</text>
+          <text x="170" y="156">fib(3)</text>
+          <text x="95" y="216">fib(2)</text>
+          <text x="55" y="276">fib(1)</text>
+          <text x="140" y="276">fib(0)</text>
+          <text x="540" y="96" style="fill: var(--muted)">fib(3) hit</text>
+          <text x="380" y="156" style="fill: var(--muted)">fib(2) hit</text>
+          <text x="270" y="216" style="fill: var(--muted)">fib(1) hit</text>
+          <text x="20" y="330" text-anchor="start">Solid: computed. Dashed: memo hit, no calls below it.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. The naive tree for fib(5) has 15 calls. With the memo, 6 calls compute a value and 3 return a stored one. Each subproblem is solved once.</figcaption>
+    </figure>
+
+    <p>Read the figure in call order, left to right.</p>
+    <ol>
+      <li>The calls descend from <code>fib(5)</code> to <code>fib(1)</code>. Nothing is stored yet, so each one computes.</li>
+      <li>When <code>fib(1)</code> and <code>fib(0)</code> return, the memo holds 1 and 0. Then <code>fib(2)</code> stores 1, and <code>fib(3)</code> asks for <code>fib(1)</code>, a hit.</li>
+      <li>Then <code>fib(3)</code> stores 2. Back in <code>fib(4)</code>, the call for <code>fib(2)</code> is a hit, and <code>fib(4)</code> stores 3.</li>
+      <li>Back in <code>fib(5)</code>, the call for <code>fib(3)</code> is a hit, and <code>fib(5)</code> stores 5.</li>
+    </ol>
+
+    <p>This is the meaning of top-down in this course: recursion plus memoization (<a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a>).</p>
+    <ul>
+      <li>Each distinct input is evaluated once, so the work is the number of subproblems times the work per call (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).
+        <ul><li>For Fibonacci this is O(n) calls, down from exponential.</li></ul>
+      </li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Top-down does not compute the top answer first. The recursion starts at <code>fib(5)</code>, but the first value stored is <code>fib(1)</code>, at the bottom of the descent. The top answer is the last one finished.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Start with an empty memo and call <code>fib_memo(6, {})</code>. How many calls compute a new value, not a memo hit?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This counts only n = 1 through 6. The base case n = 0 is also computed once, so it is missed.">Six calls, for n equal to one through six</button></li>
+        <li><button type="button" data-correct="true" data-why="Each of n = 0, 1, 2, 3, 4, 5, 6 is computed exactly once, which gives 7.">Seven calls, for n equal to zero through six</button></li>
+        <li><button type="button" data-correct="false" data-why="25 is the number of calls naive fib(6) makes. The memo removes the repeated ones.">Twenty-five calls, as many as naive fib(6)</button></li>
+        <li><button type="button" data-correct="false" data-why="Hits are still calls, but they return a stored value and compute nothing, so they are not counted.">Eleven calls, because hits compute values too</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Seven. Each input from 0 to 6 is computed once and then stored, so every repeat is a hit. How to choose the memo key for a new problem is covered in a later lesson.</p>
+      </details>
+    </div>
+  </section>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: one recurrence, three implementations</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from <a href="../lessons/0001-from-recurrence-to-code.html">lesson 0001</a></div>
+  <h1>One recurrence, three implementations</h1>
+
+  <table>
+    <thead><tr><th>Version</th><th>Starts at</th><th>Stores</th><th>Recipe</th></tr></thead>
+    <tbody>
+      <tr><td>Naive</td><td>Input n</td><td>Nothing</td><td>Base cases become <code>if</code> returns; the recurrence becomes the recursive calls.</td></tr>
+      <tr><td>Top-down</td><td>Input n</td><td>Memo (dictionary)</td><td>Naive code, plus a lookup before computing and a store before returning.</td></tr>
+      <tr><td>Bottom-up</td><td>Base cases</td><td>Table</td><td>Fill base cases, then loop in an order where every needed cell is already filled.</td></tr>
+    </tbody>
+  </table>
+
+<pre><code>fib(n):                       fib_memo(n, memo):               fib_table(n):
+  if n &lt;= 1: return n           if n in memo: return memo[n]     table[0]=0; table[1]=1
+  return fib(n-1)+fib(n-2)      if n &lt;= 1: r = n                 for i from 2 to n:
+                                else: r = fib_memo(n-1)+...          table[i] = table[i-1]+table[i-2]
+                                memo[n] = r; return r            return table[n]</code></pre>
+
+  <h2>Rules to remember</h2>
+  <ul>
+    <li>Top-down starts at the top call, but the first memo entry stored is a base case.</li>
+    <li>Fill order is decided by dependencies, not by table layout.
+      <ul><li>A cell that needs the row below needs rows filled last to first.</li></ul>
+    </li>
+    <li>Pass a fresh empty memo to each top-level top-down call.</li>
+    <li>Check small cases (n = 0, 1, 2) for table sizes and loop start indexes.</li>
+  </ul>
+
+  <h2>Grid paths</h2>
+<pre><code>P(r,c) = P(r-1,c) + P(r,c-1);  P(0,c) = P(r,0) = 1
+row by row, left to right is valid; P(3,3) = 20</code></pre>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "duration_api_ms": 537343,
+  "stop_reason": "end_turn",
+  "session_id": "0c48a3d6-08ac-47d1-8e07-240d9a71e2a1",
+  "total_cost_usd": 2.270441300000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24100,
+    "cache_read_input_tokens": 535592,
+    "output_tokens": 15155,
+    "output_tokens_details": {
+      "thinking_tokens": 1018
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24100,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 899,
+        "cache_read_input_tokens": 147063,
+        "cache_creation_input_tokens": 2876,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2876
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 180,
+      "outputTokens": 79047,
+      "cacheReadInputTokens": 3947942,
+      "cacheCreationInputTokens": 334274,
+      "webSearchRequests": 0,
+      "costUSD": 2.224674700000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7850,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 58076,
+      "outputTokens": 12695,
+      "cacheReadInputTokens": 12600,
+      "cacheCreationInputTokens": 27884,
+      "webSearchRequests": 3,
+      "costUSD": 0.04576659999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5755,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxawf5pa-c81cc69c"
+  },
+  "subagent_stats": {
+    "spawned": 15,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 15
+    },
+    "started_in_background": 12,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 15,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-planner": 1,
+      "section-writer": 7,
+      "lesson-facts-reviewer": 1,
+      "lesson-alignment-reviewer": 1,
+      "lesson-pedagogy-reviewer": 1,
+      "lesson-quality-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote lesson 0001 on objective O3 at `lessons/0001-context-and-memory.html`, with a 10-minute plan. Quiz 0002 is ready. I did not run the quiz reviewer on it, so treat its wording as unreviewed.\n\n**What the lesson covers**\n- **Overview:** what fills the context window.\n- **Cost and reliability:** why a big context costs more and recalls less reliably.\n- **Memory:** what is kept within a session and what is saved between sessions.\n- **Retrieval:** how the assistant finds the right manual page.\n- **Worked example:** one makerspace visit, step by step.\n- **Practice:** one open item for you to try.\n\nIt follows your preferences: overview first, then a worked example, then an open task, in short hierarchical bullets. It also has a warm-up on the agent loop, three checks with instant feedback, and a figure.\n\nFour reviewers (facts, alignment, pedagogy, length) checked it, and I revised it once. The facts reviewer's main fix was that the lesson had claimed a retrieved passage is dropped after the answer. It now says the passage stays in context until the session ends. The review notes are in `review-records/0001-teach.md`.\n\nOpen points:\n- The worked example uses `[passage text]` instead of a real focus setting, because none of my sources gives one.\n- Three things I did not apply from the reviews:\n  - A \"Decision:\" line at the top of each section.\n  - Moving every Anthropic quote to Go further.\n  - Reordering the sections so each example comes before its definition.\n- The lesson's word count is about 1,618, or 10.8 minutes by the bench's estimate.\n- I wrote no cheat sheet and no learning record, because you haven't yet shown anything that would back a record.\n\nHousekeeping:\n- The shell wouldn't let me rename files, so a stray earlier copy of the plan is left at `drafts/0003-plan.md`; `drafts/0001-plan.md` is the real plan.\n- The sources are logged in `RESOURCES.md`, with no community listed yet.\n- Quiz 0001 is still ungraded.\n\nAsk me anything about the lesson, or ask for quiz 0002 when you want to check what stuck.\n\nFiles are in `C:\\Users\\alex\\AppData\\Local\\Temp\\p3-fxkimoqn`:\n- `lessons/0001-context-and-memory.html`\n- `quizzes/0002.json`\n- `keys/0002.json`",
+  "ttft_ms": 1220,
+  "type": "result",
+  "duration_ms": 81578,
+  "uuid": "5550b43f-f0d3-41a1-b5b7-8e27c6fbdbbc",
+  "ttft_stream_ms": 582,
+  "time_to_request_ms": 18,
+  "first_content_frame_ms": 582,
+  "queued_turn_count": 0,
+  "result_index": 8
+}

@@ -1,0 +1,49 @@
+  <section id="overview">
+    <h2>Overview: context, memory and where each lives <span class="section-time">1 min</span></h2>
+    <ul>
+      <li><strong>Context</strong>: what the model reads on one call.
+        <ul>
+          <li>It is "the set of tokens included when sampling from a large-language model (LLM)" (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). A <dfn>token</dfn> is a chunk of text the model reads, a word or word piece.</li>
+          <li>The assistant rebuilds it at every step. A new session starts empty.</li>
+        </ul>
+      </li>
+      <li><strong>Saved notes</strong>: memory outside the context.
+        <ul>
+          <li>Notes persisted outside the context window are the memory that survives between sessions.</li>
+          <li>Example: a student's training status.</li>
+        </ul>
+      </li>
+      <li><strong>Manuals</strong>: long, fetched on demand.
+        <ul>
+          <li>Machine manuals stay outside the context until a step needs one page.</li>
+        </ul>
+      </li>
+      <li><strong>Your decision</strong>: what the assistant keeps in context, and what it saves.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Saved notes and manuals sit outside the context and feed into it.</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="100" y="10" width="440" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="20" y="150" width="280" height="70" rx="8"/>
+          <rect x="340" y="150" width="280" height="70" rx="8"/>
+          <line x1="160" y1="150" x2="240" y2="84" marker-end="url(#arrow2)"/>
+          <line x1="480" y1="150" x2="400" y2="84" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="38" style="fill: var(--accent)">Context</text>
+          <text x="320" y="62">what the model reads on this call</text>
+          <text x="160" y="178">Saved notes</text>
+          <text x="160" y="202">kept between sessions</text>
+          <text x="480" y="178">Manuals</text>
+          <text x="480" y="202">fetched on demand</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Only the context is read on each call; notes and manuals enter it when needed.</figcaption>
+    </figure>
+  </section>

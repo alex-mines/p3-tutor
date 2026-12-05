@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells the makerspace assistant their name and that they own a laser cutter permit. On Tuesday they open a new chat. The program saved nothing from Monday. What does the model know on Tuesday?",
+      "options": [
+        {"id": "a", "text": "Everything from Monday, because the model stores past chats"},
+        {"id": "b", "text": "Only the name, because short facts are kept automatically"},
+        {"id": "c", "text": "Only what the program puts into Tuesday's context"},
+        {"id": "d", "text": "Nothing about the student, but it recalls Monday's questions"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A 40-page oven manual is placed in the context at the first step of a request that takes 6 model calls in total, and it stays there. How many times is the manual sent to the model during the request?",
+      "unit": "times"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The assistant keeps only a list of manual file names in context and loads one page when a question needs it. What is this way of finding information called? Answer in a few words."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A builder says: \"Our context window is 200 pages long, so we can put all five manuals into every step at no cost.\" Which reply is correct?",
+      "options": [
+        {"id": "a", "text": "Correct, because anything that fits in the window is recalled equally well"},
+        {"id": "b", "text": "Not quite, because each step re-reads it and recall of details can fall"},
+        {"id": "c", "text": "Correct, because the window only counts the student's own messages"},
+        {"id": "d", "text": "Not quite, because the model cannot read more than one manual"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one kind of information from a booking session that the assistant should clear from its context before the session ends, and say why in one sentence."
+    }
+  ]
+}

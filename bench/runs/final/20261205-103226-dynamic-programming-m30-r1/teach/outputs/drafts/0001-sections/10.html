@@ -1,0 +1,24 @@
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Translate a recurrence to code directly: each base case becomes an <code>if</code> that returns a known value, and the recursive case becomes the calls that follow.</li>
+        <li>Naive solution: direct recursion. It recomputes the same subproblems, so its cost grows far faster than the number of distinct subproblems.</li>
+        <li>Top-down: before computing, look up the memo; after computing, store the result.</li>
+        <li>Bottom-up: a loop that visits subproblems in dependency order, so every value is ready when it is needed.</li>
+        <li>Fill order is set by dependencies, not by table rows. Top-down starts at the top call but still fills the memo from the base cases upward.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain why top-down memoization fills the memo from the base cases upward, even though the first call is for the largest subproblem.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson, "Dynamic Programming" notes</a>, the best next step: it moves from Fibonacci memoization to an iterative version, the same path this lesson followed, and then applies it to further problems.</p>
+    <ul>
+      <li><a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth CS 31, lecture 8</a>: a second treatment of the same technique, useful for comparing explanations.</li>
+      <li><a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York EECS 3101, Dynamic Programming slides</a>: a slide-format summary for quick review.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://www.reddit.com/r/learnprogramming/">r/learnprogramming</a>, ask for a review of your own DP implementation, and state the recurrence you started from.</p>
+    <p>The next lesson turns problem statements into recurrences.</p>
+  </section>

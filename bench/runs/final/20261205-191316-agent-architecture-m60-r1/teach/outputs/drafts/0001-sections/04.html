@@ -1,0 +1,147 @@
+<section id="s4">
+  <h2>What is in the window at each step <span class="section-time">5 min</span></h2>
+
+  <p>The <dfn>context window</dfn> is the maximum amount of text, measured in tokens, that the model can handle in one call. This section lists what fills it.</p>
+
+  <h3>The example first: one call, five parts</h3>
+  <ul>
+    <li>A student asks the makerspace assistant, "Is the laser cutter free tomorrow?"
+      <ul>
+        <li>The model first asks for the calendar tool, and the program runs it.</li>
+        <li>The program then calls the model a second time, so that it can write the answer.</li>
+      </ul>
+    </li>
+    <li>Figure 1 shows the second call.
+      <ul>
+        <li>Everything in the figure is text that the model reads or writes during that one call.</li>
+        <li>The four upper boxes are the input. The bottom box is the output.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig4-title">
+      <title id="fig4-title">One model call stacked as five boxes: system prompt, tool descriptions, conversation so far, tool result, and the model's reply, all inside the context window.</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="20" y="10" width="440" height="52" rx="6"/>
+        <rect x="20" y="68" width="440" height="52" rx="6"/>
+        <rect x="20" y="126" width="440" height="52" rx="6"/>
+        <rect x="20" y="184" width="440" height="52" rx="6"/>
+        <rect x="20" y="248" width="440" height="52" rx="6" style="stroke: var(--accent)"/>
+        <path d="M480,10 L492,10 L492,300 L480,300"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16">
+        <text x="36" y="32" font-weight="600">1. System prompt</text>
+        <text x="36" y="52" font-size="13">Role, rules, tone of the assistant</text>
+        <text x="36" y="90" font-weight="600">2. Tool descriptions</text>
+        <text x="36" y="110" font-size="13">Calendar lookup, booking, manual search</text>
+        <text x="36" y="148" font-weight="600">3. Conversation so far</text>
+        <text x="36" y="168" font-size="13">"Is the laser cutter free tomorrow?" and the tool request</text>
+        <text x="36" y="206" font-weight="600">4. Tool result</text>
+        <text x="36" y="226" font-size="13">Calendar: "free 09:00 to 17:00"</text>
+        <text x="36" y="270" font-weight="600" style="fill: var(--accent)">5. The model's reply</text>
+        <text x="36" y="290" font-size="13" style="fill: var(--accent)">"Yes, it is free all day tomorrow."</text>
+        <text x="504" y="150" font-size="14">Counts toward</text>
+        <text x="504" y="170" font-size="14">the window limit</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. Boxes 1 to 4 are sent in; box 5 is written out. All five count toward the limit.</figcaption>
+  </figure>
+
+  <h3>The rule behind the figure</h3>
+  <ul>
+    <li>Everything in the request counts: the system prompt, every message (including tool results, images and documents) and the tool definitions (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Anthropic, context windows</a>).
+      <ul>
+        <li>The output the model generates for the turn, including any extended thinking, counts too.</li>
+        <li>Input and output therefore share one budget.</li>
+      </ul>
+    </li>
+    <li>Anthropic's engineering team lists the same components as system instructions, tools, external data and message history (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).
+      <ul>
+        <li>Your design decisions act on these four groups.</li>
+        <li>The reply is the fifth part, and you control it only indirectly.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Who holds the history</h3>
+  <ul>
+    <li>Each user message and assistant response accumulates in the window, and previous turns are preserved completely.
+      <ul>
+        <li>The input of a call is all previous conversation history plus the current user message.</li>
+      </ul>
+    </li>
+    <li>The documentation implies that the caller sends this history in each request.
+      <ul>
+        <li>The model itself holds nothing between calls.</li>
+        <li>Your program, the loop from your earlier lesson, keeps the list and resends it every time.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"The model remembers the earlier steps." This is tempting because the assistant answers as if it recalled your first message.</p>
+    <ul>
+      <li>What actually happens
+        <ul>
+          <li>At step 3 the program sends steps 1 and 2 again, in full, with the new tool result appended.</li>
+          <li>The model reads that text fresh each time.</li>
+        </ul>
+      </li>
+      <li>Consequence for your design
+        <ul>
+          <li>If your program drops a message from the list, the model has no trace of it.</li>
+          <li>If the list is long, every call pays to read all of it again.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>The same example, one step later</h3>
+  <ul>
+    <li>Suppose the student now asks, "Book it for 2 pm, and what is the maximum material thickness?"
+      <ul>
+        <li>Call 3 carries boxes 1 to 4 of Figure 1, the model's earlier reply, and the new question.</li>
+        <li>Every box from call 2 is sent again, and the window now holds more text than before.</li>
+      </ul>
+    </li>
+    <li>Each later tool result, such as a booking confirmation or a manual excerpt, is appended in the same way.
+      <ul>
+        <li>The fixed parts (boxes 1 and 2) stay the same size, while the conversation parts grow.</li>
+        <li>The next section puts numbers on this growth.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Why this matters for the design review</h3>
+  <ul>
+    <li>Every item in Figure 1 is a design choice you can defend.
+      <ul>
+        <li>A long system prompt or many tool descriptions are paid for on every call.</li>
+        <li>A large tool result stays in the list for every later call unless the program removes it.</li>
+      </ul>
+    </li>
+    <li>Later sections cover trimming the list and saving facts outside it.
+      <ul>
+        <li>How the program builds the request from code is the subject of a later lesson.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>One call carries five items: the system prompt, the tool descriptions, the earlier conversation, a calendar tool result, and the reply the model is about to write. Which of these count toward the context window limit?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Tool descriptions and tool results are part of the request, so they count too.">Only the system prompt and the earlier conversation messages</button></li>
+      <li><button type="button" data-correct="false" data-why="The model's own output counts toward the same limit, including any extended thinking.">Everything the program sends, but not the model's reply</button></li>
+      <li><button type="button" data-correct="true" data-why="The documentation counts the whole request plus the output the model generates for the turn.">All five items, including the reply the model writes</button></li>
+      <li><button type="button" data-correct="false" data-why="The program resends history, tools and results, and all of them count, not only typed text.">Only the text a person typed into the chat</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>All five count. The request (system prompt, tool descriptions, conversation, tool result) and the model's generated reply share the one window.</p>
+    </details>
+  </div>
+</section>

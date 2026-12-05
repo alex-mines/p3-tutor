@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; } }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.4rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: system-ui, sans-serif; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; } html { font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>. Objective O3.</p>
+
+  <h2>Where does a fact live?</h2>
+  <table>
+    <thead><tr><th>Layer</th><th>Test</th><th>Makerspace example</th></tr></thead>
+    <tbody>
+      <tr><td>Context</td><td>Needed in this call, and small?</td><td>Today's question; the calendar result</td></tr>
+      <tr><td>Notes</td><td>Must outlive this session?</td><td>Training status, preferences, open items</td></tr>
+      <tr><td>Retrieval</td><td>Too big to hold, a small part needed?</td><td>The lens-cleaning step of the laser manual</td></tr>
+      <tr><td>Not kept</td><td>Costly, stale, or rebuildable?</td><td>Full transcript; old calendar listings</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What fills the context window</h2>
+  <ul>
+    <li>Instructions, tool descriptions, history, tool results, and the model's reply, all measured in tokens.</li>
+    <li>The first two repeat on every call: keep them short.</li>
+  </ul>
+
+  <h2>Rules of thumb</h2>
+  <ul>
+    <li>The model keeps nothing between calls: the program resends the whole history each step, so cost per call grows.</li>
+    <li>More context is not better: recall of any one fact degrades as the context grows (context rot).</li>
+    <li>Test for any item: "If this were removed, would the next step change?" If not, cut it.</li>
+    <li>Long run tactics: drop old tool results; summarize history, keeping decisions and open items; fetch details just in time.</li>
+    <li>Notes: read at session start, write when something worth keeping changes, save facts and not transcripts.</li>
+    <li>Retrieval: label each chunk with machine and section. Small manual sets may be loaded whole; check cost per step.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a></li>
+    <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a></li>
+    <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Introducing Contextual Retrieval</a></li>
+  </ul>
+</main>
+</body>
+</html>

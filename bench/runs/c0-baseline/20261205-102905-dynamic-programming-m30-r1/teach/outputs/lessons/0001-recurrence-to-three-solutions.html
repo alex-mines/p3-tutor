@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>From a recurrence to three solutions: naive, top-down and bottom-up</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>From a recurrence to three solutions: naive, top-down and bottom-up</h1>
+    <p class="lead">By the end of this lesson you can take a recurrence and write all three programs for it: the naive recursion, the top-down (memoized) version and the bottom-up (table) version.</p>
+    <div class="meta">
+      <span>Objective O2: implement the three solutions from a recurrence</span>
+      <span>About 30 minutes</span>
+      <span>Python, with pseudocode notes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your exam may give you pseudocode and ask questions about it, or ask you to write it. Interviewers do the same with DP problems. Once you can turn a recurrence into code in three ways, the only hard part left is finding the recurrence, which comes next.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#parts">A recurrence has three parts</a></li>
+      <li><a href="#naive">Solution 1: naive recursion</a></li>
+      <li><a href="#topdown">Solution 2: top-down</a></li>
+      <li><a href="#bottomup">Solution 3: bottom-up</a></li>
+      <li><a href="#grid">Worked example: paths on a grid</a></li>
+      <li><a href="#practice">Your turn: climbing stairs</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Without looking back: why is the naive recursive Fibonacci slow, and what do top-down and bottom-up each do to fix it? Answer in two or three sentences.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Naive recursion solves the same subproblems again and again, so the work grows exponentially. Top-down keeps the recursion but checks a cache before computing, so each subproblem is computed once. Bottom-up skips the recursion and fills a table, starting from the base cases. Today you write all three.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="parts">
+    <h2>A recurrence has three parts <span class="section-time">3 min</span></h2>
+    <p>You know recurrences from math. To use one as an algorithm, read it as a description of a function. Here is Fibonacci:</p>
+    <p><code>F(0) = 0</code>, <code>F(1) = 1</code>, and <code>F(n) = F(n-1) + F(n-2)</code> for <code>n &ge; 2</code>.</p>
+    <p>A recurrence used for an algorithm has three parts. Each becomes a specific piece of code:</p>
+    <table>
+      <tr><th>Part</th><th>Fibonacci</th><th>Becomes</th></tr>
+      <tr><td><dfn>Subproblem</dfn>: a smaller version of the question, named by its inputs</td><td><code>F(k)</code> for a number <code>k</code></td><td>The function's parameters, or the table's indices</td></tr>
+      <tr><td><dfn>Base cases</dfn>: subproblems answered directly, with no recursion</td><td><code>F(0)</code>, <code>F(1)</code></td><td>The first <code>if</code> in recursion; the first cells of a table</td></tr>
+      <tr><td><dfn>Recurrence</dfn>: how a subproblem's answer is built from the answers to smaller subproblems</td><td><code>F(n-1) + F(n-2)</code></td><td>The one line that combines results</td></tr>
+    </table>
+    <p>All three solutions use the same three parts. Only the way they organise the work differs. This is why the recurrence is the heart of DP: <a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth's lecture notes</a> and <a href="https://courses.grainger.illinois.edu/cs473/sp2017/notes/03-dynprog.pdf">Erickson's chapter</a> both start from the Fibonacci recurrence and then change only how it is evaluated.</p>
+  </section>
+
+  <section id="naive">
+    <h2>Solution 1: naive recursion <span class="section-time">4 min</span></h2>
+    <p>The naive solution is the recurrence typed in as code. Base cases first, then the recurrence line:</p>
+<pre><code>def fib(n):
+    if n &lt;= 1:            # base cases F(0)=0, F(1)=1
+        return n
+    return fib(n - 1) + fib(n - 2)   # the recurrence</code></pre>
+    <p>It is correct, because it says exactly what the recurrence says. It is slow because of what you saw in the warm-up. Figure 1 shows the calls for <code>fib(4)</code>.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Call tree of naive fib(4): fib(2) appears twice and fib(1) three times</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="320" y1="42" x2="200" y2="88"/>
+          <line x1="320" y1="42" x2="440" y2="88"/>
+          <line x1="200" y1="112" x2="120" y2="158"/>
+          <line x1="200" y1="112" x2="280" y2="158"/>
+          <line x1="440" y1="112" x2="400" y2="158"/>
+          <line x1="440" y1="112" x2="520" y2="158"/>
+          <line x1="120" y1="182" x2="80" y2="228"/>
+          <line x1="120" y1="182" x2="160" y2="228"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="320" y="36">fib(4)</text>
+          <text x="200" y="106">fib(3)</text>
+          <text x="440" y="106" style="fill: var(--warn); font-weight: 700">fib(2)</text>
+          <text x="120" y="176" style="fill: var(--warn); font-weight: 700">fib(2)</text>
+          <text x="280" y="176">fib(1)</text>
+          <text x="400" y="176">fib(1)</text>
+          <text x="520" y="176">fib(0)</text>
+          <text x="80" y="246">fib(1)</text>
+          <text x="160" y="246">fib(0)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The two red <code>fib(2)</code> calls do identical work. That repeated work is what DP removes. Nine calls are made for an answer that needs only five distinct values, <code>F(0)</code> to <code>F(4)</code>.</figcaption>
+    </figure>
+
+    <p>For the naive solution, the number of calls grows exponentially in <code>n</code> (<a href="https://courses.grainger.illinois.edu/CS374AL1/fa2024/lec/slides/13_dprog_intro.pdf">UIUC CS 374 slides</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Naive <code>fib(4)</code> makes how many calls in total, counting the first call and every call inside it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the number of distinct values F(0) to F(4). Naive recursion calls the same value several times, so the total is larger.">5 calls, one per distinct value</button></li>
+        <li><button type="button" data-correct="false" data-why="Count the leaves of Figure 1 and the inner nodes separately: there are 5 leaves and 4 inner nodes, not 7 in total.">7 calls, one fewer per level</button></li>
+        <li><button type="button" data-correct="true" data-why="Figure 1 has 9 nodes. Each node is one call.">9 calls, one per tree node</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>9. Count the nodes in Figure 1: fib(4), fib(3), two fib(2), three fib(1) and two fib(0).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="topdown">
+    <h2>Solution 2: top-down <span class="section-time">6 min</span></h2>
+    <p><dfn>Top-down</dfn> DP is the naive recursion plus a cache. A cache is a dictionary (or array) that maps a subproblem's inputs to its answer. Adding a cache to a recursive function is called <dfn>memoization</dfn>. Two lines change:</p>
+<pre><code>def fib_td(n):
+    memo = {}                          # the cache: k -> F(k)
+    def go(k):
+        if k &lt;= 1:                     # base cases, unchanged
+            return k
+        if k in memo:                  # 1. look before computing
+            return memo[k]
+        memo[k] = go(k - 1) + go(k - 2)  # 2. store what you compute
+        return memo[k]
+    return go(n)</code></pre>
+    <p>Notice what did not change: the base cases and the recurrence line are exactly the naive ones. The recipe is: <strong>check the cache, compute with the recurrence, store, return.</strong> This is the "recursion plus memoization" description in the <a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York EECS 3101 slides</a>.</p>
+
+    <h3>What order does it run in?</h3>
+    <p>Trace <code>fib_td(4)</code>. <code>go(4)</code> calls <code>go(3)</code>, which calls <code>go(2)</code>, which calls <code>go(1)</code> and <code>go(0)</code>. Those are base cases and return at once. Only then does <code>go(2)</code> finish and store <code>memo[2] = 1</code>. Back in <code>go(3)</code>, <code>go(1)</code> is a base case, so <code>memo[3] = 2</code> is stored. Back in <code>go(4)</code>, <code>go(2)</code> is now a cache hit, with no more work, and <code>memo[4] = 3</code> is stored last.</p>
+    <p>The values were stored in the order 2, 3, 4: smallest first.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Top-down computes the top answer first, and bottom-up computes the base cases first." It is tempting because top-down <em>starts</em> at the top. But starting a call is not computing its answer. The top call has to wait for its subproblems, so in the trace above <code>F(4)</code> is the <em>last</em> value stored. Both approaches compute answers in an order where every subproblem is done before anything that depends on it. What differs is who chooses that order: recursion discovers it in top-down, and you write it as loops in bottom-up.</p>
+    </div>
+
+    <p>Memoization fixes the repeated work. In <code>go(2)</code>, <code>go(3)</code> and <code>go(4)</code> the body runs once per value, so the number of additions is about <code>n</code>, not exponential. This is why DP needs overlapping subproblems: the cache only helps if the same inputs come back.</p>
+    <aside class="note">In Python, recursion depth defaults to about 1000, so top-down on very large <code>n</code> can hit <code>RecursionError</code>. Bottom-up has no such limit. This is a practical reason to know both.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With the memoized code above, <code>fib_td(6)</code> runs. For how many values of <code>k</code> does <code>go(k)</code> reach the line <code>memo[k] = ...</code> (that is, it is not a base case and not a cache hit)?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Six counts F(0) to F(5) or F(1) to F(6). F(0) and F(1) are base cases and never reach the store line.">6 values, F(1) up to F(6)</button></li>
+        <li><button type="button" data-correct="true" data-why="The values F(2), F(3), F(4), F(5) and F(6) are each computed exactly once; every other call is a base case or a cache hit.">5 values, F(2) up to F(6)</button></li>
+        <li><button type="button" data-correct="false" data-why="The naive version makes 25 calls for fib(6), but the cache turns every repeat into a hit that skips the store line.">25 values, one per naive call</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>5: F(2) through F(6). Base cases return before the store line, and a value already in <code>memo</code> returns before it too.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="bottomup">
+    <h2>Solution 3: bottom-up <span class="section-time">6 min</span></h2>
+    <p><dfn>Bottom-up</dfn> DP has no recursion. You make a table with one cell per subproblem, fill in the base cases, and then fill every other cell using the recurrence, in an order where the cells it needs are already filled. This is the "iteration plus tabulation" description in the <a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York slides</a>.</p>
+<pre><code>def fib_bu(n):
+    if n &lt;= 1:
+        return n
+    F = [0] * (n + 1)          # one cell per subproblem F(0)..F(n)
+    F[0], F[1] = 0, 1          # base cases go in first
+    for k in range(2, n + 1):  # an order where F[k-1], F[k-2] are ready
+        F[k] = F[k - 1] + F[k - 2]   # the recurrence
+    return F[n]                # the answer is one cell</code></pre>
+    <p>The recurrence line is again the same. The new decision is the loop order. To choose it, ask: <strong>which cells does this cell depend on?</strong> Then loop so those come earlier. Figure 2 shows the dependencies for Fibonacci.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 170" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Fibonacci table with F[6] depending on F[5] and F[4]</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="15" y="100" width="80" height="44" rx="4"/>
+          <rect x="105" y="100" width="80" height="44" rx="4"/>
+          <rect x="195" y="100" width="80" height="44" rx="4"/>
+          <rect x="285" y="100" width="80" height="44" rx="4"/>
+          <rect x="375" y="100" width="80" height="44" rx="4" style="stroke: var(--accent)"/>
+          <rect x="465" y="100" width="80" height="44" rx="4" style="stroke: var(--accent)"/>
+          <rect x="555" y="100" width="80" height="44" rx="4" style="stroke: var(--warn); stroke-width: 2.5"/>
+          <path d="M595,98 C595,30 510,30 507,96" marker-end="url(#arrow2)"/>
+          <path d="M595,98 C595,10 420,10 417,96" marker-end="url(#arrow2)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="55" y="128">0</text>
+          <text x="145" y="128">1</text>
+          <text x="235" y="128">1</text>
+          <text x="325" y="128">2</text>
+          <text x="415" y="128">3</text>
+          <text x="505" y="128">5</text>
+          <text x="595" y="128" style="fill: var(--warn); font-weight: 700">8</text>
+          <text x="55" y="164">F[0]</text>
+          <text x="145" y="164">F[1]</text>
+          <text x="235" y="164">F[2]</text>
+          <text x="325" y="164">F[3]</text>
+          <text x="415" y="164">F[4]</text>
+          <text x="505" y="164">F[5]</text>
+          <text x="595" y="164">F[6]</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Each cell reads only cells to its left, so filling left to right works. The base cells F[0] and F[1] are filled first; F[6] = 5 + 3 = 8 is the answer.</figcaption>
+    </figure>
+
+    <p>The three versions compare like this:</p>
+    <table>
+      <tr><th></th><th>Naive</th><th>Top-down</th><th>Bottom-up</th></tr>
+      <tr><td>Structure</td><td>Recursion</td><td>Recursion + cache</td><td>Loops + table</td></tr>
+      <tr><td>Who picks the order</td><td>Recursion (with repeats)</td><td>Recursion (no repeats)</td><td>You, as loop order</td></tr>
+      <tr><td>Time for Fibonacci</td><td>Exponential</td><td>About <code>n</code> additions</td><td>About <code>n</code> additions</td></tr>
+    </table>
+    <p>One trade-off to remember: bottom-up needs you to know the order up front, while top-down computes only the subproblems that are actually reached, so it can do less work when many cells are never needed (<a href="https://cseweb.ucsd.edu/~dakane/CSE101/Discussion7.pdf">UCSD CSE 101 handout</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In <code>fib_bu</code>, the loop starts at <code>k = 2</code>, not <code>k = 0</code>. Why?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Python lists can be written at index 0 and 1. The reason is about the recurrence, not about the language.">Lists in Python cannot be filled at index 0</button></li>
+        <li><button type="button" data-correct="false" data-why="Starting at 0 would not be faster or slower in a way that matters; the loop would break, not speed up.">Starting at two makes the loop run faster</button></li>
+        <li><button type="button" data-correct="true" data-why="For k = 0 or 1 the formula would read F[-1] or F[-2], which are not subproblems. Base cases are filled directly, and the loop handles the rest.">Cells 0 and 1 are base cases, so they come first</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The recurrence only applies for <code>n &ge; 2</code>. Cells 0 and 1 are base cases, filled before the loop, and the loop starts where the recurrence takes over.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="grid">
+    <h2>Worked example: paths on a grid <span class="section-time">6 min</span></h2>
+    <p>Fibonacci has one input. Most exam problems have two, so the table is two-dimensional. Here is an everyday case: you walk from the top-left corner of a city grid to the bottom-right, and you may only go right or down. How many different routes are there?</p>
+    <p>Let <code>P(r, c)</code> be the number of routes from the corner to the intersection in row <code>r</code>, column <code>c</code> (counting from 0).</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Find <code>P(2, 3)</code>, the routes to the intersection two rows down and three columns across.</p>
+      <ol>
+        <li><strong>Subproblem:</strong> <code>P(r, c)</code>, with two inputs, so the table has rows <code>0..R</code> and columns <code>0..C</code>.</li>
+        <li><strong>Base cases:</strong> along the top row or the left column there is only one route (all right, or all down), so <code>P(0, c) = 1</code> and <code>P(r, 0) = 1</code>.</li>
+        <li><strong>Recurrence:</strong> you arrive from above or from the left, and these routes are different, so <code>P(r, c) = P(r-1, c) + P(r, c-1)</code>.</li>
+        <li><strong>Answer:</strong> <code>P(R, C)</code>, here <code>P(2, 3)</code>.</li>
+      </ol>
+    </div>
+    <p>The three programs, side by side:</p>
+<pre><code># 1. naive
+def paths(r, c):
+    if r == 0 or c == 0:
+        return 1
+    return paths(r - 1, c) + paths(r, c - 1)
+
+# 2. top-down: same code, plus a cache keyed by BOTH inputs
+def paths_td(R, C):
+    memo = {}
+    def go(r, c):
+        if r == 0 or c == 0:
+            return 1
+        if (r, c) in memo:
+            return memo[(r, c)]
+        memo[(r, c)] = go(r - 1, c) + go(r, c - 1)
+        return memo[(r, c)]
+    return go(R, C)
+
+# 3. bottom-up: a 2D table
+def paths_bu(R, C):
+    P = [[1] * (C + 1) for _ in range(R + 1)]   # base row and column are 1
+    for r in range(1, R + 1):
+        for c in range(1, C + 1):
+            P[r][c] = P[r - 1][c] + P[r][c - 1]
+    return P[R][C]</code></pre>
+    <p>Two things are new. The cache key is the tuple <code>(r, c)</code>, because the subproblem has two inputs. And the table is filled by a nested loop. Figure 3 shows the finished table.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Grid-path table with 3 rows and 4 columns, answer 10 in the bottom-right cell</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="140" y="20" width="90" height="56"/><rect x="230" y="20" width="90" height="56"/><rect x="320" y="20" width="90" height="56"/><rect x="410" y="20" width="90" height="56"/>
+          <rect x="140" y="76" width="90" height="56"/><rect x="230" y="76" width="90" height="56"/><rect x="320" y="76" width="90" height="56"/><rect x="410" y="76" width="90" height="56"/>
+          <rect x="140" y="132" width="90" height="56"/><rect x="230" y="132" width="90" height="56"/><rect x="320" y="132" width="90" height="56"/>
+          <rect x="410" y="132" width="90" height="56" style="stroke: var(--warn); stroke-width: 2.5"/>
+          <line x1="410" y1="160" x2="372" y2="160" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+          <line x1="455" y1="132" x2="455" y2="118" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="20" text-anchor="middle" fill="currentColor">
+          <text x="185" y="55">1</text><text x="275" y="55">1</text><text x="365" y="55">1</text><text x="455" y="55">1</text>
+          <text x="185" y="111">1</text><text x="275" y="111">2</text><text x="365" y="111">3</text><text x="455" y="111">4</text>
+          <text x="185" y="167">1</text><text x="275" y="167">3</text><text x="365" y="167">6</text>
+          <text x="455" y="167" style="fill: var(--warn); font-weight: 700">10</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="end" fill="currentColor">
+          <text x="125" y="54">row 0</text><text x="125" y="110">row 1</text><text x="125" y="166">row 2</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="518" y="160">P(2,3) = 6 + 4</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The first row and column are the base cases. Every other cell is the sum of the cell above it and the cell to its left (arrows). The answer is 10.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Tables are always filled row by row." Row by row works here, but only because each cell needs cells above and to the left. Filling <em>column by column</em> (outer loop over <code>c</code>, inner over <code>r</code>) also works, since every dependency is still filled earlier. The rule is never "rows first". The rule is: <strong>when you reach a cell, everything it depends on is already filled.</strong> Different recurrences allow different orders, and some need rows from the bottom up or diagonals. Read the dependencies, then choose the loops.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Use the table in Figure 3. What is <code>P(1, 3)</code>, and which two cells were added to get it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Six is P(2,2). It is in the row below, so it is not one of P(1,3)'s dependencies.">6, from P(2,2) and P(1,2)</button></li>
+        <li><button type="button" data-correct="false" data-why="This is the right value of the cell above, but the sum needs the cell above and the cell to the left, not the base value alone.">1, from P(0,3) alone</button></li>
+        <li><button type="button" data-correct="true" data-why="P(1,3) = P(0,3) + P(1,2) = 1 + 3 = 4: the cell above plus the cell to its left.">4, from P(0,3) and P(1,2)</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>4 = P(0,3) + P(1,2) = 1 + 3.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Your turn: climbing stairs <span class="section-time">5 min</span></h2>
+    <p>A child climbs a staircase of <code>n</code> steps, moving 1, 2 or 3 steps at a time. Let <code>S(n)</code> be the number of different ways to reach step <code>n</code>. A way is a sequence of moves, so 1+2 and 2+1 count separately.</p>
+    <p>The recurrence: the last move was 1, 2 or 3 steps, so</p>
+    <p><code>S(0) = 1</code> (one way to stand still), <code>S(n) = S(n-1) + S(n-2) + S(n-3)</code>, where <code>S(k) = 0</code> for any <code>k &lt; 0</code>.</p>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>The first part is done for you: the subproblem is <code>S(k)</code>, and the answer is <code>S(n)</code>. Do the rest on paper or in an editor, then compare:</p>
+      <ol>
+        <li>Write the naive function <code>stairs(n)</code>.</li>
+        <li>Add a cache to make <code>stairs_td(n)</code>.</li>
+        <li>Write <code>stairs_bu(n)</code>. Which cells does cell <code>k</code> depend on, and what does that say about the loop? Careful with <code>k - 2</code> and <code>k - 3</code> when they are negative.</li>
+        <li>Check your three functions all give <code>S(5) = 13</code>.</li>
+      </ol>
+      <details>
+        <summary>Show a solution</summary>
+<pre><code>def stairs(n):
+    if n &lt; 0:
+        return 0
+    if n == 0:
+        return 1
+    return stairs(n - 1) + stairs(n - 2) + stairs(n - 3)
+
+def stairs_td(n):
+    memo = {}
+    def go(k):
+        if k &lt; 0:
+            return 0
+        if k == 0:
+            return 1
+        if k in memo:
+            return memo[k]
+        memo[k] = go(k - 1) + go(k - 2) + go(k - 3)
+        return memo[k]
+    return go(n)
+
+def stairs_bu(n):
+    S = [0] * (n + 1)
+    S[0] = 1
+    for k in range(1, n + 1):          # cell k needs k-1, k-2, k-3: all to its left
+        S[k] = S[k - 1]
+        if k &gt;= 2: S[k] += S[k - 2]   # guard replaces S(negative) = 0
+        if k &gt;= 3: S[k] += S[k - 3]
+    return S[n]</code></pre>
+        <p>The table runs 1, 1, 2, 4, 7, 13 for <code>k = 0..5</code>. The negative-index base case "S(k) = 0 for k &lt; 0" cannot be a table cell, so bottom-up replaces it with an <code>if</code> guard. That conversion is the usual place to slip.</p>
+      </details>
+    </div>
+    <aside class="note">The same shape appears on interview sites as "climbing stairs" problems. Once the recurrence is given, the code above is all you need.</aside>
+
+    <h3>On the exam: pseudocode</h3>
+    <p>If the exam wants pseudocode, write the same parts in language-neutral form. For example, bottom-up Fibonacci is:</p>
+<pre><code>FibBottomUp(n):
+    F[0] &larr; 0;  F[1] &larr; 1
+    for k &larr; 2 to n:
+        F[k] &larr; F[k-1] + F[k-2]
+    return F[n]</code></pre>
+    <p>When given pseudocode and asked about it, check three things: do the base cases cover every input the recurrence can reach, does the loop order fill dependencies first, and (for top-down) does the code both check and store in the cache?</p>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A recurrence gives you three parts to code: the subproblem's inputs, the base cases and the recurrence line. All three solutions share them.</li>
+        <li>Naive: write the recurrence as a recursive function. Top-down: add a cache with <em>check, compute, store</em>. Bottom-up: allocate a table, fill base cells, then loop in an order where dependencies come first.</li>
+        <li>Top-down does not compute the top answer first; the top answer is the last one stored. Fill order in bottom-up follows the dependencies, not "row by row".</li>
+        <li>A subproblem with two inputs means a two-part cache key or a 2D table.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to an imaginary classmate how you would turn a recurrence into the bottom-up version, and how you decide the loop order.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://courses.grainger.illinois.edu/cs473/sp2017/notes/03-dynprog.pdf">Jeff Erickson, "Dynamic Programming" (CS 473 notes)</a>. It starts with Fibonacci and explains memoization, evaluation order and iterative versions with care, and it is the closest match to the way this lesson separates recurrence from implementation.</p>
+    <ul>
+      <li><a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth CS 31, lecture 8</a>: naive Fibonacci, then a look-up table. It suggests timing the versions, which is a good exercise.</li>
+      <li><a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York EECS 3101, Dynamic Programming slides</a>: the top-down and bottom-up descriptions used here.</li>
+      <li><a href="https://cseweb.ucsd.edu/~dakane/CSE101/Discussion7.pdf">UCSD CSE 101, Discussion 7</a>: trade-offs between memoization and tabulation.</li>
+      <li><a href="https://courses.grainger.illinois.edu/CS374AL1/fa2024/lec/slides/13_dprog_intro.pdf">UIUC CS 374 slides, DP introduction</a>: why the naive recursion is exponential.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> your course's office hours or a study group is the best place: bring your three versions of the stairs problem and compare loop orders. Next lesson, going the other way: starting from a problem statement and writing the recurrence yourself.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

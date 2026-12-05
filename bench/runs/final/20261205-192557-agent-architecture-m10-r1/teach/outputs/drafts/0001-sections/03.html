@@ -1,0 +1,27 @@
+  <section id="s2">
+    <h2>Why a big context costs and degrades <span class="section-time">1 min</span></h2>
+    <p>A large context has two penalties: it costs more, and it makes the model less reliable.</p>
+    <ul>
+      <li>Cost
+        <ul>
+          <li>Each loop step is a new model call that re-sends the whole context. Every token in it is paid for again on every step.</li>
+          <li>A context that grows by a few thousand tokens early on is therefore billed on every later step.</li>
+        </ul>
+      </li>
+      <li>Reliability
+        <ul>
+          <li>Anthropic describes <dfn>context rot</dfn>: as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</li>
+          <li>Context is a finite resource with diminishing returns, so the goal is the smallest possible set of high-signal tokens that maximizes the likelihood of the desired outcome.</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="box worked">
+      <span class="label">Example</span>
+      <p>The assistant pastes the 300-page laser cutter manual into every call. Each step re-sends all 300 pages, and the one focus-setting paragraph the student needs is buried among them.</p>
+      <p><strong>Rule:</strong> keep only what the next step needs.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A bigger window means the model uses everything well." This is tempting because a larger window does let the model handle longer prompts. The documentation adds that <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">more context isn't automatically better</a>. Think of a toolbox crammed with every tool you own: it holds more, but you find the screwdriver more slowly.</p>
+    </div>
+  </section>

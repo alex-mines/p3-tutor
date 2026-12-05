@@ -1,0 +1,83 @@
+<section id="s10">
+  <h2>Practice: design tasks, steps faded <span class="section-time">7 min</span></h2>
+
+  <p>Three open tasks follow, each with less support than the last. Attempt each one on paper before you open anything.</p>
+  <ul>
+    <li>Task A gives you the first step and hints.</li>
+    <li>Task B gives a structure to fill in and fewer hints.</li>
+    <li>Task C gives only the constraints.</li>
+  </ul>
+  <p>Open the hints one at a time and stop as soon as you can continue. Open the solution only after you have an attempt to compare it with.</p>
+  <aside class="note">Paste your attempt into the chat and I will rate it from 1 to 10 and give feedback. The rating comes first, then hints toward a better answer, not the answer itself.</aside>
+
+  <div class="check">
+    <span class="label">Task A: guided</span>
+    <p><strong>Scenario.</strong> A student asks: "My 3D printer keeps leaving strings between parts. What temperature should I use for PLA on the Prusa?" The answer is in the Prusa manual, which runs to 120 pages. The assistant has instructions, two tool descriptions and a short chat so far.</p>
+    <p><strong>Task.</strong> List what stays in the context window for the whole run, what gets loaded just in time, and what is dropped afterwards.</p>
+    <p><strong>First step (given).</strong> Keep the student's question and the instructions in context, because the model needs both on every call.</p>
+    <p><strong>Your part.</strong> Complete the other three decisions: the manual, the lookup result, and the reply.</p>
+    <details>
+      <summary>Hints</summary>
+      <ol>
+        <li>Ask for each item whether it is needed on every later step or on one step only.</li>
+        <li>Can 120 pages sit in the window without hiding the one temperature table? Recall context rot.</li>
+        <li>The lookup returns a few passages. Once the model has read the right one and answered, does the next step still need all of them?</li>
+        <li>Your plan needs three parts: what is searched rather than loaded, what is loaded just in time, and what is cleared once used.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <ul>
+        <li>Stays in context: instructions, tool descriptions, the question, and a short history.</li>
+        <li>Never loaded whole: the 120-page manual. It is searched, so only the passages on PLA temperature and stringing enter the window.</li>
+        <li>Loaded just in time: those few passages, each labelled with machine name and section so "set it to 215" is not ambiguous.</li>
+        <li>Dropped after use: the raw search result, once the answer is written. Keep a one-line summary if a follow-up is likely.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Task B: fewer hints</span>
+    <p><strong>Scenario.</strong> A student finishes 3D-printer training today, has a soldering session half done, prefers evening slots, and spent 20 minutes chatting about a failed print. She returns in two weeks to a new, empty session.</p>
+    <p><strong>Task.</strong> Design her notes file in at most six lines. State what the assistant writes at the end of the session, what it reads at the start of the next, and what it must not save.</p>
+    <details>
+      <summary>Hints</summary>
+      <ol>
+        <li>Sort the facts by whether they change what the assistant does next time.</li>
+        <li>Training status and a stated preference change its behavior. A chat transcript changes nothing it can use.</li>
+        <li>Notes must stay short enough to read at the start without crowding the window. Prefer facts with a date over stories.</li>
+        <li>Decide when the read happens: before the first reply, or only when a booking question arrives?</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <ul>
+        <li>Save: trained on the 3D printer (with date); soldering training incomplete, with the step still open; prefers evening slots.</li>
+        <li>Do not save: the 20-minute chat, the failed-print details, tool results such as old calendar listings. Those are bulky, stale, or low value.</li>
+        <li>Write: at the end of the session, as plain short lines.</li>
+        <li>Read: at the start of the next session, before the first reply, so the assistant does not re-ask or book a machine she is untrained on.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Task C: open</span>
+    <p><strong>Scenario.</strong> The sponsor's budget allows a small model and about 8,000 tokens per request. Instructions and tool descriptions take 1,500. The manual set is 300 pages, and a booking conversation can run 15 steps.</p>
+    <p><strong>Task.</strong> Write one design-review paragraph, about five sentences, defending a context plan that stays inside this budget. Name what is kept, what is cleared or summarized, what is saved between sessions, and how manuals are reached. Give one reason for each choice.</p>
+    <details>
+      <summary>Hints</summary>
+      <ol>
+        <li>Start from the budget: 8,000 minus 1,500 leaves about 6,500 tokens for everything else. Say that number in the paragraph.</li>
+        <li>Reviewers ask "why not load all the manuals?" Answer with the window limit and rot, not with taste.</li>
+        <li>Because history is resent each step, a 15-step run grows each call. Name the tactic that caps it.</li>
+        <li>Give every choice a "because" tied to cost or accuracy. A choice without a reason will be challenged.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <p>Instructions and tool descriptions use 1,500 of the 8,000 tokens, leaving about 6,500 for each request. The 300-page manual set cannot fit and would bury the answer, so the assistant searches it and loads only two or three labelled passages per question. Because history is resent on every step, we drop old tool results once used and summarize the conversation into decisions and open items after several steps, which keeps a 15-step booking under the cap. A short notes file holds each student's training status and preferences, read at session start, so we pay for a few lines instead of a replayed transcript. This keeps each call small, and cost per request follows tokens sent.</p>
+    </details>
+  </div>
+
+  <p>When you have attempts for all three, paste them into the chat for ratings. If a task felt shaky, you will see which decision to review: keep in context (Task A), save between sessions (Task B), or find the right page and stay within budget (Task C).</p>
+</section>

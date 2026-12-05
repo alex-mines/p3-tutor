@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 16013,
+  "stop_reason": "end_turn",
+  "session_id": "be84ad30-b6e1-4217-b708-3d42cccb7a56",
+  "total_cost_usd": 0.13756820000000003,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25382,
+    "cache_read_input_tokens": 150362,
+    "output_tokens": 2098,
+    "output_tokens_details": {
+      "thinking_tokens": 215
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25382,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 463,
+        "cache_read_input_tokens": 38963,
+        "cache_creation_input_tokens": 781,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 781
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2098,
+      "cacheReadInputTokens": 150362,
+      "cacheCreationInputTokens": 25382,
+      "webSearchRequests": 0,
+      "costUSD": 0.13756820000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 215,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Not always.** Your premise is right: you must fill in dependency order. The conclusion doesn't follow, because row-major is only one order, and it works only when the recurrence allows it.\n\n**When row-major works**\n- Each cell depends only on earlier cells in the same row or on earlier rows.\n- Example: `dp[i][j]` depends on `dp[i-1][j]` and `dp[i][j-1]`. This is the grid-path count for a hallway-cleaning route.\n\n**When row-major fails**\n- Interval DP, where `dp[i][j]` depends on `dp[i][k]` and `dp[k+1][j]` for `i ≤ k < j`.\n  - Some of these cells sit in later rows. For example, `dp[i+1][j]` is read before row `i+1` is filled.\n  - Fill by interval length instead: all length-1 cells, then length-2, and so on.\n- Cells that depend on later rows or columns need reverse iteration, such as `i` from `n-1` down to `0`.\n\n**Rule**\n- Read the recurrence's right-hand side. List which indices it reads relative to `(i, j)`.\n- Choose loops so every read cell is already computed. Row-major is one valid choice, not the default.\n\n**Check:** a cell `dp[i][j]` depends on `dp[i+1][j-1]`. Which direction must `i` iterate, and does `j` need a particular direction?",
+  "ttft_ms": 1199,
+  "type": "result",
+  "duration_ms": 17063,
+  "uuid": "53b6aa5a-900d-4af8-b4fc-9a9240bff323",
+  "ttft_stream_ms": 824,
+  "time_to_request_ms": 131,
+  "first_content_frame_ms": 824,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

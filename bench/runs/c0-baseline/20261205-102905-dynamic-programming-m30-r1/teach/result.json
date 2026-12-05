@@ -1,0 +1,115 @@
+{
+  "duration_api_ms": 192596,
+  "stop_reason": "end_turn",
+  "session_id": "378286f9-a2c7-44c7-ba52-85c40318bd53",
+  "total_cost_usd": 0.64524094,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 66869,
+    "cache_read_input_tokens": 647249,
+    "output_tokens": 27641,
+    "output_tokens_details": {
+      "thinking_tokens": 5343
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 66869,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 80924,
+        "cache_creation_input_tokens": 307,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 307
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 27641,
+      "cacheReadInputTokens": 647249,
+      "cacheCreationInputTokens": 66869,
+      "webSearchRequests": 0,
+      "costUSD": 0.6086629,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5343,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 105319,
+      "outputTokens": 3428,
+      "cacheReadInputTokens": 2839,
+      "cacheCreationInputTokens": 34430,
+      "webSearchRequests": 2,
+      "costUSD": 0.03657804,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1177,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson for O2 is written, and a short quiz is ready.\n\n**Lesson:** `lessons/0001-recurrence-to-three-solutions.html`\n\n- **Fibonacci:** a call tree, then the naive, top-down (memoized) and bottom-up versions.\n- **Grid paths:** a two-input recurrence, where the cache key is a tuple and the table is 2D. This section also covers the loop-order mix-up (tables aren't always filled row by row).\n- **Top-down order:** it explains that top-down doesn't compute the top answer first.\n- **Stair climbing:** a faded practice task, with the solution on demand.\n- **Exam help:** a short pseudocode section with three checks for reading pseudocode on the exam.\n\n**Quiz:** `quizzes/0002.json` has 5 items on new recurrences, with the key in `keys/0002.json`. Ask me for it when you want to take it.\n\nI also added `cheatsheets/recurrence-to-code.html`, `RESOURCES.md` and a `NOTES.md` update. I wrote no learning record, because nothing yet shows what you can do.\n\n- **Source gap:** I couldn't extract text from Erickson's PDF, so I haven't read it. It's linked as the \"read next\" source on the strength of the search results and the other sources I read, so check it before relying on it.\n- **Length:** I didn't count the words. I aimed for about 3,500, which fits the bench's 2,700–6,750 range, but that is an estimate.\n- **Misconception ids:** I reused M1 and M2 from quiz 0001 for top-down order and row-by-row fill.\n\nAsk me anything in the chat about any part of the lesson. Would you like the quiz now, or a lesson next on turning a problem statement into a recurrence?",
+  "ttft_ms": 1105,
+  "type": "result",
+  "duration_ms": 189558,
+  "uuid": "eb1787be-eae3-4de1-9d7e-8156bf4c01a7",
+  "ttft_stream_ms": 745,
+  "time_to_request_ms": 171,
+  "first_content_frame_ms": 746,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,69 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Writing a recurrence: inputs, base cases and the recurrence itself",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You want the fewest coins that add up to an amount A, using a fixed set of coin values. To solve it with DP, you define each subproblem as a smaller instance of the same question. What is the one input that identifies a subproblem?",
+      "options": [
+        {"id": "a", "text": "The index of the last coin chosen so far"},
+        {"id": "b", "text": "A smaller target amount a, with the same coins"},
+        {"id": "c", "text": "The number of coins already used so far"},
+        {"id": "d", "text": "The full list of coins picked so far"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "You climb a staircase of 5 stairs, and each move takes you up 1, 2 or 3 stairs. Two ways are different if the sequence of moves differs, so 1+2 and 2+1 are different. Write a recurrence for the number of ways to reach stair n, then use it: how many different ways are there to climb all 5 stairs?",
+      "unit": "ways"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Let X have m letters and Y have n letters. Define L(i, j) as the length of the longest common subsequence of the first i letters of X and the first j letters of Y, where i runs from 0 to m and j from 0 to n. Which set of base cases is both correct and enough, given that the recurrence for L(i, j) looks at L(i-1, j), L(i, j-1) and L(i-1, j-1)?",
+      "options": [
+        {"id": "a", "text": "Only L(0, 0) = 0, since everything else reduces to it"},
+        {"id": "b", "text": "L(i, i) = i for every i, since equal-length prefixes match"},
+        {"id": "c", "text": "L(i, 0) = 0 for every i and L(0, j) = 0 for every j"},
+        {"id": "d", "text": "L(1, 1) = 1 and L(0, 0) = 0, since matches start there"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A thief walks down a street of n houses, where house k holds v[k] dollars. Robbing two adjacent houses sets off an alarm, so the thief never robs two neighbours. Let best(i) be the most money the thief can take from houses 1 to i alone. For i of at least 2, which recurrence is correct?",
+      "options": [
+        {"id": "a", "text": "best(i) = max(best(i-1), v[i] + best(i-2))"},
+        {"id": "b", "text": "best(i) = max(best(i-1), v[i] + best(i-1))"},
+        {"id": "c", "text": "best(i) = v[i] + max(best(i-1), best(i-2))"},
+        {"id": "d", "text": "best(i) = best(i-1) + best(i-2) + v[i]"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In the 0/1 knapsack problem, you choose among n items to fit in a bag of capacity W. A subproblem takes two inputs: i, meaning only the first i items are available, and w, meaning the remaining capacity. Here i can be any whole number from 0 to n and w any whole number from 0 to W. For n = 4 items and W = 6, how many different subproblems are there?",
+      "unit": "subproblems"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student counts the ways to climb n stairs taking 1 or 2 stairs per move. They write ways(n) = ways(n-1) + ways(n-2) for n of at least 2, with the single base case ways(1) = 1. The recurrence breaks at n = 2 because it calls ways(0). Which added base case makes the recurrence correct for every n of at least 2?",
+      "options": [
+        {"id": "a", "text": "ways(0) = 0, because no stairs means no moves"},
+        {"id": "b", "text": "ways(2) = 1, because the only way is two steps"},
+        {"id": "c", "text": "ways(2) = 3, because 1+1, 2 and 1+2 work"},
+        {"id": "d", "text": "ways(0) = 1, because doing nothing is one way"}
+      ]
+    }
+  ]
+}

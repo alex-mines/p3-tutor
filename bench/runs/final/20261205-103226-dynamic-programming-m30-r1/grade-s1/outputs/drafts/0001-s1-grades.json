@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Rating: 2/10. Option a claims that only bottom-up reaches the base cases first. Check that against top-down: trace the recursive calls for a small input such as fib(3) and note when the base cases are reached relative to when any value is combined. Then ask which of the three statements is a property that bottom-up has and the others lack."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Three is correct, and the wording is acceptable. These repeated calls are the redundant work that DP removes, and the same call-tree method will count repeats in larger inputs."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 6/10. Your first property is close to optimal substructure, but state it precisely: what must be true of the subproblem answers for the combined answer to be optimal? Your second property describes a benefit (less work) rather than the property that causes it. Identify what must be true of the subproblems in the call tree, as in q2, for work to be removable, and name both properties."
+    }
+  ],
+  "summary": "Overall rating: 6/10. You counted the repeated calls in the Fibonacci call tree correctly, and your answer to q3 shows that you grasp the general idea behind DP. Two points need work. First, you have not yet separated top-down from bottom-up: both reach the base cases first, so look for what actually distinguishes them. Second, name the two required properties precisely instead of describing their effects. Next step: draw the fib(4) call tree, mark each approach's evaluation order, and label which feature of the tree shows each property."
+}

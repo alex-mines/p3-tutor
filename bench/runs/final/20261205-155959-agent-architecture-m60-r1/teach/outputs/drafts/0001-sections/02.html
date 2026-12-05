@@ -1,0 +1,102 @@
+<section id="s2">
+  <h2>Overview map: three kinds of memory <span class="section-time">5 min</span></h2>
+
+  <p>This section is the map for the whole lesson. Each later section zooms into one branch.</p>
+
+  <ul>
+    <li><strong>Context: what the model sees right now.</strong>
+      <ul>
+        <li>The <dfn>context window</dfn> is the text sent to the model for one call. The docs call it a "working memory" for the model (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs, context windows</a>).</li>
+        <li>It holds the instructions, the conversation so far, and tool results. It has a fixed size.</li>
+        <li>Example: you are doing laundry and keep the checklist in your hand. Whatever is not in your hand, you cannot read.</li>
+        <li>Sections 3 to 6 cover what fills it, why it grows, and how to keep it lean.</li>
+      </ul>
+    </li>
+    <li><strong>Notes: what survives between sessions.</strong>
+      <ul>
+        <li>A new session starts with an empty context. The model does not carry anything over by itself.</li>
+        <li>A <dfn>note</dfn> is a fact written to a file outside the context, then read back at the start of the next session.</li>
+        <li>Example: the chore chart on the fridge. It is still there next week.</li>
+        <li>Section 7 covers what is worth saving.</li>
+      </ul>
+    </li>
+    <li><strong>Retrieval: pulling in what is too big to keep.</strong>
+      <ul>
+        <li><dfn>Retrieval</dfn> means searching a large source and loading only the few passages that answer the question.</li>
+        <li>Example: you use a textbook index instead of reading the whole book.</li>
+        <li>Section 8 covers finding the right page in a long manual.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p>Anthropic frames the wider job as context engineering: "the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference" (<a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>). In plain words, you choose what the model sees on each call. A <dfn>token</dfn> is a piece of text, roughly a word.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title fig2-desc">
+      <title id="fig2-title">Three layers of memory in the makerspace assistant</title>
+      <desc id="fig2-desc">Retrieval and notes feed into the context window. The manual is searched, the notes are read at session start, and the context window is what the model sees.</desc>
+      <defs>
+        <marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="20" y="15" width="600" height="80" rx="8"/>
+        <rect x="20" y="125" width="600" height="80" rx="8"/>
+        <rect x="20" y="235" width="600" height="80" rx="8" style="stroke: var(--accent); stroke-width: 2.5"/>
+        <line x1="200" y1="95" x2="200" y2="233" marker-end="url(#fig2-arrow)"/>
+        <line x1="440" y1="205" x2="440" y2="233" marker-end="url(#fig2-arrow)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+        <text x="320" y="45" font-weight="700">Retrieval: the manual library</text>
+        <text x="320" y="72" font-size="14">80-page manuals, searched; only a few passages come out</text>
+        <text x="320" y="155" font-weight="700">Notes: files that survive between sessions</text>
+        <text x="320" y="182" font-size="14">Student training status, preferences</text>
+        <text x="320" y="265" font-weight="700" style="fill: var(--accent)">Context: what the model sees right now</text>
+        <text x="320" y="292" font-size="14">Today's question, instructions, tool results, loaded passages</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. Only the bottom layer is seen by the model. The other two layers hold more, and the assistant pulls from them on demand.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>How to tell the layers apart</strong>
+      <ul>
+        <li>Ask: is it needed in this call, and is it small? Keep it in context.</li>
+        <li>Ask: must it outlive this session? Save it as a note.</li>
+        <li>Ask: is it too big to hold, and only a small part is needed? Retrieve it.</li>
+      </ul>
+    </li>
+    <li><strong>Worked example: "Is the laser free Friday, and can I use it?"</strong>
+      <ul>
+        <li>The question itself is small and needed now. It sits in context.</li>
+        <li>The calendar check returns a short result. It also sits in context, and it is not needed after this session.</li>
+        <li>"Can I use it?" depends on the student's training status. The assistant reads that note at the start of the session, and the answer comes from one saved line.</li>
+        <li>If the student then asks how to clean the lens, the assistant searches the laser manual. Only the lens-cleaning passage enters the context.</li>
+        <li>One request used all three layers. None of them could replace the others.</li>
+      </ul>
+    </li>
+    <li><strong>Why this matters for your design</strong>
+      <ul>
+        <li>Every token in the context is paid for on every call, so a small model budget favors a lean context.</li>
+        <li>How each layer is built is a later lesson. Here you only decide where each fact lives.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The assistant handles four facts: today's question, a student's training status, the 80-page laser manual, and the tool result from a calendar check. Which sorting is correct?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Training status must outlive the session, so it belongs in notes. A calendar result is only needed in this session, so it stays in context.">Question: context. Status: context. Manual: retrieval. Calendar result: notes.</button></li>
+      <li><button type="button" data-correct="false" data-why="Today's question is needed right now, so it is context. The 80-page manual is too big to hold, so it is retrieved.">Question: notes. Status: notes. Manual: context. Calendar result: context.</button></li>
+      <li><button type="button" data-correct="true" data-why="The question and the calendar result are needed now and are small, so they are context. The status must survive the session, so it is a note. The manual is large, so only the needed passages are retrieved.">Question: context. Status: notes. Manual: retrieval. Calendar result: context.</button></li>
+      <li><button type="button" data-correct="false" data-why="The manual is the large source, so it is retrieved, not loaded whole. A calendar result is a small, current fact and is not retrieved from a library.">Question: context. Status: notes. Manual: context. Calendar result: retrieval.</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Today's question and the calendar tool result go in context. The training status goes in notes. The laser manual is reached by retrieval, and only the passages that answer the question are loaded into context.</p>
+    </details>
+  </div>
+</section>

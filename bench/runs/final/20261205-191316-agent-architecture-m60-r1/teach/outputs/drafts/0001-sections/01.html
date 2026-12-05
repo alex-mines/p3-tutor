@@ -1,0 +1,100 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 60 minutes</div>
+    <h1>Context and memory: what the assistant keeps, saves and finds</h1>
+    <p class="lead">By the end of this lesson you can decide what the assistant keeps in context, what it saves between sessions, and how it finds a manual page.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 60 minutes</span>
+      <span>Builds on the agent loop, from earlier sessions</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <ul>
+        <li>These three decisions are the core of the makerspace assistant's design, and you must defend them at the design review in five weeks.
+          <ul>
+            <li>Keep in context: what the model reads on each step.</li>
+            <li>Save between sessions: what the assistant remembers about a student on the next visit.</li>
+            <li>Find the page: how it reaches the right passage in a long machine manual.</li>
+          </ul>
+        </li>
+        <li>Each decision changes the cost of every request, and the sponsor's model budget is small.</li>
+      </ul>
+      <p>The lesson follows your preferred order: an overview first, then a worked trace of one booking request, then three open exercises for you to attempt and submit for a rating from 1 to 10.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s2">Overview: three questions of memory</a></li>
+      <li><a href="#s3">Tokens: the unit of size and cost</a></li>
+      <li><a href="#s4">What is in the window at each step</a></li>
+      <li><a href="#s5">Growth, cost and context rot</a></li>
+      <li><a href="#s6">Between steps and between sessions</a></li>
+      <li><a href="#s7">Notes as memory: training status</a></li>
+      <li><a href="#s8">Paste or retrieve?</a></li>
+      <li><a href="#s9">Finding the right page in a long manual</a></li>
+      <li><a href="#s10">Trimming and compaction</a></li>
+      <li><a href="#worked">Worked example: tracing a booking request</a></li>
+      <li><a href="#practice">Exercises</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">3 min</span></h2>
+    <p>The warm-up takes three minutes and prepares the vocabulary the rest of the lesson uses.</p>
+    <ul>
+      <li>Answer both questions from memory before opening the answer.
+        <ul>
+          <li>Retrieval from memory strengthens it, even when the answer is incomplete.</li>
+          <li>Both questions come from earlier sessions and lead directly into today's material.</li>
+          <li>Treat a wrong or partial answer as information about what to revisit, not as a score.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>You have seen a chatbot state an outdated fact with confidence. Why can it do that?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The model's knowledge stops where its training data stops.
+            <ul>
+              <li>It writes plausible text one token at a time, whether or not the text is true.</li>
+              <li>It has no built-in way to look a fact up, so anything newer must be put in front of it.</li>
+            </ul>
+          </li>
+          <li>Connection to today: the assistant must answer from the current manuals and calendar.
+            <ul>
+              <li>Today's question is how that text reaches the model, and how much of it fits.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>In the agent loop, who runs a tool: the model or the program around it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The program runs the tool.
+            <ul>
+              <li>The model only requests the tool call, as text.</li>
+              <li>Each step of the loop is a separate model call.</li>
+            </ul>
+          </li>
+          <li>Connection to today: because every step is a separate call, the program decides what text each call contains.
+            <ul>
+              <li>That choice is what this lesson calls memory.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>

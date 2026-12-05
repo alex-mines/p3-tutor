@@ -1,0 +1,101 @@
+<section id="s4">
+  <h2>Between steps: history is resent, and cost grows <span class="section-time">5 min</span></h2>
+
+  <p>Section 3 showed what sits in the window during one call. This section covers what happens across calls, because the agent loop makes many of them for one request.</p>
+
+  <h3>The example first: a 6-step booking request</h3>
+  <p>A student asks: "Book the laser cutter for Friday afternoon." The assistant takes six steps. The table counts the <dfn>input</dfn>, which is everything the program sends to the model on that call.</p>
+  <ul>
+    <li>Step 1: the model asks to check the calendar.</li>
+    <li>Step 2: it asks for the laser cutter's booking rules from the manual.</li>
+    <li>Step 3: it asks whether the student is trained.</li>
+    <li>Step 4: it asks to book the slot.</li>
+    <li>Step 5: it asks to read the booking back to confirm it.</li>
+    <li>Step 6: it writes the final answer to the student.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr><th>Step</th><th>Added to history after the step</th><th>Input sent on this call</th><th>Total input so far</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>400 (tool request and calendar result)</td><td>1,300</td><td>1,300</td></tr>
+      <tr><td>2</td><td>800 (tool request and manual page)</td><td>1,700</td><td>3,000</td></tr>
+      <tr><td>3</td><td>200 (tool request and training status)</td><td>2,500</td><td>5,500</td></tr>
+      <tr><td>4</td><td>400 (tool request and booking result)</td><td>2,700</td><td>8,200</td></tr>
+      <tr><td>5</td><td>200 (tool request and read-back)</td><td>3,100</td><td>11,300</td></tr>
+      <tr><td>6</td><td>none: this is the final answer</td><td>3,300</td><td>14,600</td></tr>
+    </tbody>
+  </table>
+  <aside class="note">All sizes are invented round numbers for illustration, in tokens. Real sizes depend on your prompt, tools and manuals. The table leaves out the tokens the model writes, which also cost something.</aside>
+
+  <p>How to read it, using the arithmetic:</p>
+  <ul>
+    <li>Step 1 sends 1,300 tokens: instructions and tool descriptions (about 1,200) plus the question (about 100).</li>
+    <li>Step 2 sends 1,300 + 400 = 1,700, because step 1's request and result were added.</li>
+    <li>Step 3 sends 1,700 + 800 = 2,500, because the manual page is now part of the history.</li>
+    <li>Steps 4 to 6 follow the same rule: 2,500 + 200 = 2,700, then 2,700 + 400 = 3,100, then 3,100 + 200 = 3,300.</li>
+    <li>Adding the six inputs gives 1,300 + 1,700 + 2,500 + 2,700 + 3,100 + 3,300 = 14,600 tokens.</li>
+  </ul>
+  <p>The conversation itself holds only about 2,000 new tokens of content (3,300 minus the fixed 1,300). The program still sent 14,600 tokens, about seven times that, because every call carried everything before it.</p>
+
+  <h3>The idea behind the table</h3>
+  <ul>
+    <li><strong>The model keeps nothing between calls.</strong>
+      <ul>
+        <li>Each call starts blank. The model knows only the text it receives.</li>
+        <li>This matches the agent loop you already know: each step is a separate model call.</li>
+      </ul>
+    </li>
+    <li><strong>So your program resends the history every step.</strong>
+      <ul>
+        <li>The docs say each user message and assistant response "accumulates within the context window, and previous turns are preserved completely".</li>
+        <li>The input phase "contains all previous conversation history plus the current user message" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows documentation</a>).</li>
+      </ul>
+    </li>
+    <li><strong>Tool traffic counts too.</strong>
+      <ul>
+        <li>Tool requests and <code>tool_result</code> entries carry forward and count as input.</li>
+        <li>In the table, the 700-token manual page from step 2 is paid for again on steps 3, 4, 5 and 6, even if the model no longer needs it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>What this means for the budget and the window</h3>
+  <ul>
+    <li><strong>Cost per call grows with history.</strong>
+      <ul>
+        <li>More tokens per call means more cost per call.</li>
+        <li>Total cost grows faster than the number of steps, as the running total column shows: the last three steps account for 9,100 of the 14,600 tokens (2,700 + 3,100 + 3,300).</li>
+      </ul>
+    </li>
+    <li><strong>The window is a hard limit.</strong>
+      <ul>
+        <li>If the input alone exceeds the context window, the API returns a 400 error, "prompt is too long".</li>
+        <li>A long manual page returned early would be carried on every later call, and could push a long run over the limit.</li>
+      </ul>
+    </li>
+    <li><strong>Design consequence.</strong>
+      <ul>
+        <li>Fewer steps, smaller tool results and a leaner history all lower the bill.</li>
+        <li>Later sections cover the tactics. This section only needs you to see why they matter.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The student asks the same question in a long run, and the assistant takes 10 steps. Why does step 10 cost more than step 2?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The model does not get tired or slower. Its cost depends on the tokens sent, and a harder question is not the reason here.">Later steps are harder, so the model works longer on them</button></li>
+      <li><button type="button" data-correct="true" data-why="The model keeps nothing, so step 10 resends the instructions, the question and all nine earlier steps, while step 2 resends only one.">Step 10 resends the whole history of the earlier nine steps</button></li>
+      <li><button type="button" data-correct="false" data-why="Tool descriptions are the same size on every call. They are part of the fixed start, not the growth.">Tool descriptions grow longer each time the model calls tools</button></li>
+      <li><button type="button" data-correct="false" data-why="The model keeps nothing between calls, so there is no stored memory to load. The history is resent as input.">The model reloads its stored memory of the earlier steps</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The second option. Each call's input is the fixed start plus everything added so far, so step 10 sends far more tokens than step 2 even when the question is identical. The cost follows the tokens sent.</p>
+    </details>
+  </div>
+</section>

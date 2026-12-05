@@ -1,0 +1,38 @@
+  <section id="s3">
+    <h2>The context window: a limited workspace <span class="section-time">2 min</span></h2>
+    <p>Picture a college student who studies with every textbook they own open on one desk. Nothing fits, finding the right page is slow, and the one fact they need gets overlooked.</p>
+    <p>The assistant's context behaves like that desk (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</p>
+    <ul>
+      <li><dfn>Context window</dfn>: the limit on how much text can be in context in one call.
+        <ul>
+          <li>Text beyond the limit cannot be sent at all.</li>
+        </ul>
+      </li>
+      <li><dfn>Context rot</dfn>: as the number of tokens in the context increases, the model's ability to accurately recall information from it decreases.
+        <ul>
+          <li>The cause is an <dfn>attention budget</dfn>: every new token depletes it.</li>
+        </ul>
+      </li>
+      <li>Every step re-reads the context.
+        <ul>
+          <li>Each step of the agent loop is a separate model call that re-sends the context, so a big context is re-read, and paid for, at every step.</li>
+        </ul>
+      </li>
+      <li>The goal: the smallest set of high-signal tokens that gets the result.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A builder pastes the whole 200-page laser cutter manual into the context at every step. What is the best verdict?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Having the text present does not guarantee accurate recall; more tokens can lower it.">Safe, because the model can then recall every page accurately</button></li>
+        <li><button type="button" data-correct="false" data-why="The window is a limit, but the larger problem is quality and repeated re-reading, even when the text fits.">Fine, as long as the manual fits under the window limit</button></li>
+        <li><button type="button" data-correct="true" data-why="Context rot and re-reading at every step both work against a large context; keep only what the step needs.">Wasteful, because recall drops and every step re-reads it</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. A large context lowers recall through context rot and is re-sent at every step. Keep the small set of tokens the step needs; a later section covers how to fetch the right page.</p>
+      </details>
+    </div>
+  </section>

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant has completed six steps of its loop and is about to make its seventh model call. What text is sent to the model in that call?",
+      "options": [
+        {"id": "a", "text": "Only the tool result that came back from step six"},
+        {"id": "b", "text": "Only the student's latest message and the tool descriptions"},
+        {"id": "c", "text": "The instructions, tool descriptions, and everything said and returned so far"},
+        {"id": "d", "text": "A short summary that the model wrote itself after step six"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells the assistant, \"I can only work in the evenings.\" On Thursday, in a new session, the assistant suggests only evening slots without being told again. Which design makes that work?",
+      "options": [
+        {"id": "a", "text": "Monday's context window is still open, so the model sees the chat"},
+        {"id": "b", "text": "A note saved on Monday is loaded into Thursday's new context"},
+        {"id": "c", "text": "The model itself learned the preference during Monday's chat"},
+        {"id": "d", "text": "The booking calendar tool stores every preference by default"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, why does adding a 100-page manual to the context make an agent loop of ten steps more expensive than answering once without it?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant must answer questions from 2,000 pages of machine manuals, and each question needs only a paragraph or two. Which approach best fits that situation?",
+      "options": [
+        {"id": "a", "text": "Retrieve the few relevant passages for each question and add only those"},
+        {"id": "b", "text": "Include all 2,000 pages in every call so nothing is ever missed"},
+        {"id": "c", "text": "Ask the model to answer from what it learned in training alone"},
+        {"id": "d", "text": "Save every earlier chat and reload all of them for each question"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"We should use the biggest context window available and put everything in it.\" In one or two sentences, give one reason this is not automatically better."
+    }
+  ]
+}

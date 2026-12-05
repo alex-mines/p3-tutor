@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Rating: 2/10.\n- Re-check the word \"only\" in option a. Trace the recursive calls for fib(3) and note when the base cases are reached relative to when any value is combined.\n- Then compare options b and c against how bottom-up actually runs: which of their claims about recursion and fill order holds up?"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Three is correct, and the wording is acceptable.\n- These repeated calls are the redundant work that DP removes; the same call-tree method counts repeats for larger inputs."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Rating: 6/10.\n- Your first property is correct in substance but imprecise: state what must be true of the subproblem answers so that combining them gives the best overall answer.\n- Your second property names an effect (less work), not its cause. Ask what must be true of the subproblems in a call tree for work to be removable, as you saw in q2."
+    }
+  ],
+  "summary": "Overall rating: 6/10.\n- What you have down:\n  - You counted repeated calls in the Fibonacci call tree correctly.\n  - Your q3 answer shows the general idea behind DP.\n- Work on: top-down versus bottom-up.\n  - Re-check the word \"only\" in q1 option a against your fib(3) trace.\n- Work on: the two required properties.\n  - Name each property itself, not its effect. Housework analogy: re-washing the same dish many times is the effect; ask what feature of the chores makes that repetition possible.\n- Next step:\n  - Draw the fib(4) call tree, number the order in which the top-down calls return, and bring it back to be checked."
+}

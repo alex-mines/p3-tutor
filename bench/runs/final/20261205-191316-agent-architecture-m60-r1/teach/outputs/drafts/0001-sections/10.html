@@ -1,0 +1,92 @@
+<section id="s10">
+  <h2>Trimming and compaction <span class="section-time">4 min</span></h2>
+
+  <p>Section 5 showed that every step resends the whole history, so a long session eventually costs too much or hits the limit. The remedy is to shrink the history between calls. Start with the housework version, then the assistant version.</p>
+
+  <div class="box worked">
+    <span class="label">Example first: the weekly to-do list</span>
+    <ul>
+      <li>By Sunday the to-do list is crossed out, amended and full of finished chores.
+        <ul>
+          <li>Rewriting it on a clean page keeps the open tasks, the deadlines and the appointment times exactly as written.</li>
+          <li>Finished chores shrink to one line ("kitchen done"), and a stale shopping list is dropped.</li>
+        </ul>
+      </li>
+      <li>The assistant does the same to its message list before the next call.</li>
+    </ul>
+  </div>
+
+  <h3>Two levels of trimming</h3>
+  <ul>
+    <li><dfn>Tool result clearing</dfn> removes old tool results that the model has already used.
+      <ul>
+        <li>Anthropic calls it "one of the safest lightest touch forms of compaction" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        <li>Example: a full calendar listing, once the booking is made, can go.</li>
+      </ul>
+    </li>
+    <li><dfn>Compaction</dfn> is "taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary" (same source).
+      <ul>
+        <li>It is heavier because the model writes the summary, and a summary can omit a detail.</li>
+        <li>The source warns that "overly aggressive compaction can result in the loss of subtle but critical context".</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Who does it</h3>
+  <ul>
+    <li>The platform docs list server-side compaction as a beta feature for newer models (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</li>
+    <li>Your team can also do it in its own program, which decides when to trim and what to keep.
+      <ul>
+        <li>How to build that is a later lesson; today you only decide the policy.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>A three-way rule for each item</h3>
+  <table>
+    <thead><tr><th>Treatment</th><th>Use it for</th><th>Makerspace example</th></tr></thead>
+    <tbody>
+      <tr><td>Keep word for word</td><td>Exact facts the next step depends on</td><td>Machine, date, time</td></tr>
+      <tr><td>Summarise</td><td>Background that matters but not in detail</td><td>"Student asked about acrylic thickness"</td></tr>
+      <tr><td>Drop</td><td>Output already acted on</td><td>Full calendar listing</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>Tune in this order: first keep everything that might matter (maximise recall), then remove the excess (improve precision).
+      <ul>
+        <li>Trimming too early loses facts that cannot be recovered; trimming too little only costs tokens.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>It is tempting to treat a summary as safe as the original, because it reads fluently. It is not: the model writes the summary, and a missing detail is not flagged.</p>
+    <ul>
+      <li>If the summary says "a Friday afternoon slot", the exact 2 pm is gone.</li>
+      <li>Keep exact values verbatim and summarise only the surrounding discussion.</li>
+    </ul>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A long chat about booking the laser cutter is nearing the limit. Which plan is correct?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The calendar listing has already been acted on, so keeping it verbatim spends tokens on text nothing depends on.">Keep the calendar listing verbatim; summarise the requested machine, date and time</button></li>
+      <li><button type="button" data-correct="false" data-why="A summary can blur an exact time or machine name, and a wrong booking is a costly error.">Summarise the requested machine, date and time; drop the calendar listing fully</button></li>
+      <li><button type="button" data-correct="true" data-why="The request details must stay exact, and the acted-on listing is the safest item to clear.">Keep the requested machine, date and time verbatim; drop the calendar listing</button></li>
+      <li><button type="button" data-correct="false" data-why="This reverses the priorities: the request is what the next step needs, and the listing is spent.">Drop the requested machine, date and time; summarise the calendar listing</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Keep the machine, date and time word for word, because the next step depends on them exactly. Drop the calendar listing, because the booking already used it. Summarise only background, such as the earlier discussion of materials.</p>
+    </details>
+    <p>Try one more on your own: the chat also holds a long manual excerpt on laser power settings, retrieved ten steps ago and already used in an answer. Decide its treatment and give a one-sentence reason.</p>
+    <details>
+      <summary>Show a suggested answer</summary>
+      <p>Drop it, or clear it as an old tool result, since the answer is done and the page can be retrieved again if needed.</p>
+    </details>
+  </div>
+</section>

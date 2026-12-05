@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes a booking session on Monday. On Friday the same student opens a new session, and your program does nothing special at the start. What does the model know about Monday?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model keeps each student's earlier sessions"},
+        {"id": "b", "text": "Nothing, because a new session's context holds only what is sent"},
+        {"id": "c", "text": "Only the student's name, since names persist between all sessions"},
+        {"id": "d", "text": "The booking result, since the model stores every tool result it gets"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In an agent run, the instructions and tool descriptions take 1,000 tokens and the student's question takes 100 tokens, so the model call at step 1 receives 1,100 tokens of input. After each of steps 1, 2 and 3, the tool request and its result add 500 tokens to the history, and the program resends the whole history on every call. How many tokens of input does the model call at step 4 receive?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team pastes all 12 machine manuals into every model call. The context window is large enough to hold them all. Besides higher cost, what is the main problem with this design?",
+      "options": [
+        {"id": "a", "text": "The model forgets the manuals as soon as the session ends"},
+        {"id": "b", "text": "The window is too small, so the later pages are cut off"},
+        {"id": "c", "text": "The program must ask the model's permission to resend text"},
+        {"id": "d", "text": "Recall of the needed facts gets worse as the context grows"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A search over the manuals returns the chunk \"Replace the blade after 20 hours.\" The model cannot tell whether it comes from the band saw manual or the scroll saw manual. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Label each chunk with its machine name and manual section"},
+        {"id": "b", "text": "Switch to a model whose context window is much larger"},
+        {"id": "c", "text": "Summarize the whole conversation so far into a short note"},
+        {"id": "d", "text": "Save the chunk as a note for the student's next session"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In a 10-step agent run, each tool result is small, yet the cost of each model call keeps rising. In one or two sentences, say why, and name one tactic that limits the rise."
+    }
+  ]
+}

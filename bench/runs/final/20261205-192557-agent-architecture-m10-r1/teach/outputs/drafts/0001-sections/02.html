@@ -1,0 +1,48 @@
+<section id="s1">
+  <h2>Overview: what the model sees <span class="section-time">2 min</span></h2>
+  <p>The model sees only the text it is given on each call, and that text has a size limit. Nothing outside it exists for the model.</p>
+  <ul>
+    <li>A <dfn>token</dfn> is a chunk of text, often a word or part of one.
+      <ul>
+        <li>Size limits and costs are counted in tokens, not in words or pages.</li>
+      </ul>
+    </li>
+    <li>The <dfn>context</dfn> is the set of tokens included when sampling from a large-language model (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, context engineering</a>).
+      <ul>
+        <li>The <dfn>context window</dfn> is all the text a model can reference when generating a response, including the response itself (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude documentation</a>).</li>
+      </ul>
+    </li>
+  </ul>
+  <p>Everything in the request counts toward the window. For the makerspace assistant, five items fill it.</p>
+  <ul>
+    <li>Fixed for the whole session:
+      <ul>
+        <li>The instructions (the system prompt), such as "answer as the makerspace assistant".</li>
+        <li>The tool descriptions, which tell the model which actions exist.</li>
+      </ul>
+    </li>
+    <li>Growing as the loop runs:
+      <ul>
+        <li>The conversation: each user message and assistant response stays in the window as turns accumulate.</li>
+        <li>The tool results, such as a calendar lookup, which return into the context.</li>
+        <li>The answer, because the output counts toward the window too.</li>
+      </ul>
+    </li>
+  </ul>
+  <p><strong>Analogy.</strong> Consider a whiteboard in a shared kitchen on which the household plans chores. The marker writes only in the space available, so every new note leaves less room, and the planner can act only on what is written there.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The assistant runs three more steps of the agent loop. Which items grow in the context?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="These are fixed at the start of the session, so they stay the same size at every step.">The instructions and the tool descriptions</button></li>
+      <li><button type="button" data-correct="true" data-why="Each step adds a message and a tool result, and both stay in the window.">The messages and the tool results</button></li>
+      <li><button type="button" data-correct="false" data-why="The answer counts, but earlier messages and tool results also remain, so it is not the only growth.">Only the final answer, once finished</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The messages and the tool results grow at each step. The instructions and tool descriptions stay constant, and the answer is added on top.</p>
+    </details>
+  </div>
+</section>

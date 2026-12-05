@@ -1,0 +1,88 @@
+<section id="s5">
+  <h2>Context as a finite resource: rot, and keeping it lean <span class="section-time">6 min</span></h2>
+
+  <p>The previous section showed that the history is resent on every step. This section covers a second cost of a long context: it makes the model less reliable, not only more expensive.</p>
+
+  <h3>Example first: the study binder</h3>
+  <ul>
+    <li>You have an open-notes exam. The binder holds one page of key formulas, plus your lecture notes.</li>
+    <li>Version A: you bring the formula page and three pages of notes. You find the formula you need in seconds.</li>
+    <li>Version B: you also paste in the whole 900-page textbook. Everything is technically "available". The one formula you need is now buried, and you search longer and misread more often.</li>
+    <li>Nothing was removed in version B. The noise alone made the useful page harder to find.</li>
+  </ul>
+
+  <h3>The same effect in a model</h3>
+  <ul>
+    <li><dfn>Context rot</dfn> is the drop in a model's ability to use information correctly as the amount of text in its context grows.</li>
+    <li>Anthropic states it directly: "As the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases" (<a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+    <li>The platform documentation agrees: "more context isn't automatically better", because accuracy and recall degrade as the context grows (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</li>
+    <li>This lesson does not cover why it happens inside the model. The engineering consequence is enough for a design decision.</li>
+  </ul>
+
+  <h3>Treat context as a budget</h3>
+  <ul>
+    <li>The article says context "must be treated as a finite resource with diminishing marginal returns".</li>
+    <li>It describes an "attention budget": "every new token introduced depletes this budget". Each added token leaves less of the model's focus for every other token.</li>
+    <li>Diminishing returns means the first useful passage helps a lot. The fiftieth borderline passage helps little and may hurt.</li>
+    <li>The design rule is to aim for "the smallest possible set of high-signal tokens". High-signal means the information changes what the model does next.</li>
+  </ul>
+
+  <h3>Two ways to apply it in the makerspace assistant</h3>
+  <ul>
+    <li><strong>Be selective with content.</strong> Include the student's question, their training status and the calendar slots for Friday. Do not include the whole calendar for the semester.</li>
+    <li><strong>Be selective with tools.</strong> Each tool description occupies the window on every call. Tool results should be compact: return the three free slots, not a full dump of the booking system.</li>
+    <li>A bloated tool set is a common failure. If the assistant has 40 overlapping tools, the model spends its budget on descriptions and picks the wrong one more often.</li>
+    <li>Lean context also costs less per call, which matters for the sponsor's budget. The cost mechanism was covered in the previous section.</li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>"A bigger window means I can put everything in."</strong></p>
+    <ul>
+      <li>It is tempting because the window size is a published number, and it reads like a storage capacity.</li>
+      <li>The window is a limit on what fits. It is not a promise about how well the model uses what fits.</li>
+      <li>Putting the full laser manual in the window is version B of the binder. The answer may be present, yet less likely to be found and used correctly.</li>
+      <li>A bigger window raises the ceiling. The lean-context rule still applies below it.</li>
+    </ul>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The assistant is at step 3 of "Is the laser free Friday, and can I book it?". Its context holds the five items below. Which one should you cut first?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="This is the result the model needs for the answer. Cutting it forces another calendar call and gains nothing.">The calendar result listing Friday's free laser slots</button></li>
+      <li><button type="button" data-correct="false" data-why="The model needs the question and the training status to decide whether booking is allowed. Both are small and high-signal.">The student's question plus their recorded training status</button></li>
+      <li><button type="button" data-correct="true" data-why="Nothing in this request depends on the manual, and 80 pages of noise bury the few facts that matter. Fetch a page only if a question needs it.">The full 80-page laser manual loaded at the start</button></li>
+      <li><button type="button" data-correct="false" data-why="Without the tool descriptions the model cannot call the calendar or booking tools. They are needed on every call.">The descriptions of the calendar and booking tools</button></li>
+      <li><button type="button" data-correct="false" data-why="The instructions say when to stop and how to behave. They are short and shape every step, so they stay.">The instructions on how to behave and when to stop</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Cut the full laser manual. The question is about availability and booking, so the other four items each change what the model does next. The manual is large, unrelated to this step and the likeliest source of context rot. If a later question needs a manual page, the assistant should fetch only that page; a later lesson covers how.</p>
+    </details>
+  </div>
+
+  <h3>A test you can reuse</h3>
+  <ul>
+    <li>For any item, ask: "If this were removed, would the next step change?"</li>
+    <li>If the answer is no, the item is a candidate to cut.</li>
+    <li>If the answer is yes, keep it, and keep it as short as the job allows.</li>
+  </ul>
+
+  <h3>Second example: a tool result</h3>
+  <ul>
+    <li>The calendar tool returns every booking for every machine for the week, about 300 lines.</li>
+    <li>The question concerns only the laser cutter on Friday afternoon. Roughly five lines carry the signal.</li>
+    <li>The other 295 lines are the textbook in version B. They sit in the history and are resent on every later step.</li>
+    <li>The fix is upstream: design the tool to accept a machine and a day, and to return only matching slots.</li>
+  </ul>
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Apply the test to the instruction "Always paste the student's full chat history from last year into the context." Keep or cut, and why?</p>
+    <details>
+      <summary>Show a solution</summary>
+      <p>Cut it. Removing last year's chat would not change today's booking step, so it fails the test. If one fact from it matters, such as training status, it belongs in a short note. A later lesson covers notes. The next section gives three tactics for managing a long run.</p>
+    </details>
+  </div>
+</section>

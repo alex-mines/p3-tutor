@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 21,
+      "tolerance": 0.5,
+      "rationale": "R(2) = 1 + 2*1 = 3, R(3) = 3 + 2*1 = 5, R(4) = 5 + 2*3 = 11, R(5) = 11 + 2*5 = 21. A common slip is to drop the factor 2 and get Fibonacci-like values."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "G(i,j) needs the cell above (i-1,j), the cell to the left (i,j-1) and the diagonal (i-1,j-1). Filling column by column with both indices increasing makes all three earlier. Option a needs row i-1 before it is filled, b needs G(i,j-1) before it is filled, and d needs G(i-1,j) before it is filled in the same column. The valid order is not row-major, which shows that the order follows the dependencies.",
+      "distractors": {"a": "M2", "b": "M2", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "R(2) finishes first: its calls R(1) and R(0) are base cases that return at once, so R(2) is stored before R(3) or R(4) can finish. The top call R(4) is stored last. Choosing R(4) shows M1, the idea that top-down computes the top answer first.",
+      "distractors": {"a": "M1", "c": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": 5,
+      "tolerance": 0.5,
+      "rationale": "Let c(n) be the number of calls to R(1) made by R(n): c(0) = 0, c(1) = 1 and c(n) = c(n-1) + c(n-2), so c(2) = 1, c(3) = 2, c(4) = 3, c(5) = 5. The factor 2 in the recurrence does not change how many calls are made."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The code checks the cache but never stores the result, so the cache stays empty and every call recomputes its subproblems. The values are correct and the base cases are present, but the running time is exponential, as in the naive solution. The fix is to assign memo[n] before returning."
+    }
+  ]
+}

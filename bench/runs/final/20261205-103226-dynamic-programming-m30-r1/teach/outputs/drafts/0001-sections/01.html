@@ -1,0 +1,39 @@
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Two recall questions from the last lesson. Answer each in your own words before opening the check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>Why is naive recursive Fibonacci slow?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>It recomputes the same subproblems repeatedly (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson notes</a>).
+            <ul>
+              <li>For example, <code>fib(2)</code> is recomputed in many separate branches of the call tree.</li>
+              <li>The repeated work is exactly what DP removes by computing each subproblem once.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>What does top-down DP do, and what does bottom-up DP do? Also state in what order each one computes its subproblems.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Top-down starts from the original problem and recurses, checking a cache before each computation.
+            <ul>
+              <li>The top answer is requested first but finishes last, after the subproblems it needs.</li>
+            </ul>
+          </li>
+          <li>Bottom-up fills a table from the base cases until the answer appears in one cell.
+            <ul>
+              <li>The fill order only has to respect dependencies; it need not be row by row.</li>
+              <li>Today you implement naive, top-down and bottom-up Fibonacci yourself, so these answers are your specification.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>

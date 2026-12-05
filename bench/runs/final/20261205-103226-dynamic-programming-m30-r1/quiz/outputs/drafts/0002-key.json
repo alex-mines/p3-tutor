@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "paths(i, j) = paths(i-1, j) + paths(i, j-1) needs the end room as the input. Only n or only i cannot name the room; adding the moves taken makes subproblems unique per route and defeats reuse."
+    },
+    {
+      "id": "q2",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "ways(2) needs ways(1) and ways(0), and every later value needs two earlier ones, so ways(0) and ways(1) must be given. One base case leaves ways(2) undefined."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Try every coin as the last coin, take the best, add 1 for that coin; zero cents needs zero coins. Option b is greedy and fails for 8 cents (4+4 beats 5+1+1+1), c sums instead of minimizing, d has the wrong base value."
+    },
+    {
+      "id": "q4",
+      "answer": "0",
+      "accepted": ["zero", "LCS(i, 0) = 0", "LCS(i,0) = 0", "0 (the empty string has no common subsequence)"],
+      "rationale": "Y's prefix of length 0 is empty, so the only common subsequence is the empty one, of length 0. The same holds for LCS(0, j)."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Either skip chore i (best(i-1)) or do it and skip chore i-1 (best(i-2) + v_i), then take the max. Option a ignores the no-consecutive rule, c adds v_i even when chore i is skipped, d gives best(1) = 0, which is wrong when v_1 > 0."
+    },
+    {
+      "id": "q6",
+      "answer": 35,
+      "tolerance": 0,
+      "rationale": "i ranges over 0..6 (7 values) and j over 0..4 (5 values), so 7 x 5 = 35. An answer of 24 forgets the base-case row and column."
+    }
+  ]
+}

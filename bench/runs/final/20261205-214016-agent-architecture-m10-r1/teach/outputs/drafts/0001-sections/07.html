@@ -1,0 +1,50 @@
+  <section id="practice">
+    <h2>Worked example, then open examples <span class="section-time">2 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student asks the makerspace assistant to book the 3D printer. Track what is in context, retrieved, cleared and saved.</p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>In context</th><th>Retrieved, cleared or saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Visit 1 starts</td><td>Question, tools</td><td>None</td></tr>
+          <tr><td>2. Look up rules</td><td>Question, tools, booking-rules page</td><td>Retrieved: that one page, not the whole manual</td></tr>
+          <tr><td>3. Check calendar</td><td>Previous items, plus a long week listing</td><td>None</td></tr>
+          <tr><td>4. Pick a slot</td><td>Question, rules, chosen slot</td><td>Cleared: the week listing</td></tr>
+          <tr><td>5. Visit 1 ends</td><td>Context discarded</td><td>Saved: "student: 3D printer training done"</td></tr>
+          <tr><td>6. Visit 2 starts</td><td>Note, question, tools</td><td>Note loaded by the program first</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>The listing is cleared once the slot is chosen, because no later step needs it.</li>
+        <li>Visit 2 begins empty; only the saved note carries over, so the assistant skips the training question.</li>
+      </ul>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn (a): retrieve</span>
+      <p>A student asks why a laser cutter cut is charring. What does the assistant retrieve, and what does it not load?</p>
+      <details>
+        <summary>Show a hint</summary>
+        <p>Which single section of the manual would an index point to? Which sections would cost space and add nothing?</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Retrieve the troubleshooting or settings page covering charring (speed, power, focus). Do not load the full manual, the booking rules or the calendar. Clear the page once the answer is given.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn (b): save</span>
+      <p>A student returns a week later. Which two things must the assistant have saved, and what happens if nothing was saved?</p>
+      <details>
+        <summary>Show a hint</summary>
+        <p>Think of what the first visit established about the student, and what the student still needs.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Save the training status (for example, laser cutter training done) and the booking made (printer, slot). With no saved note, the new session starts empty: the assistant re-asks the training question and cannot see the earlier booking.</p>
+      </details>
+    </div>
+  </section>

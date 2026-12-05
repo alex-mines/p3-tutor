@@ -1,0 +1,173 @@
+<section id="s9">
+  <h2>Finding the right page in a long manual <span class="section-time">5 min</span></h2>
+
+  <p>Section 8 settled that a long manual is retrieved, not pasted. This section covers how the assistant finds the right piece of it.</p>
+
+  <h3>Two example questions first</h3>
+  <ul>
+    <li>"Why does my print have stringing?"
+      <ul>
+        <li>The manual may never use the word "stringing" in the matching paragraph.</li>
+        <li>It may say "thin threads of plastic between parts" or "retraction settings".</li>
+        <li>The question must be matched by <dfn>meaning</dfn>.</li>
+      </ul>
+    </li>
+    <li>"Error E-217"
+      <ul>
+        <li>This code is made up for illustration; the point holds for any real code.</li>
+        <li>A page about "error messages in general" is useless; only the page containing the exact string E-217 helps.</li>
+        <li>The question must be matched by <dfn>exact wording</dfn>.</li>
+      </ul>
+    </li>
+    <li>"What is the max thickness for acrylic on the laser cutter?"
+      <ul>
+        <li>The words "acrylic" and "laser cutter" are exact terms a page must contain.</li>
+        <li>The phrase "max thickness" may appear as "maximum material depth", which needs meaning.</li>
+        <li>This question benefits from both.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The pipeline</h3>
+  <ul>
+    <li>Split the manual into small pieces, called <dfn>chunks</dfn>, before any question arrives.
+      <ul>
+        <li>Anthropic describes chunks as usually no more than a few hundred tokens.</li>
+        <li>Small chunks keep each match specific, so one answer does not drag in a whole chapter.</li>
+      </ul>
+    </li>
+    <li>At question time, score the chunks against the question and keep the best few.
+      <ul>
+        <li>Match by meaning finds chunks that say the same thing in different words.</li>
+        <li>Match by exact wording finds chunks that contain the same string.</li>
+      </ul>
+    </li>
+    <li>Put those few chunks into the prompt next to the question, and the model answers from them.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-labelledby="fig9-title">
+      <title id="fig9-title">Retrieval pipeline: manual, chunks, match, top few chunks, prompt</title>
+      <defs>
+        <marker id="arrow9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="40" width="108" height="60" rx="8"/>
+        <rect x="146" y="40" width="108" height="60" rx="8"/>
+        <rect x="284" y="40" width="108" height="60" rx="8" style="stroke: var(--accent)"/>
+        <rect x="422" y="40" width="108" height="60" rx="8"/>
+        <rect x="560" y="40" width="108" height="60" rx="8"/>
+        <line x1="116" y1="70" x2="142" y2="70" marker-end="url(#arrow9)"/>
+        <line x1="254" y1="70" x2="280" y2="70" marker-end="url(#arrow9)"/>
+        <line x1="392" y1="70" x2="418" y2="70" marker-end="url(#arrow9)"/>
+        <line x1="530" y1="70" x2="556" y2="70" marker-end="url(#arrow9)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+        <text x="62" y="75">Manual</text>
+        <text x="200" y="75">Chunks</text>
+        <text x="338" y="75" style="fill: var(--accent)">Match</text>
+        <text x="476" y="68">Top few</text>
+        <text x="476" y="86">chunks</text>
+        <text x="614" y="75">Prompt</text>
+        <text x="338" y="124" font-size="12">meaning or exact wording</text>
+      </g>
+    </svg>
+    <figcaption>Figure 9. The match step is the only one that depends on the question; the rest is fixed.</figcaption>
+  </figure>
+
+  <aside class="note">If you read further, the source names these two matching methods "embeddings" and "BM25". A later lesson can cover how they are built; this lesson needs only the decision of when each applies.</aside>
+
+  <h3>How many chunks to pass</h3>
+  <ul>
+    <li>A handful of chunks beats one.
+      <ul>
+        <li>In Anthropic's tests, passing the top 20 chunks beat the top 10, and the top 10 beat the top 5.</li>
+        <li>The best chunk is not always ranked first, so extra candidates raise the chance the right page is included.</li>
+      </ul>
+    </li>
+    <li>Too many chunks distract.
+      <ul>
+        <li>Anthropic states that "more information can be distracting for models so there's a limit to this".</li>
+        <li>It also advises experimenting on your own use case, which for Riley means testing real makerspace questions.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The alternative: look things up as it goes</h3>
+  <ul>
+    <li>In <dfn>just-in-time retrieval</dfn>, the agent keeps only lightweight identifiers, such as file paths or stored queries.
+      <ul>
+        <li>It loads the data it needs with tools at runtime, like opening a table of contents and then one section.</li>
+      </ul>
+    </li>
+    <li>The trade-off is speed against flexibility.
+      <ul>
+        <li>Anthropic notes that "runtime exploration is slower than retrieving pre-computed data".</li>
+        <li>In return, the agent can follow what it finds instead of relying on one fixed match.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"Retrieval always finds the right page." It is tempting because a search box usually seems to work.</p>
+    <ul>
+      <li>Retrieval returns the best-scoring chunks, not the correct ones.
+        <ul>
+          <li>A meaning match can return a general page about error codes and miss E-217 itself.</li>
+          <li>An exact match returns nothing useful if the manual spells the idea differently.</li>
+        </ul>
+      </li>
+      <li>If the right chunk is absent from the prompt, the model answers without it.</li>
+    </ul>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A student asks: "Error E-217 appeared on the laser cutter screen." Which matching does this question need most?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Meaning alone may return pages about error messages in general and miss the page that names this exact code.">Meaning only, because errors are described in many ways</button></li>
+      <li><button type="button" data-correct="true" data-why="The code is an exact string. Only a page containing E-217 answers the question.">Exact wording, because the code must appear in the page</button></li>
+      <li><button type="button" data-correct="false" data-why="Neither is never right. The page cannot be found without some matching step.">Neither method, because the model already knows the code</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Exact wording. A unique identifier such as E-217 is matched by the specific text string, which meaning-based matching can miss.</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A student asks: "Why do my prints have thin threads between the parts?" Which matching does this question need most?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="No identifier appears in the question, so an exact string has nothing to match.">Exact wording, because the manual repeats every phrase</button></li>
+      <li><button type="button" data-correct="false" data-why="Combining is not wrong in general, but here no code or part name exists to match exactly.">Both equally, because every question needs two methods</button></li>
+      <li><button type="button" data-correct="true" data-why="The manual may call this stringing or retraction. Meaning links the student's words to those pages.">Meaning, because the manual may use different words</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Meaning. The student's wording and the manual's wording differ, so the match must work on what the text says.</p>
+    </details>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A student asks: "What is the max thickness for acrylic on the laser cutter?" Which matching does this question need most?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Exact terms matter here, but the manual may phrase thickness as material depth.">Exact wording only, because acrylic is a named material</button></li>
+      <li><button type="button" data-correct="false" data-why="Meaning helps with phrasing, but the page must still name acrylic and this machine.">Meaning only, because the question is a plain sentence</button></li>
+      <li><button type="button" data-correct="true" data-why="Exact terms pin down the machine and material; meaning covers varied phrasing of the limit.">Both, because the terms and phrasing each matter here</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Both. The names "acrylic" and "laser cutter" need exact matches, while "max thickness" may be phrased differently in the manual.</p>
+    </details>
+  </div>
+
+  <p><a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, Contextual Retrieval</a> and <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> are the sources for this section.</p>
+</section>

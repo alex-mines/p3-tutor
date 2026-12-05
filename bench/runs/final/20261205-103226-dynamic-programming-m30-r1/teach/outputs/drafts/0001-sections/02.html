@@ -1,0 +1,71 @@
+<section id="s2">
+  <h2>Overview: one recurrence, three implementations <span class="section-time">3 min</span></h2>
+
+  <p>Example first: a campus hill has <em>n</em> stairs, and each step climbs one or two stairs. Let <code>ways(n)</code> be the number of distinct climbs.</p>
+  <pre><code>ways(0) = 1
+ways(1) = 1
+ways(n) = ways(n-1) + ways(n-2)    for n &gt;= 2</code></pre>
+  <ul>
+    <li>This has the same shape as Fibonacci: <code>F(0) = 0</code>, <code>F(1) = 1</code>, <code>F(n) = F(n-1) + F(n-2)</code>.</li>
+    <li>Only the base values differ, so the code below is identical in structure.</li>
+  </ul>
+
+  <p>A <dfn>recurrence</dfn> is a specification: it defines the answer for size <em>n</em> in terms of smaller sizes, plus base cases. It says what to compute, not how.</p>
+
+  <h3>Three implementations of one specification</h3>
+  <ul>
+    <li>Naive recursive: <code>fib(n)</code>
+      <ul>
+        <li>Starts at <em>n</em> and calls itself on smaller inputs.</li>
+        <li>Stores nothing, so it recomputes the same subproblems.</li>
+      </ul>
+    </li>
+    <li>Top-down: <code>fib_memo(n, memo)</code>
+      <ul>
+        <li>Is recursion plus memoization (<a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a>).</li>
+        <li>Stores each answer in a lookup structure, the memo, and reuses it.</li>
+      </ul>
+    </li>
+    <li>Bottom-up: <code>fib_table(n)</code>
+      <ul>
+        <li>Is iteration plus tabulation (<a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth</a>).</li>
+        <li>Starts at the base cases and fills a table toward <em>n</em>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr><th>Version</th><th>Starts at</th><th>Stores</th><th>Control flow</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Naive</td><td>Input <em>n</em></td><td>Nothing</td><td>Recursion</td></tr>
+      <tr><td>Top-down</td><td>Input <em>n</em></td><td>Memo of computed answers</td><td>Recursion</td></tr>
+      <tr><td>Bottom-up</td><td>Base cases</td><td>Table of all sizes up to <em>n</em></td><td>Loop</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>Later sections implement each version. Erickson gives the same split (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).</li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>Top-down does not compute the top answer first. It is tempting because the call starts at <em>n</em>, but <code>ways(4)</code> cannot finish until <code>ways(3)</code> and <code>ways(2)</code> return, and those wait on the base cases. The first value actually stored is a base case.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A function creates an array, loops from index 2 up to <em>n</em> filling each entry from the two before it, then returns the last entry. Which version is it?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Naive recursion has no array and no loop; it only calls itself.">Naive recursion without any cache</button></li>
+      <li><button type="button" data-correct="true" data-why="A loop from the base cases upward that fills a table is bottom-up tabulation.">Bottom-up iteration filling a table</button></li>
+      <li><button type="button" data-correct="false" data-why="Top-down uses recursion; a memo is filled on demand, not by a loop in size order.">Top-down recursion with a memo</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Bottom-up. It uses a loop, starts from the base cases and fills a table in increasing size; no recursion is involved.</p>
+    </details>
+  </div>
+</section>

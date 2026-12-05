@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between sessions; it sees only what the program sends. Anything from Monday must be saved as a note and read back by the program. Options a, c and d each assume the model itself remembers, the misconception that the model remembers the student from last visit."
+    },
+    {
+      "id": "q2",
+      "answer": 2600,
+      "tolerance": 0,
+      "rationale": "The history is resent every call: 1,100 at step 1, plus 500 after each of steps 1, 2 and 3 gives 1,100 + 3 x 500 = 2,600 at step 4. An answer of 500 or 1,500 treats the call as seeing only new text; 2,100 forgets one of the three additions."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Context rot: as the amount of text in the context grows, the model recalls and uses any one fact less reliably, so a larger window does not make loading everything a good design. Option b contradicts the premise that the window can hold them; a and c are not true of how the model or program works."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "A chunk cut from its page loses its context, so each chunk should carry a short label with the machine name and section. A larger window or a summary does not restore what the chunk lost, and a note is for facts that must outlive the session."
+    },
+    {
+      "id": "q5",
+      "answer": "The program resends the whole history on every call, so each call carries all earlier results; clearing old tool results (or summarizing the history, or fetching details late) limits it.",
+      "accepted": [
+        "history is resent every step so input grows; drop old tool results",
+        "each call includes everything before it; summarize the history",
+        "the whole conversation is sent again each step; clear old results",
+        "the model keeps nothing so everything is resent each call; fetch details just in time"
+      ],
+      "rationale": "Each step is a separate call and the model keeps nothing, so the input grows with the history even when each new result is small. Accept any one of clearing old tool results, summarizing the history, or fetching details just in time. An answer that blames harder later steps or the model getting slower shows the cost is not understood as tokens sent."
+    }
+  ]
+}

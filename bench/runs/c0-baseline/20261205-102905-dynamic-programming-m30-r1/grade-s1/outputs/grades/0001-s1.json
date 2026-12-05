@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked a, the claim that only bottom-up computes the base cases first. It is tempting because bottom-up visibly starts at the base cases. But top-down computes them first too: its recursion has to reach the base cases before any larger value can be finished. Bottom-up's real difference is that it uses no recursion at all: it fills a table with a loop (b). Try tracing top-down fib(4) by hand and note which value is finished first."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, fib(2) is computed 3 times. Those repeated calls are exactly the work that memoization or a table removes, so keep this tree in mind when you write your first top-down version."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your first property is close to optimal substructure: the answer is built from answers to subproblems. Make it precise: the optimal solution is built from optimal solutions to the subproblems. Your second is a consequence, not the property. Room to cut work exists because the same subproblems come up again and again, which is overlapping subproblems. Use both names: optimal substructure and overlapping subproblems."
+    }
+  ],
+  "summary": "You can trace naive Fibonacci and count its repeated calls, and you have the core idea behind optimal substructure. Two things need work. First, bottom-up and top-down both reach the base cases first; bottom-up's distinguishing feature is that it has no recursion. Second, state the two DP properties by name and definition. Next step: write top-down and bottom-up Fibonacci in pseudocode, and trace the order in which each one finishes its values."
+}

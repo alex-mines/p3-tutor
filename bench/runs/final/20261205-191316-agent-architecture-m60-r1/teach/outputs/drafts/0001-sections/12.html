@@ -1,0 +1,118 @@
+<section id="practice">
+  <h2>Exercises for Riley <span class="section-time">7 min</span></h2>
+
+  <p>Work these alone, on paper or in a file. Each one applies a decision from this lesson to a new case.</p>
+
+  <ul>
+    <li><strong>Map to the mission:</strong> each exercise rehearses one of your three memory decisions.
+      <ul>
+        <li>Exercise 1 is what to keep in context. Exercise 2 is what to save between sessions.</li>
+        <li>Exercise 3 is how to find the right page in a long manual, under the model budget.</li>
+      </ul>
+    </li>
+    <li><strong>Format:</strong> task, givens, a rubric, and hints.
+      <ul>
+        <li>The rubric is a list of questions to check your own answer against before you send it.</li>
+        <li>There are no solutions on this page. The hints point at the idea, not the result.</li>
+      </ul>
+    </li>
+    <li><strong>Numbers:</strong> every figure in exercises 1 and 2 is illustrative, chosen for arithmetic, not measured from the real assistant.
+      <ul>
+        <li>Exercise 3 uses your own measurement of the real manuals.</li>
+      </ul>
+    </li>
+    <li><strong>Rating:</strong> send your answers in the chat. I will reply first with a rating from 1 to 10, then hints on what to improve.</li>
+  </ul>
+
+  <div class="check">
+    <span class="label">Exercise 1: trace a request</span>
+    <p><strong>Task.</strong> A student writes: "Rebook my 3D printer slot to Saturday 10 am and tell me which filament types are allowed." Compute the input size of each model call, and state whether the limit is hit.</p>
+    <p><strong>Givens.</strong></p>
+    <ul>
+      <li>Fixed prompt plus tool descriptions: 1,500 tokens.</li>
+      <li>Student note, read from the saved record: 200 tokens.</li>
+      <li>Calendar result: 800 tokens. Manual excerpt: 1,000 tokens. Booking result: 50 tokens.</li>
+      <li>Each model request (a tool call it writes): about 50 tokens. Final reply: 100 tokens.</li>
+      <li>Context limit: 4,000 tokens.</li>
+    </ul>
+    <p><strong>Calls, in order.</strong></p>
+    <ol>
+      <li>Read the student note.</li>
+      <li><code>check_calendar</code>.</li>
+      <li><code>search_manuals</code>.</li>
+      <li><code>book_slot</code>.</li>
+      <li>Write the final reply.</li>
+    </ol>
+    <p><strong>Answer format.</strong> A five-row table with columns: call, what is already in the history, what is added, input size.</p>
+    <p><strong>Rubric.</strong> Ask yourself:</p>
+    <ul>
+      <li>Did I give one input size per call, five in total, as a table or list?</li>
+      <li>Did each size include everything added by earlier calls, not only the newest item?</li>
+      <li>Did I count the user's message and the model's own earlier requests?</li>
+      <li>Did I state which call is the largest, and compare it with 4,000?</li>
+      <li>Did I say what the program should do if the limit were hit?</li>
+    </ul>
+    <p><strong>Stretch.</strong> Name one trim from section 10 that would lower the largest call, and say what it risks losing.</p>
+    <p><strong>Hints.</strong></p>
+    <ul>
+      <li>Section 4: the program resends the whole history on every call, so the model's output on one call is input on the next.</li>
+      <li>The final reply is output of the last call. Decide whether it belongs in that call's input size, and say why.</li>
+    </ul>
+  </div>
+
+  <div class="check">
+    <span class="label">Exercise 2: design the saved record</span>
+    <p><strong>Task.</strong> Design the record the assistant saves between sessions for one student. Cover five points: fields, when it is read, when it is written, what is left out, and one failure if the note is stale.</p>
+    <p><strong>Givens.</strong></p>
+    <ul>
+      <li>The assistant answers manual questions, checks the calendar and books equipment.</li>
+      <li>Equipment access depends on training status, such as the 3D printer or the laser cutter.</li>
+      <li>The note is read into context, so every saved word costs tokens on each later call.</li>
+    </ul>
+    <p><strong>Answer format.</strong> A short field list with one line per field, then one line each for read, write, left out and failure.</p>
+    <p><strong>Rubric.</strong> Ask yourself:</p>
+    <ul>
+      <li>Is every field something a later decision needs, such as whether to book or what to explain?</li>
+      <li>Is the record small enough that reading it at every visit start is cheap?</li>
+      <li>Did I name a specific event that triggers the write, not "when something changes"?</li>
+      <li>Did I list what stays out, such as full chat transcripts and manual text, and give a reason?</li>
+      <li>Does my stale-note failure name a concrete wrong action the assistant takes, and who is affected?</li>
+      <li>Did I say how a note gets corrected, or when it expires?</li>
+    </ul>
+    <p><strong>Stretch.</strong> Say what a second student with no record yet should get on a first visit.</p>
+    <p><strong>Hints.</strong></p>
+    <ul>
+      <li>Section 7: write the conclusion, not the conversation that produced it.</li>
+      <li>For the failure, ask what happens if a student's training lapses, or is completed, after the last write.</li>
+    </ul>
+  </div>
+
+  <div class="check">
+    <span class="label">Exercise 3: paste or retrieve for the real manuals</span>
+    <p><strong>Task.</strong> Decide whether the team should paste the manuals into the prompt or retrieve pieces of them. Defend the decision in two sentences for the design review, and name one risk in those sentences.</p>
+    <p><strong>Givens.</strong></p>
+    <ul>
+      <li>Measure the total page count of the team's real manuals yourself.</li>
+      <li>Estimate with 3,000 characters per page and 3.5 characters per token.</li>
+      <li>Use the rule from section 8, and the budget constraint from your mission.</li>
+    </ul>
+    <p><strong>Answer format.</strong> Three lines of arithmetic, then your two-sentence defence, written as you would say it aloud at the review.</p>
+    <p><strong>Rubric.</strong> Ask yourself:</p>
+    <ul>
+      <li>Did I show the arithmetic from pages to characters to tokens?</li>
+      <li>Did I compare the result with the rule's threshold, and note how close it is?</li>
+      <li>Did I consider cost per request, not only whether the text fits?</li>
+      <li>Is my decision stated in the first sentence, and the risk in the second?</li>
+      <li>Is the risk specific to my choice, and did I say how the team would notice or reduce it?</li>
+      <li>Did I allow for the estimate being low if the tokenizer counts more tokens?</li>
+    </ul>
+    <p><strong>Stretch.</strong> State what measurement would change your decision, such as one more manual or a longer conversation.</p>
+    <p><strong>Hints.</strong></p>
+    <ul>
+      <li>Section 3 gives the tokenizer margin. If the answer sits near the threshold, test the decision at the higher count too.</li>
+      <li>Pasting and retrieving fail in different ways: one costs tokens on every call, the other can miss the page.</li>
+    </ul>
+  </div>
+
+  <p><strong>Submit:</strong> send all three answers in the chat when ready. A partial attempt is fine; I will rate what you send.</p>
+</section>

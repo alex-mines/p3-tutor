@@ -1,0 +1,128 @@
+<section id="s5">
+  <h2>Growth, cost and context rot <span class="section-time">5 min</span></h2>
+
+  <p>Section 4 showed that the program resends the whole window on every call. This section follows the consequence: each step is larger than the last, and the total grows faster than the step count.</p>
+
+  <h3>The pack that gets heavier at every stop</h3>
+  <ul>
+    <li>Picture a hiking pack that you must carry from the start at every stop, and that gains 1.5 kg of gear at each stop.
+      <ul>
+        <li>Stop 1 costs the effort of carrying 2 kg. Stop 8 costs the effort of carrying 12.5 kg.</li>
+        <li>You never put the old gear down, so the total effort over the trip is far larger than the gear you added.</li>
+      </ul>
+    </li>
+    <li>The assistant behaves the same way, with tokens in place of kilograms.
+      <ul>
+        <li>Each call carries the fixed start (instructions, tool descriptions, the question) plus every earlier message and tool result.</li>
+        <li>Each new step adds its own tool call and result on top, and all of it is resent on the next call.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Example: eight calls in one request</h3>
+  <ul>
+    <li>Assume a fixed start of 2,000 tokens, and 1,500 new tokens added by every step.
+      <ul>
+        <li>These numbers are illustrative, not measured; real sizes depend on your prompts and tools.</li>
+        <li>The assumed limit is 10,000 tokens per call.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 290" role="img" aria-labelledby="fig5-title">
+      <title id="fig5-title">Bar chart of tokens per call over eight calls, rising from 2,000 to 12,500, with a limit line at 10,000 that calls 7 and 8 cross</title>
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="50" y1="230" x2="630" y2="230"/>
+      </g>
+      <g>
+        <rect x="70" y="202" width="48" height="28" style="fill: var(--accent)"/>
+        <rect x="140" y="181" width="48" height="49" style="fill: var(--accent)"/>
+        <rect x="210" y="160" width="48" height="70" style="fill: var(--accent)"/>
+        <rect x="280" y="139" width="48" height="91" style="fill: var(--accent)"/>
+        <rect x="350" y="118" width="48" height="112" style="fill: var(--accent)"/>
+        <rect x="420" y="97" width="48" height="133" style="fill: var(--accent)"/>
+        <rect x="490" y="76" width="48" height="154" style="fill: var(--warn)"/>
+        <rect x="560" y="55" width="48" height="175" style="fill: var(--warn)"/>
+      </g>
+      <line x1="50" y1="90" x2="630" y2="90" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="94" y="196">2,000</text>
+        <text x="164" y="175">3,500</text>
+        <text x="234" y="154">5,000</text>
+        <text x="304" y="133">6,500</text>
+        <text x="374" y="112">8,000</text>
+        <text x="444" y="91" dy="-12">9,500</text>
+        <text x="514" y="70">11,000</text>
+        <text x="584" y="49">12,500</text>
+        <text x="94" y="250">Call 1</text>
+        <text x="164" y="250">Call 2</text>
+        <text x="234" y="250">Call 3</text>
+        <text x="304" y="250">Call 4</text>
+        <text x="374" y="250">Call 5</text>
+        <text x="444" y="250">Call 6</text>
+        <text x="514" y="250">Call 7</text>
+        <text x="584" y="250">Call 8</text>
+        <text x="130" y="82" text-anchor="start">Limit: 10,000 tokens</text>
+      </g>
+      <text x="330" y="278" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">Tokens sent in each call (illustrative)</text>
+    </svg>
+    <figcaption>Figure 5. Input size per call rises by 1,500 tokens each step. Calls 7 and 8 (red) exceed the limit.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Cost follows the sum of the bars, not the last bar.
+      <ul>
+        <li>Total processed: 2,000 + 3,500 + 5,000 + 6,500 + 8,000 + 9,500 + 11,000 + 12,500 = 58,000 tokens.</li>
+        <li>The new content written across the request is only 12,500 tokens, so the bill covers about 4.6 times that.</li>
+      </ul>
+    </li>
+    <li>Doubling the steps more than doubles the total.
+      <ul>
+        <li>Each added step costs more than the one before it.</li>
+        <li>Extend the same pattern to 16 calls: the last call sends 2,000 + 15 x 1,500 = 24,500 tokens, and the total is 16 x (2,000 + 24,500) / 2 = 212,000 tokens, which is 3.7 times the 8-call total.</li>
+        <li>Prompt caching changes what you pay per token, not whether the tokens count; it is a later topic.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Three limits on growth</h3>
+  <ul>
+    <li><strong>Budget:</strong> every resent token is billed again, so long requests drain the sponsor's small budget quickly.</li>
+    <li><strong>Hard limit:</strong> if the input alone is too large, the API rejects the call with a 400 <code>invalid_request_error</code> ("prompt is too long").
+      <ul>
+        <li>Rejection means no answer at all, so the program must keep each call under the limit.</li>
+      </ul>
+    </li>
+    <li><dfn>Context rot</dfn> is the drop in recall as the window fills: as the number of tokens in the window increases, the model's ability to accurately recall information from it decreases (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).
+      <ul>
+        <li>The same source calls context "a finite resource with diminishing marginal returns" and describes the decline as a performance gradient rather than a hard cliff.</li>
+        <li>A call under the limit can therefore still answer worse than a shorter one.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"If the call fits under the limit, more context can only help." The documentation states that more context is not automatically better (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</p>
+    <p>The design goal is the smallest possible set of high-signal tokens: the least text that still lets the model do the task.</p>
+  </div>
+
+  <p>Sections 8 to 10 cover the tools that keep the pack light: retrieval and trimming. This section only fixes the cost model they act on.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Using Figure 5 and a limit of 10,000 tokens per call, which call is the first to exceed the limit?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Call 6 sends 9,500 tokens, which is 500 below the limit. It is the largest call that still fits.">Call 6, which sends 9,500 tokens</button></li>
+      <li><button type="button" data-correct="true" data-why="Call 7 sends 11,000 tokens, which is 1,000 over the limit. It is the first bar above the line.">Call 7, which sends 11,000 tokens</button></li>
+      <li><button type="button" data-correct="false" data-why="Call 8 also exceeds the limit, but it is not the first; call 7 already does. The question asks for the first.">Call 8, which sends 12,500 tokens</button></li>
+      <li><button type="button" data-correct="false" data-why="The limit applies to each call, not to the running total. The total is 58,000 and matters for cost, not for rejection.">No call, since only the total counts</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Call 7. Call 6 sends 2,000 + 5 x 1,500 = 9,500 tokens, which fits. Call 7 sends 11,000, which is over 10,000, so the API would reject it.</p>
+    </details>
+  </div>
+</section>

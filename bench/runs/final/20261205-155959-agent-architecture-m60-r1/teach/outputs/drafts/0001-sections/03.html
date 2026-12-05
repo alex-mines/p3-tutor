@@ -1,0 +1,77 @@
+<section id="s3">
+  <h2>The context window: what it is and what fills it <span class="section-time">6 min</span></h2>
+
+  <h3>The idea</h3>
+  <ul>
+    <li>The model sees only the text sent to it in the current call. It has no other view of the conversation, the calendar or the manuals.</li>
+    <li>That text has a fixed maximum size. Everything you want the model to use must fit inside it.</li>
+  </ul>
+
+  <h3>Example first: the laundry-day checklist</h3>
+  <p>Suppose a checklist for laundry day must be rewritten in full on every page you hand to a helper. The helper reads only the page in front of them and remembers nothing from the last page.</p>
+  <ul>
+    <li>If the list is not on the page, the helper does not know it exists.</li>
+    <li>Each page has a fixed size, so a longer list leaves less room for the new instructions.</li>
+    <li>Everything on the page counts toward that size: the checklist, your notes and the helper's own written answer.</li>
+  </ul>
+  <p>The context window works the same way. Each model call is one page.</p>
+
+  <h3>Two terms</h3>
+  <ul>
+    <li><dfn>Token</dfn>: a piece of text, roughly a word or part of one. A short word is often one token, and a long or rare word splits into several.</li>
+    <li><dfn>Context window</dfn>: all the text a language model can reference when generating a response, including the response itself. It is measured in tokens.</li>
+  </ul>
+  <p>The Claude documentation states the definition this way: "The context window refers to all the text a language model can reference when generating a response, including the response itself. This is different from the large corpus of data the language model was trained on" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows, Claude docs</a>).</p>
+  <ul>
+    <li>Training data is what the model learned from earlier. The window is what it can read right now.</li>
+    <li>Window sizes vary by model. That page lists sizes from 200k to 1M tokens.</li>
+  </ul>
+
+  <h3>What fills the window</h3>
+  <p>The same page states: "Everything in the request counts toward the context window: the system prompt, every message (including tool results, images, and documents), and your tool definitions. The output the model generates also counts." For the makerspace assistant, that gives five components.</p>
+  <ol>
+    <li><strong>Instructions.</strong> The system prompt: the fixed text that tells the assistant its role and rules, for example "answer only from makerspace manuals".</li>
+    <li><strong>Tool descriptions.</strong> The name, purpose and inputs of each tool, such as the calendar check. The model needs these to ask for a tool correctly.</li>
+    <li><strong>History.</strong> The earlier messages: the student's questions, and the model's own earlier replies and tool requests.</li>
+    <li><strong>Tool results.</strong> What the program sends back after running a tool, such as the calendar's list of free slots.</li>
+    <li><strong>The reply.</strong> The text the model writes now. It also uses window space, so the input and the output share one limit.</li>
+  </ol>
+  <aside class="note">The first two components are the same in every call. They are a fixed cost you pay each time, so keep them short.</aside>
+
+  <h3>Worked layout: the request "Is the laser free Friday?"</h3>
+  <p>Step 1: the student's question arrives, and the model asks for the calendar tool. Step 2: the program runs the tool and gets the result. Step 3: the program makes a new model call to produce the answer. The table shows what that call contains.</p>
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Component</th><th>Content at step 3</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Instructions</td><td>System prompt: role and rules for the makerspace assistant</td></tr>
+      <tr><td>2</td><td>Tool descriptions</td><td>Calendar check, and any other tools</td></tr>
+      <tr><td>3</td><td>History</td><td>The student's question, then the model's request for the calendar tool</td></tr>
+      <tr><td>4</td><td>Tool result</td><td>The laser's Friday slots, free or booked</td></tr>
+      <tr><td>5</td><td>Reply</td><td>The answer the model is now writing, such as "Free at 2 p.m."</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Not in the window: the 80-page laser manual, because nobody sent it. A later section covers how to bring in only the needed pages.</li>
+    <li>Not in the window: anything from the student's last visit. A later section covers notes.</li>
+    <li>The model's training did include general facts, but that is not the window. Only the table's contents are visible.</li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>At step 3 of "Is the laser free Friday?", the model call is made. Which description of the window is correct?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Tempting because the result is the newest item. But the model also needs the instructions, tools and question to use it.">Only the calendar result, because the question was already handled earlier</button></li>
+      <li><button type="button" data-correct="true" data-why="Right. The model sees every component sent in this call, and nothing else.">Instructions, tool descriptions, the question, the tool request and the result</button></li>
+      <li><button type="button" data-correct="false" data-why="Tempting because the model was trained on text. But training data is not the window, and the manual was never sent.">The question and the calendar result, plus the full laser manual</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The second option is correct. Each call carries everything the model needs: fixed instructions, tool descriptions, the history including the tool request, and the new tool result, with space left for the reply. The manual is absent because it was not sent.</p>
+    </details>
+  </div>
+
+  <p>Next section: because each call starts from only what is sent, the program must resend the history every step. That makes longer runs cost more.</p>
+</section>

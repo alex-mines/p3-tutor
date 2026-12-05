@@ -1,0 +1,96 @@
+  <section id="s8">
+    <h2>Finding the right page in a long manual: retrieval <span class="section-time">6 min</span></h2>
+
+    <h3>The problem: the manual is long and mostly irrelevant</h3>
+    <ul>
+      <li>A student asks how to clean the laser cutter's lens. The answer is one step on one page of one manual.</li>
+      <li>Everything else in the manual is noise for this question. Section 5 showed that noise in the context hides the useful facts.</li>
+    </ul>
+
+    <h3>Example first: a textbook index versus reading the whole book</h3>
+    <ul>
+      <li>Reading the whole laser manual to find one step is like reading a textbook cover to cover for one formula.</li>
+      <li>Using the index means looking up "lens, cleaning", turning to the listed page and reading only that.</li>
+      <li>The assistant does the second. It searches the manual for the question, then loads only the few passages that match.</li>
+    </ul>
+
+    <h3>The idea: retrieval</h3>
+    <ul>
+      <li><dfn>Retrieval</dfn> is searching a large body of text and loading only the best-matching passages into the context for this question.</li>
+      <li>A <dfn>chunk</dfn> is a passage cut from a manual, small enough to load alone, such as one step or one short section.</li>
+      <li>This is the "fetch late" tactic from section 6 applied to manuals: the assistant keeps a way to find the page, not the whole book (<a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Anthropic, effective context engineering</a>).</li>
+      <li>How the search itself is built is the subject of a later lesson. Here you only decide whether to use it.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 130" role="img" aria-labelledby="fig8-title">
+        <title id="fig8-title">A question goes to a search over the manuals, which returns two chunks that are loaded into the context.</title>
+        <defs>
+          <marker id="arrow8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="35" width="150" height="60" rx="8"/>
+          <rect x="245" y="35" width="150" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="480" y="35" width="150" height="60" rx="8"/>
+          <line x1="160" y1="65" x2="241" y2="65" marker-end="url(#arrow8)"/>
+          <line x1="395" y1="65" x2="476" y2="65" marker-end="url(#arrow8)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="85" y="70">Question</text>
+          <text x="320" y="62" style="fill: var(--accent)">Search all</text>
+          <text x="320" y="82" style="fill: var(--accent)">manuals</text>
+          <text x="555" y="62">2 chunks in</text>
+          <text x="555" y="82">the context</text>
+        </g>
+      </svg>
+      <figcaption>Figure 8. Only the matching chunks enter the context; the rest of the manuals stay outside.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked trace: the lens question</span>
+      <ol>
+        <li>The student asks, "How do I clean the laser's lens?" The question enters the context.</li>
+        <li>The assistant calls a search tool with the machine and topic. The program runs it, as in the agent loop.</li>
+        <li>The tool result returns two chunks, for example the lens-cleaning steps and the safety warning before them. Only these enter the context.</li>
+        <li>The assistant answers from those chunks and names the manual section, so the student can verify it.</li>
+        <li>Later steps resend a few paragraphs of manual, not the whole book.</li>
+      </ol>
+    </div>
+
+    <h3>The risk: a chunk can lose its context</h3>
+    <ul>
+      <li>Cut from its page, a chunk may say only "Set it to 40." The reader cannot tell which machine, setting or material it means.</li>
+      <li>Anthropic's retrieval write-up names this: "traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information" (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic, contextual retrieval</a>).</li>
+      <li>Their example chunk is "The company's revenue grew by 3% over the previous quarter." It names neither the company nor the period, so a short note naming them is added to the chunk.</li>
+      <li>Apply the same fix to the makerspace: each chunk carries a short label with the machine name and section, for example "Laser cutter manual, Maintenance: lens cleaning".</li>
+    </ul>
+
+    <h3>The alternative: load everything</h3>
+    <ul>
+      <li>Searching adds a moving part that can miss the right page. If the manuals are small, skip it.</li>
+      <li>The same post says: "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt."</li>
+      <li>That figure comes from a 2024 post, so treat it as a rough guide and not a rule.</li>
+      <li>Cost also matters. Section 4 showed the history is resent on every step, so a fully loaded manual set is paid for again on every step of every request.</li>
+      <li>With a small sponsor budget, the threshold for "small enough" is therefore lower than the window size alone suggests.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Assumption for this exercise only, not a measured figure: the makerspace has 12 machines with about 40 pages of manual each, about 480 pages in total, and new machines are added every term. Requests take several steps and the model budget is small. Which plan fits?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="480 pages is under the 2024 guide, so this is tempting. But the total sits at the edge of the guide, and the whole set would be resent on every step of every request.">Load all: 480 pages is under the guide, so skip search and keep the design simple.</button></li>
+        <li><button type="button" data-correct="false" data-why="Chunk labels do help, but dropping the manuals and trusting the model's memory brings back the outdated-fact problem you have already seen.">Neither: the model already knows these machines, so no manuals need loading.</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. The set is near the guide's limit, it grows, and loading it each step costs money. Search loads a few chunks, and the machine-and-section label keeps each chunk understandable.">Search: load a few labelled chunks per question, since the set is near the limit and growing.</button></li>
+        <li><button type="button" data-correct="false" data-why="Searching is reasonable, but unlabelled chunks such as 'set it to 40' can be matched to the wrong machine, and the model cannot tell.">Search: cut the manuals into chunks and load them as they are, with no labels.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Search with labelled chunks. The assumed 480 pages sit near the roughly 500-page guide, the set grows each term, and loading it all would be resent and paid for on every step. If the set were a few dozen pages and static, loading all would be the simpler and safer choice.</p>
+      </details>
+    </div>
+
+    <aside class="note">The real page counts for the makerspace manuals are not known yet. Measure them before the design review; the decision depends on them.</aside>
+  </section>

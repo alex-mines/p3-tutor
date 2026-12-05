@@ -1,0 +1,105 @@
+<section id="s8">
+  <h2>Worked example: grid paths across campus blocks <span class="section-time">4 min</span></h2>
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p>A student walks from the north-west corner to the south-east corner of a campus grid, moving only east or south. Let <code>P(r,c)</code> be the number of paths to block <code>(r,c)</code>, with rows and columns numbered from 0. The recurrence is <code>P(r,c) = P(r-1,c) + P(r,c-1)</code>, with <code>P(0,c) = 1</code> and <code>P(r,0) = 1</code>. The goal is <code>P(3,3)</code>.</p>
+    <ol>
+      <li><strong>Name the base cases.</strong>
+        <ul>
+          <li>Row 0 and column 0 each have exactly one path, a straight line.
+            <ul><li>Reason: these cells lack an up or left neighbour, so the general rule would read outside the grid.</li></ul>
+          </li>
+        </ul>
+      </li>
+      <li><strong>Write the naive version.</strong>
+        <ul>
+          <li>The base cases become an <code>if</code>, and the recurrence becomes two recursive calls.
+            <ul><li>Reason: this is a direct translation, with no storage.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths(r, c):
+    if r == 0 or c == 0: return 1
+    return paths(r-1, c) + paths(r, c-1)</code></pre>
+<pre><code>def paths(r, c):
+    if r == 0 or c == 0:
+        return 1
+    return paths(r-1, c) + paths(r, c-1)</code></pre>
+      </li>
+      <li><strong>Add a 2D memo.</strong>
+        <ul>
+          <li>Key a dictionary by the pair <code>(r,c)</code>: look up before computing, store before returning.
+            <ul><li>Reason: <code>P(2,2)</code> and <code>P(3,1)</code> both call <code>P(2,1)</code>, so the naive version repeats work.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths_memo(r, c, memo):
+    if r == 0 or c == 0: return 1
+    if (r, c) in memo: return memo[(r, c)]
+    memo[(r, c)] = paths_memo(r-1, c, memo) + paths_memo(r, c-1, memo)
+    return memo[(r, c)]</code></pre>
+<pre><code>def paths_memo(r, c, memo):
+    if r == 0 or c == 0:
+        return 1
+    if (r, c) in memo:
+        return memo[(r, c)]
+    memo[(r, c)] = paths_memo(r-1, c, memo) + paths_memo(r, c-1, memo)
+    return memo[(r, c)]</code></pre>
+      </li>
+      <li><strong>Pick the fill order.</strong>
+        <ul>
+          <li>Fill row by row, left to right.
+            <ul><li>Reason: each cell needs only the cell above and the cell to its left, and both are filled before it.</li></ul>
+          </li>
+          <li>Column by column would also work here.
+            <ul><li>Reason: the dependencies, not a habit, decide the order.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths_table(R, C):
+    t = (R+1) by (C+1) table
+    for r in 0..R:
+        for c in 0..C:
+            if r == 0 or c == 0: t[r][c] = 1
+            else: t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[R][C]</code></pre>
+<pre><code>def paths_table(R, C):
+    t = [[0] * (C + 1) for _ in range(R + 1)]
+    for r in range(R + 1):
+        for c in range(C + 1):
+            if r == 0 or c == 0:
+                t[r][c] = 1
+            else:
+                t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[R][C]</code></pre>
+      </li>
+      <li><strong>Check the table by hand.</strong>
+        <ul>
+          <li>Each interior cell is the sum of the cell above and the cell to the left.
+            <ul><li>Reason: for <code>P(2,2)</code>, the cell above is 3 and the cell to the left is 3, so the value is 6.</li></ul>
+          </li>
+        </ul>
+        <table>
+          <thead><tr><th>r \ c</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><td>2</td><td>1</td><td>3</td><td>6</td><td>10</td></tr>
+            <tr><td>3</td><td>1</td><td>4</td><td>10</td><td>20</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Compare the work done.</strong>
+        <ul>
+          <li>The naive version ends in one base-case return per path, so <code>paths(3,3)</code> makes 20 of them.
+            <ul><li>Reason: every base case returns 1, and the returns add up to the answer, so the work grows with the answer itself.</li></ul>
+          </li>
+          <li>The memo and the table each compute the 9 interior cells <code>(1..3, 1..3)</code> once.
+            <ul><li>Reason: a stored value is reused, so each distinct subproblem costs one addition.</li></ul>
+          </li>
+          <li>Usage: call <code>paths_memo(3, 3, {})</code> with a fresh dictionary, or <code>paths_table(3, 3)</code>.
+            <ul><li>Reason: the memo is an argument, so each top-level call must start with an empty one.</li></ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+    <p>All three versions return <code>P(3,3) = 20</code>. The method is the one in <a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson's dynamic programming notes</a>: one recurrence, three ways to evaluate it. A later lesson covers how to derive such a recurrence from a problem statement.</p>
+  </div>
+</section>

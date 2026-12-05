@@ -1,0 +1,73 @@
+<section id="s9">
+  <h2 id="practice">Practice: faded task <span class="section-time">3 min</span></h2>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Same campus grid as the worked example, with one change: the building at block (1,1) is closed.</p>
+    <ul>
+      <li>Rows and columns are 0-indexed; <code>closed</code> is a set of blocks such as <code>{(1,1)}</code>.
+        <ul><li>Assume row 0 and column 0 contain no closed block.</li></ul>
+      </li>
+      <li>Recurrence: P(r,c) = 0 if (r,c) is closed; otherwise 1 if r = 0 or c = 0; otherwise P(r-1,c) + P(r,c-1).</li>
+    </ul>
+    <p>Write <code>paths(r, c, closed)</code>, <code>paths_memo(r, c, closed, memo)</code> and <code>paths_table(rows, cols, closed)</code>. State the fill order for the table, and give P(3,3) on the 4x4 grid.</p>
+
+    <p><strong>Given first step</strong> (the closed and base cases):</p>
+    <pre><code>paths(r, c, closed):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    ...        # you write the rest</code></pre>
+
+    <details>
+      <summary>Hint 1</summary>
+      <p>Naive: the last line is the recurrence as two recursive calls. Top-down: add the memo lookup after the closed and base cases, and a store before returning.</p>
+      <details>
+        <summary>Hint 2</summary>
+        <p>Bottom-up: P(r,c) needs the cell above and the cell to its left. Which loop order has both ready, and where does the closed check go?</p>
+      </details>
+    </details>
+
+    <details>
+      <summary>Show a solution</summary>
+      <pre><code>def paths(r, c, closed):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    return paths(r - 1, c, closed) + paths(r, c - 1, closed)
+
+def paths_memo(r, c, closed, memo):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    if (r, c) in memo: return memo[(r, c)]
+    memo[(r, c)] = (paths_memo(r - 1, c, closed, memo)
+                    + paths_memo(r, c - 1, closed, memo))
+    return memo[(r, c)]
+
+def paths_table(rows, cols, closed):
+    t = [[0] * cols for _ in range(rows)]
+    for r in range(rows):
+        for c in range(cols):
+            if (r, c) in closed: t[r][c] = 0
+            elif r == 0 or c == 0: t[r][c] = 1
+            else: t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[rows-1][cols-1]</code></pre>
+      <ul>
+        <li>Fill order: row by row, left to right.
+          <ul><li>Valid because each cell depends only on the cell above and the cell to its left, both filled earlier.</li></ul>
+        </li>
+        <li>4x4 table, rows 0 to 3: <code>1 1 1 1</code>, <code>1 0 1 2</code>, <code>1 1 2 4</code>, <code>1 2 4 8</code>, so P(3,3) = 8.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Optional extensions</span>
+    <ul>
+      <li>For a Fibonacci table <code>fib_table</code>, why is it valid to fill index 2 before index 5?</li>
+      <li>What does <code>paths_memo(1,3)</code> compute that bottom-up over the whole grid also computes, and what does bottom-up compute that top-down does not?
+        <ul><li>Hint: list which cells each version touches.</li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <p>Send your attempts in the chat, including your fill order and your value for P(3,3), and I will check them.</p>
+</section>

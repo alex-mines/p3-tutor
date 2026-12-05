@@ -1,0 +1,31 @@
+  <section id="s4">
+    <h2>Keeping context lean during a task <span class="section-time">1 min</span></h2>
+    <p>Example: a housework checklist. Finished items get crossed off, so only open items stay in view for the next decision.</p>
+    <ul>
+      <li>Keep what the next step needs.
+        <ul>
+          <li>The student's request, the chosen result and the tool descriptions.</li>
+        </ul>
+      </li>
+      <li>Clear old tool results first.
+        <ul>
+          <li>A long calendar listing is dead weight once the free slot is chosen.</li>
+          <li>Context editing does this automatically: it clears stale tool calls and results when the context nears its token limit (<a href="https://www.anthropic.com/news/context-management">Anthropic</a>). A later lesson covers how it is built.</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The assistant has chosen Friday 2pm from the week's calendar listing. What should it clear first?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The tool descriptions are needed for every later step, such as the actual booking call.">The tool descriptions, since the slot is already chosen</button></li>
+        <li><button type="button" data-correct="true" data-why="The listing served its purpose once the slot was chosen; the next step needs only the slot.">The full calendar listing, since the slot is now chosen</button></li>
+        <li><button type="button" data-correct="false" data-why="The chosen slot is exactly what the next step needs, so it stays.">The Friday 2pm slot, since the listing contains it</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Clear the calendar listing. Keep the student's question, the Friday 2pm slot and the tool descriptions, because the next step still uses all three.</p>
+      </details>
+    </div>
+  </section>

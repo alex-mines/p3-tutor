@@ -1,0 +1,90 @@
+<section id="s7">
+  <h2>Misconception: tables are not always filled row by row <span class="section-time">3 min</span></h2>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>The wrong idea: any table is filled row by row, top to bottom. It is tempting because the Fibonacci table is one row, and a loop from small to large works there. The truth: the dependencies of each cell decide the fill order, and the layout of the table does not.</p>
+  </div>
+
+  <p>Example first: finishing laundry. You cannot fold a shirt before it is dry, and you cannot dry it before it is washed. The order is forced by what each step needs, not by how the pile is laid out. A table cell works the same way. A cell <code>T(i,j)</code> can be computed only after every cell its recurrence reads.</p>
+
+  <figure>
+    <svg viewBox="0 0 660 190" role="img" aria-labelledby="fig7-title">
+      <title id="fig7-title">Three 3 by 3 tables. In each, an arrow runs from the cell that is needed to the cell that uses it: from above, from the left, or from the row below.</title>
+      <defs>
+        <marker id="fig7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="50" y="20" width="120" height="120"/>
+        <line x1="90" y1="20" x2="90" y2="140"/><line x1="130" y1="20" x2="130" y2="140"/>
+        <line x1="50" y1="60" x2="170" y2="60"/><line x1="50" y1="100" x2="170" y2="100"/>
+        <rect x="270" y="20" width="120" height="120"/>
+        <line x1="310" y1="20" x2="310" y2="140"/><line x1="350" y1="20" x2="350" y2="140"/>
+        <line x1="270" y1="60" x2="390" y2="60"/><line x1="270" y1="100" x2="390" y2="100"/>
+        <rect x="490" y="20" width="120" height="120"/>
+        <line x1="530" y1="20" x2="530" y2="140"/><line x1="570" y1="20" x2="570" y2="140"/>
+        <line x1="490" y1="60" x2="610" y2="60"/><line x1="490" y1="100" x2="610" y2="100"/>
+        <rect x="90" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <rect x="310" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <rect x="530" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <line x1="110" y1="32" x2="110" y2="57" marker-end="url(#fig7-arrow)"/>
+        <line x1="282" y1="80" x2="307" y2="80" marker-end="url(#fig7-arrow)"/>
+        <line x1="550" y1="128" x2="550" y2="103" marker-end="url(#fig7-arrow)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <text x="110" y="168">A: needs the cell above</text>
+        <text x="330" y="168">B: needs the cell to the left</text>
+        <text x="550" y="168">C: needs the cell below</text>
+      </g>
+    </svg>
+    <figcaption>Figure 7. The outlined cell is being computed. The arrow points from the cell it needs, which must be filled first.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Table A: the outlined cell needs the one above.
+      <ul>
+        <li>Filling rows top to bottom works.</li>
+        <li>Filling columns left to right also works, because each column is self-contained.</li>
+      </ul>
+    </li>
+    <li>Table B: the outlined cell needs the one to its left.
+      <ul>
+        <li>Filling each row left to right works, and so does column by column.</li>
+        <li>Either order works, because both put the left cell first.</li>
+      </ul>
+    </li>
+    <li>Table C: the outlined cell needs the row below, <code>T(i,j)</code> from <code>T(i+1,j)</code>.
+      <ul>
+        <li>Rows must run from last to first.</li>
+        <li>Top to bottom fails: it reads a cell that does not exist yet.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p>Erickson makes the same point: choose an evaluation order in which every cell comes after the cells it depends on (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>). For <code>T(i,j)</code> depending on <code>T(i+1,j)</code> and <code>T(i,j-1)</code>, the loops run like this. The last row and first column hold base cases.</p>
+
+  <pre><code>for i from n-1 down to 0:
+    for j from 1 to m:
+        T(i,j) = combine(T(i+1,j), T(i,j-1))</code></pre>
+  <pre><code>for i in range(n - 1, -1, -1):
+    for j in range(1, m + 1):
+        T[i][j] = combine(T[i + 1][j], T[i][j - 1])</code></pre>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Each cell <code>T(i,j)</code> needs <code>T(i+1,j)</code> and <code>T(i,j-1)</code>. The last row and first column are already filled. Which fill order is valid?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Top to bottom reads T(i+1,j) before the next row is filled.">Rows first to last, each left to right</button></li>
+      <li><button type="button" data-correct="false" data-why="Within a column, T(i+1,j) lies below and is filled after T(i,j).">Columns left to right, each top to bottom</button></li>
+      <li><button type="button" data-correct="true" data-why="The row below is complete, and the left neighbor is filled earlier in the same row.">Rows last to first, each left to right</button></li>
+      <li><button type="button" data-correct="false" data-why="Right to left fills T(i,j) before its left neighbor T(i,j-1) exists.">Rows last to first, each right to left</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Rows last to first, each left to right. Going upward means T(i+1,j) is complete, and going left to right means T(i,j-1) is complete. The other three orders each fill a cell before one of its two inputs.</p>
+    </details>
+  </div>
+</section>

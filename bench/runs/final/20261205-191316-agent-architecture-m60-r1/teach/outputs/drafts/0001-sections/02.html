@@ -1,0 +1,106 @@
+<section id="s2">
+  <h2>Overview: three questions of memory <span class="section-time">3 min</span></h2>
+
+  <p>Every memory choice in the assistant reduces to one question: which text goes into the next model call?</p>
+
+  <ul>
+    <li>Anthropic defines <dfn>context</dfn> as "the set of tokens included when sampling from a large-language model" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic engineering</a>).
+      <ul>
+        <li>A token is a small piece of text; section 3 measures it.</li>
+      </ul>
+    </li>
+    <li>The <dfn>context window</dfn> is "all the text a language model can reference when generating a response, including the response itself" (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude documentation</a>).
+      <ul>
+        <li>Anything outside the window does not exist for the model during that call.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The housework analogy</h3>
+  <ul>
+    <li>Whiteboard on the fridge: this week's chores, visible at every glance, erased when the week ends.
+      <ul>
+        <li>Equivalent: the context window. Decision: what to keep in context.</li>
+      </ul>
+    </li>
+    <li>Household binder: leases, warranties and appliance records, kept for years and opened only when needed.
+      <ul>
+        <li>Equivalent: saved notes outside the window. Decision: what to save between sessions.</li>
+      </ul>
+    </li>
+    <li>Index tab: the divider that lets you open the binder at the right page without reading all of it.
+      <ul>
+        <li>Equivalent: finding the relevant part of a long manual. Decision: how to find the right page.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+      <title id="fig2-title">Three household stores mapped to three makerspace assistant decisions</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="20" y="15" width="250" height="55" rx="8"/>
+        <rect x="20" y="88" width="250" height="55" rx="8"/>
+        <rect x="20" y="161" width="250" height="55" rx="8"/>
+        <rect x="370" y="15" width="250" height="55" rx="8" style="stroke: var(--accent)"/>
+        <rect x="370" y="88" width="250" height="55" rx="8" style="stroke: var(--accent)"/>
+        <rect x="370" y="161" width="250" height="55" rx="8" style="stroke: var(--accent)"/>
+        <line x1="270" y1="42" x2="366" y2="42" marker-end="url(#arrow2)"/>
+        <line x1="270" y1="115" x2="366" y2="115" marker-end="url(#arrow2)"/>
+        <line x1="270" y1="188" x2="366" y2="188" marker-end="url(#arrow2)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="145" y="48">Fridge whiteboard</text>
+        <text x="145" y="121">Household binder</text>
+        <text x="145" y="194">Index tab</text>
+        <text x="495" y="48" style="fill: var(--accent)">Keep in context</text>
+        <text x="495" y="121" style="fill: var(--accent)">Save between sessions</text>
+        <text x="495" y="194" style="fill: var(--accent)">Find the manual page</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Each household store answers one design decision for the makerspace assistant.</figcaption>
+  </figure>
+
+  <h3>Worked example: one booking question</h3>
+  <ul>
+    <li>Student asks: "Can I book the laser cutter Friday, and what is the maximum material thickness?"
+      <ul>
+        <li>Whiteboard: this chat, the question, and the calendar result for Friday; they matter now and are not needed next month.</li>
+        <li>Index tab: the laser-cutter manual is long, so the program finds the page on thickness limits instead of reading every page.</li>
+        <li>Binder: the student's training status, read at the start of the visit and updated after the booking.</li>
+      </ul>
+    </li>
+    <li>The test for any fact: how long must it live, and how large is it?
+      <ul>
+        <li>Short-lived and small: whiteboard. Long-lived: binder. Large and only partly needed: index tab.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>What the rest of the lesson covers</h3>
+  <ul>
+    <li>Sections 3 to 5 and 10 cover the whiteboard: size, cost and trimming.</li>
+    <li>Sections 6 and 7 cover the binder: what survives between sessions.</li>
+    <li>Sections 8 and 9 cover the index tab: choosing between pasting a manual and retrieving from it.</li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The assistant must know next week that a student finished laser-cutter training today. Which store holds that fact?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The whiteboard is erased when the session ends, so next week the fact would be gone.">Whiteboard: held in context</button></li>
+      <li><button type="button" data-correct="true" data-why="A training status must outlive the session, so it belongs in saved notes, the binder.">Binder: saved between sessions</button></li>
+      <li><button type="button" data-correct="false" data-why="An index only locates text that already exists; it does not keep a new fact.">Index: finds the page</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The binder. The status must survive the session; today's chat is whiteboard material, and the laser-cutter manual is found through the index tab.</p>
+    </details>
+  </div>
+</section>

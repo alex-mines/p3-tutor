@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: recurrence to naive, top-down and bottom-up code</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } pre { background: #23211e; } }
+    pre { background: #f3efe6; padding: 0.8rem; overflow-x: auto; border-radius: 4px; font-size: 0.85rem; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Recurrence to code</h1>
+  <p>From <a href="../lessons/0001-recurrence-to-three-solutions.html">Lesson 1</a>. Identify: subproblem inputs, base cases, recurrence, where the answer is.</p>
+  <h2>Naive</h2>
+<pre>def f(n):
+    if base: return value
+    return combine(f(smaller), ...)</pre>
+  <h2>Top-down: check, compute, store, return</h2>
+<pre>memo = {}
+def f(n):
+    if base: return value
+    if n in memo: return memo[n]
+    memo[n] = combine(f(smaller), ...)
+    return memo[n]</pre>
+  <h2>Bottom-up</h2>
+<pre>T = table, one cell per subproblem
+fill base cells
+for cells in an order where dependencies come first:
+    T[cell] = combine(T[dependencies])
+return T[answer cell]</pre>
+  <h2>Checks</h2>
+  <ul>
+    <li>Two inputs: cache key is a tuple, table is 2D.</li>
+    <li>Top-down answers are stored smallest first; the top answer is stored last.</li>
+    <li>Loop order follows dependencies, not "row by row".</li>
+    <li>Top-down: forgetting to store makes it as slow as naive.</li>
+    <li>Negative indices in a recurrence become guards in a table.</li>
+  </ul>
+</body>
+</html>

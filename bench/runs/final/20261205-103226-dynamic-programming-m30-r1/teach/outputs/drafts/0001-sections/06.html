@@ -1,0 +1,105 @@
+<section id="s6">
+  <h2>Bottom-up: choose a fill order, then loop <span class="section-time">4 min</span></h2>
+  <p>Bottom-up DP removes the recursion. You decide an order in which to fill the table, then fill it with a loop (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).</p>
+
+  <h3>The rule: every dependency is filled first</h3>
+  <ul>
+    <li>A <dfn>fill order</dfn> is the sequence in which the loop writes the table cells.
+      <ul>
+        <li>It is valid only if each cell's inputs are already filled when the cell is computed.</li>
+        <li>Reading an empty cell gives a wrong answer without any error.</li>
+      </ul>
+    </li>
+    <li>To find the order, read the recurrence.
+      <ul>
+        <li>F(i) needs F(i-1) and F(i-2), both with smaller indexes.</li>
+        <li>So filling from the smallest index upward is valid.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Fibonacci as a loop</h3>
+  <p>Pseudocode:</p>
+<pre><code>fib_table(n):
+    if n == 0: return 0
+    table = array of size n + 1
+    table[0] = 0
+    table[1] = 1
+    for i from 2 to n:
+        table[i] = table[i-1] + table[i-2]
+    return table[n]</code></pre>
+  <p>Python:</p>
+<pre><code>def fib_table(n):
+    if n == 0:
+        return 0
+    table = [0] * (n + 1)
+    table[1] = 1
+    for i in range(2, n + 1):
+        table[i] = table[i - 1] + table[i - 2]
+    return table[n]</code></pre>
+  <ul>
+    <li>The base cases are written into the table before the loop starts.</li>
+    <li>The recurrence is the loop body, and the answer is the last cell.</li>
+    <li>The early return for n = 0 keeps <code>table[1]</code> from writing outside a table of size 1.</li>
+  </ul>
+
+  <h3>Tracing the loop</h3>
+  <p>For <code>fib_table(6)</code>, the table after each pass of the loop is:</p>
+  <table>
+    <thead><tr><th>i</th><th>Computation</th><th>table[0..6]</th></tr></thead>
+    <tbody>
+      <tr><td>start</td><td>base cases</td><td>0, 1, _, _, _, _, _</td></tr>
+      <tr><td>2</td><td>1 + 0</td><td>0, 1, 1, _, _, _, _</td></tr>
+      <tr><td>3</td><td>1 + 1</td><td>0, 1, 1, 2, _, _, _</td></tr>
+      <tr><td>4</td><td>2 + 1</td><td>0, 1, 1, 2, 3, _, _</td></tr>
+      <tr><td>5</td><td>3 + 2</td><td>0, 1, 1, 2, 3, 5, _</td></tr>
+      <tr><td>6</td><td>5 + 3</td><td>0, 1, 1, 2, 3, 5, 8</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Each row reads only cells that earlier rows already filled.</li>
+    <li>If the loop ran downward from 6, every read would hit an empty cell.</li>
+  </ul>
+
+  <h3>Compared with top-down</h3>
+  <p>Top-down computes only the subproblems reachable from the target (<a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth</a>). The loop fills every cell up to the target. Take W(n) = W(n-2) + 1, with W(0) = W(1) = 0, and target n = 6.</p>
+  <table>
+    <thead><tr><th>Version</th><th>Cells computed</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Top-down</td><td>W(6), W(4), W(2), W(0)</td><td>Each call reaches only index minus 2.</td></tr>
+      <tr><td>Bottom-up</td><td>W(0) through W(6)</td><td>The loop does not look at what is reachable.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>For Fibonacci the two do the same work, because every smaller index is reachable.</li>
+    <li>Bottom-up pays for unreachable cells here, and gains no recursive calls and no call-stack depth.
+      <ul>
+        <li>Top-down pays for call overhead and gains skipped cells.</li>
+        <li>Both versions do constant work per cell.</li>
+      </ul>
+    </li>
+  </ul>
+  <aside class="note">Space optimization, keeping only the last two cells, is out of scope here. <a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a> covers more table-based DP.</aside>
+
+  <div class="check">
+    <span class="label">Check yourself</span>
+    <p>Laundry loads can be washed in batches of 1 or 2 shirts, so the number of ways to wash n shirts is L(n) = L(n-1) + L(n-2), with L(1) = 1 and L(2) = 2. Write the loop <code>ways_table(n)</code> for n &ge; 1. It must return correct values for n = 1 and n = 2.</p>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>def ways_table(n):
+    if n == 1:
+        return 1
+    table = [0] * (n + 1)
+    table[1] = 1
+    table[2] = 2
+    for i in range(3, n + 1):
+        table[i] = table[i - 1] + table[i - 2]
+    return table[n]</code></pre>
+      <ul>
+        <li>The loop starts at 3, because 1 and 2 are base cases.</li>
+        <li>For n = 1 the table has size 2, so <code>table[2]</code> would fail; the early return prevents that.</li>
+        <li>For n = 2 the loop body never runs, and <code>table[2]</code> returns 2.</li>
+      </ul>
+    </details>
+  </div>
+</section>

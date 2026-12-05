@@ -1,0 +1,89 @@
+<section id="s3">
+  <h2>Naive recursion from a recurrence <span class="section-time">3 min</span></h2>
+  <p>The <dfn>naive recursive version</dfn> is a direct transcription of the recurrence, with no storage. Two rules do the translation.</p>
+  <ul>
+    <li>Each base case becomes an <code>if</code> that returns its value at once.
+      <ul><li>This stops the recursion.</li></ul>
+    </li>
+    <li>The recurrence becomes the final <code>return</code>, with each term on the right-hand side written as a recursive call.
+      <ul><li>Every call uses a smaller input, so every chain of calls reaches a base case.</li></ul>
+    </li>
+  </ul>
+  <p>Example: Fibonacci, with F(0) = 0, F(1) = 1 and F(n) = F(n-1) + F(n-2). Pseudocode first, then Python.</p>
+<pre><code>function fib(n):
+    if n = 0: return 0
+    if n = 1: return 1
+    return fib(n-1) + fib(n-2)</code></pre>
+<pre><code>def fib(n):
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    return fib(n - 1) + fib(n - 2)</code></pre>
+  <p>The code is correct, and the cost is hidden in the call tree.</p>
+  <figure>
+    <svg viewBox="0 0 640 320" role="img" aria-labelledby="fig3-title">
+      <title id="fig3-title">Call tree of fib(4). The two calls to fib(2) are outlined in the accent color.</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="320" y1="56" x2="170" y2="104"/>
+        <line x1="320" y1="56" x2="470" y2="104"/>
+        <line x1="170" y1="136" x2="100" y2="184"/>
+        <line x1="170" y1="136" x2="250" y2="184"/>
+        <line x1="470" y1="136" x2="410" y2="184"/>
+        <line x1="470" y1="136" x2="530" y2="184"/>
+        <line x1="100" y1="216" x2="50" y2="264"/>
+        <line x1="100" y1="216" x2="150" y2="264"/>
+        <rect x="285" y="24" width="70" height="32" rx="6"/>
+        <rect x="135" y="104" width="70" height="32" rx="6"/>
+        <rect x="435" y="104" width="70" height="32" rx="6" style="stroke: var(--accent); stroke-width: 3"/>
+        <rect x="65" y="184" width="70" height="32" rx="6" style="stroke: var(--accent); stroke-width: 3"/>
+        <rect x="215" y="184" width="70" height="32" rx="6"/>
+        <rect x="375" y="184" width="70" height="32" rx="6"/>
+        <rect x="495" y="184" width="70" height="32" rx="6"/>
+        <rect x="15" y="264" width="70" height="32" rx="6"/>
+        <rect x="115" y="264" width="70" height="32" rx="6"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="320" y="46">fib(4)</text>
+        <text x="170" y="126">fib(3)</text>
+        <text x="470" y="126" style="fill: var(--accent)">fib(2)</text>
+        <text x="100" y="206" style="fill: var(--accent)">fib(2)</text>
+        <text x="250" y="206">fib(1)</text>
+        <text x="410" y="206">fib(1)</text>
+        <text x="530" y="206">fib(0)</text>
+        <text x="50" y="286">fib(1)</text>
+        <text x="150" y="286">fib(0)</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3. Calls made by <code>fib(4)</code>. The outlined <code>fib(2)</code> is computed twice, and <code>fib(1)</code> three times.</figcaption>
+  </figure>
+  <p>Read the tree as follows.</p>
+  <ul>
+    <li>Each box is one call, and its children are the two recursive calls on the last line.
+      <ul><li>The leaves are the base cases, which return without further calls.</li></ul>
+    </li>
+    <li>The same input appears in several boxes, and each box repeats all the work beneath it.
+      <ul><li>Nothing is remembered between calls, so the second <code>fib(2)</code> starts from scratch.</li></ul>
+    </li>
+  </ul>
+  <p>The number of calls grows exponentially with n (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>). Counting every box gives the figures below.</p>
+  <table>
+    <tr><th>n</th><th>4</th><th>5</th><th>10</th><th>30</th></tr>
+    <tr><td>Calls to <code>fib(n)</code></td><td>9</td><td>15</td><td>177</td><td>2,692,537</td></tr>
+  </table>
+  <p>This is the baseline that the next two versions improve.</p>
+  <div class="check">
+    <span class="label">Check yourself</span>
+    <p>Laundry loads can be washed one at a time or two together. The number of ways to finish n loads is L(n) = L(n-1) + L(n-2), with L(1) = 1 and L(2) = 2. Write the naive recursive version in pseudocode or Python.</p>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>def L(n):
+    if n == 1:
+        return 1
+    if n == 2:
+        return 2
+    return L(n - 1) + L(n - 2)</code></pre>
+      <p>Each base case becomes an <code>if</code> return, and the recurrence becomes the last line. The base cases are n = 1 and n = 2, because L(n-2) at n = 2 would reach L(0), which the recurrence does not define.</p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>From recurrence to code: naive, top-down and bottom-up</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+    <h1>From recurrence to code: naive, top-down and bottom-up</h1>
+    <p class="lead">By the end of this lesson you can take a given recurrence and implement it three ways: naive recursion, top-down DP with a memo, and bottom-up DP with a table.</p>
+    <div class="meta">
+      <span>Objective O2: implement a recurrence three ways</span>
+      <span>About 30 minutes</span>
+      <span>Builds on: what DP is (earlier session)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>The first exam may give you a recurrence in pseudocode and ask questions about it, or ask you to write the pseudocode. Technical interviews ask for the same translation.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s2">Overview: one recurrence, three implementations</a></li>
+      <li><a href="#s3">Naive recursion from a recurrence</a></li>
+      <li><a href="#s4">Top-down: add a memo</a></li>
+      <li><a href="#s5">Misconception: top-down order</a></li>
+      <li><a href="#s6">Bottom-up: choose a fill order, then loop</a></li>
+      <li><a href="#s7">Misconception: row-by-row tables</a></li>
+      <li><a href="#s8">Worked example: grid paths</a></li>
+      <li><a href="#s9">Practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Two recall questions from the last lesson. Answer each in your own words before opening the check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>Why is naive recursive Fibonacci slow?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>It recomputes the same subproblems repeatedly (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson notes</a>).
+            <ul>
+              <li>For example, <code>fib(2)</code> is recomputed in many separate branches of the call tree.</li>
+              <li>The repeated work is exactly what DP removes by computing each subproblem once.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>What does top-down DP do, and what does bottom-up DP do? Also state in what order each one computes its subproblems.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Top-down starts from the original problem and recurses, checking a cache before each computation.
+            <ul>
+              <li>The top answer is requested first but finishes last, after the subproblems it needs.</li>
+            </ul>
+          </li>
+          <li>Bottom-up fills a table from the base cases until the answer appears in one cell.
+            <ul>
+              <li>The order of filling cells only has to respect what each cell needs; it need not be row by row.</li>
+              <li>Today you implement all three versions yourself, starting from a given recurrence.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+<section id="s2">
+  <h2>Overview: one recurrence, three implementations <span class="section-time">2 min</span></h2>
+
+  <p>Example first: a campus hill has <em>n</em> stairs, and each step climbs one or two stairs. Let <code>ways(n)</code> be the number of distinct climbs.</p>
+  <pre><code>ways(0) = 1
+ways(1) = 1
+ways(n) = ways(n-1) + ways(n-2)    for n &gt;= 2</code></pre>
+  <ul>
+    <li>This has the same shape as Fibonacci: <code>F(0) = 0</code>, <code>F(1) = 1</code>, <code>F(n) = F(n-1) + F(n-2)</code>.</li>
+    <li>Only the base values differ, so the code below is identical in structure.</li>
+  </ul>
+
+  <p>A <dfn>recurrence</dfn> is a specification: it defines the answer for size <em>n</em> in terms of smaller sizes, plus base cases. It says what to compute, not how.</p>
+
+  <h3>Three implementations of one specification</h3>
+  <ul>
+    <li>Naive recursive: <code>fib(n)</code>
+      <ul>
+        <li>Starts at <em>n</em> and calls itself on smaller inputs.</li>
+        <li>Stores nothing, so it recomputes the same subproblems.</li>
+      </ul>
+    </li>
+    <li>Top-down: <code>fib_memo(n, memo)</code>
+      <ul>
+        <li>Is recursion plus <dfn>memoization</dfn>: saving each answer the first time it is computed (<a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a>).</li>
+        <li>Stores answers in a lookup structure, the <em>memo</em>, and reuses them.</li>
+      </ul>
+    </li>
+    <li>Bottom-up: <code>fib_table(n)</code>
+      <ul>
+        <li>Is iteration plus <dfn>tabulation</dfn>: filling a table of answers in a chosen order (<a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a>).</li>
+        <li>Starts at the base cases and fills a table toward <em>n</em> (<a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth</a>).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr><th>Version</th><th>Starts at</th><th>Stores</th><th>Control flow</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Naive</td><td>Input <em>n</em></td><td>Nothing</td><td>Recursion</td></tr>
+      <tr><td>Top-down</td><td>Input <em>n</em></td><td>Memo of computed answers</td><td>Recursion</td></tr>
+      <tr><td>Bottom-up</td><td>Base cases</td><td>Table of all sizes up to <em>n</em></td><td>Loop</td></tr>
+    </tbody>
+  </table>
+
+  <p>Later sections implement each version. <a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a> walks through the same progression for Fibonacci.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A recursive function <code>f(n)</code> looks up <em>n</em> in a dictionary before doing any work, and saves its result in that dictionary before returning. Which version is it?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="true" data-why="Looking up before computing and saving before returning is exactly the top-down pattern.">Top-down recursion with saved answers</button></li>
+      <li><button type="button" data-correct="false" data-why="Bottom-up replaces the recursion with a loop over the table; this function still recurses.">Bottom-up iteration with a table</button></li>
+      <li><button type="button" data-correct="false" data-why="Naive recursion saves nothing, so it repeats subproblems; this function saves each answer.">Naive recursion with no storage</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Top-down. It is still recursive, and the dictionary lookup and store are what make each subproblem run once.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>Naive recursion from a recurrence <span class="section-time">3 min</span></h2>
+  <p>The <dfn>naive recursive version</dfn> is a direct transcription of the recurrence, with no storage. Two rules do the translation.</p>
+  <ul>
+    <li>Each base case becomes an <code>if</code> that returns its value at once.
+      <ul><li>This stops the recursion.</li></ul>
+    </li>
+    <li>The recurrence becomes the final <code>return</code>, with each term on the right-hand side written as a recursive call.
+      <ul><li>Every call uses a smaller input, so every chain of calls reaches a base case.</li></ul>
+    </li>
+  </ul>
+  <p>Example: Fibonacci, with F(0) = 0, F(1) = 1 and F(n) = F(n-1) + F(n-2). Pseudocode first, then Python.</p>
+<pre><code>function fib(n):
+    if n = 0: return 0
+    if n = 1: return 1
+    return fib(n-1) + fib(n-2)</code></pre>
+<pre><code>def fib(n):
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    return fib(n - 1) + fib(n - 2)</code></pre>
+  <p>The code is correct, and the cost is hidden in the call tree.</p>
+  <figure>
+    <svg viewBox="0 0 640 320" role="img" aria-labelledby="fig3-title">
+      <title id="fig3-title">Call tree of fib(4). The two calls to fib(2) are outlined in the accent color.</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="320" y1="56" x2="170" y2="104"/>
+        <line x1="320" y1="56" x2="470" y2="104"/>
+        <line x1="170" y1="136" x2="100" y2="184"/>
+        <line x1="170" y1="136" x2="250" y2="184"/>
+        <line x1="470" y1="136" x2="410" y2="184"/>
+        <line x1="470" y1="136" x2="530" y2="184"/>
+        <line x1="100" y1="216" x2="50" y2="264"/>
+        <line x1="100" y1="216" x2="150" y2="264"/>
+        <rect x="285" y="24" width="70" height="32" rx="6"/>
+        <rect x="135" y="104" width="70" height="32" rx="6"/>
+        <rect x="435" y="104" width="70" height="32" rx="6" style="stroke: var(--accent); stroke-width: 3"/>
+        <rect x="65" y="184" width="70" height="32" rx="6" style="stroke: var(--accent); stroke-width: 3"/>
+        <rect x="215" y="184" width="70" height="32" rx="6"/>
+        <rect x="375" y="184" width="70" height="32" rx="6"/>
+        <rect x="495" y="184" width="70" height="32" rx="6"/>
+        <rect x="15" y="264" width="70" height="32" rx="6"/>
+        <rect x="115" y="264" width="70" height="32" rx="6"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="320" y="46">fib(4)</text>
+        <text x="170" y="126">fib(3)</text>
+        <text x="470" y="126" style="fill: var(--accent)">fib(2)</text>
+        <text x="100" y="206" style="fill: var(--accent)">fib(2)</text>
+        <text x="250" y="206">fib(1)</text>
+        <text x="410" y="206">fib(1)</text>
+        <text x="530" y="206">fib(0)</text>
+        <text x="50" y="286">fib(1)</text>
+        <text x="150" y="286">fib(0)</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. Calls made by <code>fib(4)</code>. The outlined <code>fib(2)</code> is computed twice, and <code>fib(1)</code> three times.</figcaption>
+  </figure>
+  <p>Read the tree as follows.</p>
+  <ul>
+    <li>Each box is one call, and its children are the two recursive calls on the last line.
+      <ul><li>The leaves are the base cases, which return without further calls.</li></ul>
+    </li>
+    <li>The same input appears in several boxes, and each box repeats all the work beneath it.
+      <ul><li>Nothing is remembered between calls, so the second <code>fib(2)</code> starts from scratch.</li></ul>
+    </li>
+  </ul>
+  <p>The number of calls grows exponentially with n (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>). Counting every box gives the figures below.</p>
+  <table>
+    <tr><th>n</th><th>4</th><th>5</th><th>10</th><th>30</th></tr>
+    <tr><td>Calls to <code>fib(n)</code></td><td>9</td><td>15</td><td>177</td><td>2,692,537</td></tr>
+  </table>
+  <p>This is the baseline that the next two versions improve.</p>
+  <div class="check">
+    <span class="label">Check yourself</span>
+    <p>Laundry loads can be washed one at a time or two together. The number of ways to finish n loads is L(n) = L(n-1) + L(n-2), with L(1) = 1 and L(2) = 2. Write the naive recursive version in pseudocode or Python.</p>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>def L(n):
+    if n == 1:
+        return 1
+    if n == 2:
+        return 2
+    return L(n - 1) + L(n - 2)</code></pre>
+      <p>Each base case becomes an <code>if</code> return, and the recurrence becomes the last line. The base cases are n = 1 and n = 2, because L(n-2) at n = 2 would reach L(0), which the recurrence does not define.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s4">
+    <h2>Top-down: add a memo <span class="section-time">4 min</span></h2>
+    <p>Top-down needs no new recursion. It takes the naive recursion and adds two lines around it. A <dfn>memo</dfn> is a lookup table (a dictionary) that remembers each answer already computed.</p>
+    <ul>
+      <li>Before computing: if the input is in the memo, return the stored answer.
+        <ul><li>This is a <em>memo hit</em>. It costs one lookup and makes no further calls.</li></ul>
+      </li>
+      <li>Before returning: store the computed answer in the memo.
+        <ul><li>Every later call with the same input then becomes a hit.</li></ul>
+      </li>
+    </ul>
+    <p>Think of mowing a lawn by sections. You write each finished section on a card, and you skip any section already on the card.</p>
+
+<pre><code>fib_memo(n, memo):
+    if n in memo: return memo[n]
+    if n &lt;= 1: result = n
+    else: result = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    memo[n] = result
+    return result</code></pre>
+
+<pre><code>def fib_memo(n, memo):
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        result = n
+    else:
+        result = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    memo[n] = result
+    return result
+
+fib_memo(5, {})   # 5</code></pre>
+
+    <ul>
+      <li>The memo is one dictionary shared by every call.
+        <ul><li>The caller passes a fresh empty one, <code>{}</code>, and the recursive calls pass the same object down.</li></ul>
+      </li>
+      <li>The store happens before the return, on every path.
+        <ul><li>If a branch returned without storing, its answer would be recomputed later.</li></ul>
+      </li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 350" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Call tree of fib_memo(5). Six calls compute a value; three calls are memo hits and stop at once.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="400" y1="48" x2="270" y2="72"/>
+          <line x1="400" y1="48" x2="540" y2="72"/>
+          <line x1="260" y1="108" x2="175" y2="132"/>
+          <line x1="260" y1="108" x2="380" y2="132"/>
+          <line x1="170" y1="168" x2="100" y2="192"/>
+          <line x1="170" y1="168" x2="270" y2="192"/>
+          <line x1="95" y1="228" x2="55" y2="252"/>
+          <line x1="95" y1="228" x2="140" y2="252"/>
+        </g>
+        <g fill="none" stroke-width="2">
+          <rect x="360" y="12" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="220" y="72" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="130" y="132" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="55" y="192" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="15" y="252" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="100" y="252" width="80" height="36" rx="8" style="stroke: var(--accent)"/>
+          <rect x="480" y="72" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+          <rect x="320" y="132" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+          <rect x="210" y="192" width="120" height="36" rx="8" stroke-dasharray="6 4" style="stroke: var(--muted)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="400" y="36">fib(5)</text>
+          <text x="260" y="96">fib(4)</text>
+          <text x="170" y="156">fib(3)</text>
+          <text x="95" y="216">fib(2)</text>
+          <text x="55" y="276">fib(1)</text>
+          <text x="140" y="276">fib(0)</text>
+          <text x="540" y="96" style="fill: var(--muted)">fib(3) hit</text>
+          <text x="380" y="156" style="fill: var(--muted)">fib(2) hit</text>
+          <text x="270" y="216" style="fill: var(--muted)">fib(1) hit</text>
+          <text x="20" y="330" text-anchor="start">Solid: computed. Dashed: memo hit, no calls below it.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The naive tree for fib(5) has 15 calls. With the memo, 6 calls compute a value and 3 return a stored one. Each subproblem is solved once.</figcaption>
+    </figure>
+
+    <p>Read the figure in call order, left to right.</p>
+    <ol>
+      <li>The calls descend from <code>fib(5)</code> to <code>fib(1)</code>. Nothing is stored yet, so each one computes.</li>
+      <li>When <code>fib(1)</code> and <code>fib(0)</code> return, the memo holds 1 and 0. Then <code>fib(2)</code> stores 1, and <code>fib(3)</code> asks for <code>fib(1)</code>, a hit.</li>
+      <li>Then <code>fib(3)</code> stores 2. Back in <code>fib(4)</code>, the call for <code>fib(2)</code> is a hit, and <code>fib(4)</code> stores 3.</li>
+      <li>Back in <code>fib(5)</code>, the call for <code>fib(3)</code> is a hit, and <code>fib(5)</code> stores 5.</li>
+    </ol>
+
+    <p>This is the meaning of top-down in this course: recursion plus memoization (<a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a>).</p>
+    <ul>
+      <li>Each distinct input is evaluated once, so the work is the number of subproblems times the work per call (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).
+        <ul><li>For Fibonacci this is O(n) calls, down from exponential.</li></ul>
+      </li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Start with an empty memo and call <code>fib_memo(6, {})</code>. How many calls compute a new value, not a memo hit?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This counts only n = 1 through 6. The base case n = 0 is also computed once, so it is missed.">Six calls, for n equal to one through six</button></li>
+        <li><button type="button" data-correct="false" data-why="25 is the number of calls naive fib(6) makes. The memo removes the repeated ones.">Twenty-five calls, as many as naive fib(6)</button></li>
+        <li><button type="button" data-correct="false" data-why="Eleven is the total number of calls, 7 computing plus 4 hits. Hits return a stored value and compute nothing.">Eleven calls, since every call computes a value</button></li>
+        <li><button type="button" data-correct="true" data-why="Each of n = 0, 1, 2, 3, 4, 5, 6 is computed exactly once, which gives 7.">Seven calls, for n equal to zero through six</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Seven. Each input from 0 to 6 is computed once and then stored, so every repeat is a hit. Here the memo key, the input that identifies a subproblem, is just n; choosing it for a new problem is covered in a later lesson.</p>
+      </details>
+    </div>
+  </section>
+
+<section id="s5">
+  <h2>Misconception: top-down does not compute the top answer first <span class="section-time">3 min</span></h2>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>Wrong idea:</strong> top-down computes the answer for n first, then fills in the smaller cases.</p>
+    <ul>
+      <li>Why it is tempting: the call begins at the top, with <code>fib_memo(n)</code>.
+        <ul><li>"Top-down" describes where the recursion starts, not the order in which answers are produced.</li></ul>
+      </li>
+      <li>What is true: <code>fib_memo(n)</code> cannot return until <code>fib_memo(n-1)</code> and <code>fib_memo(n-2)</code> return.
+        <ul><li>The first value stored in the memo is therefore a base case, never F(n).</li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>The code being traced</h3>
+  <pre><code>fib_memo(n, memo):
+    if n in memo: return memo[n]
+    if n &lt;= 1: memo[n] = n; return n
+    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    return memo[n]</code></pre>
+  <pre><code>def fib_memo(n, memo):
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        memo[n] = n
+        return n
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]</code></pre>
+
+  <div class="box worked">
+    <span class="label">Worked trace: fib_memo(5), empty memo</span>
+    <p>Python evaluates <code>fib_memo(n-1)</code> completely before it starts <code>fib_memo(n-2)</code>.</p>
+    <ol>
+      <li>Call 5, then 4, then 3, then 2, then 1. Each call waits; nothing is stored yet.</li>
+      <li><code>fib_memo(1)</code> is a base case. <strong>Store F(1) = 1</strong> and return.</li>
+      <li>Call 2 now makes its second call, <code>fib_memo(0)</code>. <strong>Store F(0) = 0</strong>.</li>
+      <li>Call 2 has both values. <strong>Store F(2) = 1</strong>.</li>
+      <li>Call 3 needs <code>fib_memo(1)</code>: a memo hit, no new store. <strong>Store F(3) = 2</strong>.</li>
+      <li>Call 4 needs <code>fib_memo(2)</code>: a hit. <strong>Store F(4) = 3</strong>.</li>
+      <li>Call 5 needs <code>fib_memo(3)</code>: a hit. <strong>Store F(5) = 5</strong>.</li>
+    </ol>
+    <p>Order of first stores: F(1), F(0), F(2), F(3), F(4), F(5). The top answer is stored last.</p>
+  </div>
+
+  <ul>
+    <li>Quick test for any top-down trace: ask which call reaches a base case first.
+      <ul><li>With <code>fib_memo(n-1)</code> written first, the leftmost chain of calls reaches n = 1 before any call returns.</li></ul>
+    </li>
+    <li>Outdoor analogy: planning a hike from the summit back to the trailhead.
+      <ul><li>You name the summit first, but you cannot confirm the total distance until every leg below it is measured.</li></ul>
+    </li>
+    <li>Consequence for exams: tracing top-down code means following calls down, then recording values as they return up.
+      <ul><li>This is the same dependency order that bottom-up uses; top-down only discovers it through recursion.</li></ul>
+    </li>
+  </ul>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Trace <code>fib_memo(4)</code> with an empty memo, using the code above. List the calls in order, marking each memo hit. Then state the order in which memo cells are first filled.</p>
+    <details>
+      <summary>Show the answer</summary>
+      <ol>
+        <li>Calls: 4, 3, 2, 1 (store F(1)), 0 (store F(0)).</li>
+        <li>Call 2 returns (store F(2)); call 3 calls 1 (hit); call 3 returns (store F(3)).</li>
+        <li>Call 4 calls 2 (hit); call 4 returns (store F(4)).</li>
+      </ol>
+      <p>First-fill order: F(1), F(0), F(2), F(3), F(4). The top cell, F(4), is filled last.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>Bottom-up: choose a fill order, then loop <span class="section-time">4 min</span></h2>
+  <p>Bottom-up DP removes the recursion. You decide an order in which to fill the table, then fill it with a loop (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>).</p>
+
+  <h3>The rule: every dependency is filled first</h3>
+  <ul>
+    <li>A <dfn>fill order</dfn> is the sequence in which the loop writes the table cells.
+      <ul>
+        <li>It is valid only if each cell's inputs are already filled when the cell is computed.</li>
+        <li>Reading an empty cell gives a wrong answer without any error.</li>
+      </ul>
+    </li>
+    <li>To find the order, read the recurrence.
+      <ul>
+        <li>F(i) needs F(i-1) and F(i-2), both with smaller indexes.</li>
+        <li>So filling from the smallest index upward is valid.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Fibonacci as a loop</h3>
+  <p>Pseudocode:</p>
+<pre><code>fib_table(n):
+    if n == 0: return 0
+    table = array of size n + 1
+    table[0] = 0
+    table[1] = 1
+    for i from 2 to n:
+        table[i] = table[i-1] + table[i-2]
+    return table[n]</code></pre>
+  <p>Python:</p>
+<pre><code>def fib_table(n):
+    if n == 0:
+        return 0
+    table = [0] * (n + 1)
+    table[1] = 1
+    for i in range(2, n + 1):
+        table[i] = table[i - 1] + table[i - 2]
+    return table[n]</code></pre>
+  <ul>
+    <li>The base cases are written into the table before the loop starts.</li>
+    <li>The recurrence is the loop body, and the answer is the last cell.</li>
+    <li>The early return for n = 0 keeps <code>table[1]</code> from writing outside a table of size 1.</li>
+  </ul>
+
+  <h3>Tracing the loop</h3>
+  <p>For <code>fib_table(6)</code>, the table after each pass of the loop is:</p>
+  <table>
+    <thead><tr><th>i</th><th>Computation</th><th>table[0..6]</th></tr></thead>
+    <tbody>
+      <tr><td>start</td><td>base cases</td><td>0, 1, _, _, _, _, _</td></tr>
+      <tr><td>2</td><td>1 + 0</td><td>0, 1, 1, _, _, _, _</td></tr>
+      <tr><td>3</td><td>1 + 1</td><td>0, 1, 1, 2, _, _, _</td></tr>
+      <tr><td>4</td><td>2 + 1</td><td>0, 1, 1, 2, 3, _, _</td></tr>
+      <tr><td>5</td><td>3 + 2</td><td>0, 1, 1, 2, 3, 5, _</td></tr>
+      <tr><td>6</td><td>5 + 3</td><td>0, 1, 1, 2, 3, 5, 8</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Each row reads only cells that earlier rows already filled.</li>
+    <li>If the loop ran downward from 6, every read would hit an empty cell.</li>
+  </ul>
+
+  <h3>Compared with top-down</h3>
+  <ul>
+    <li>Top-down computes only the subproblems reachable from the target; the loop fills every cell up to the target (<a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth</a>).
+      <ul><li>For Fibonacci the two do the same work, because every smaller index is reachable.</li></ul>
+    </li>
+  </ul>
+  <aside class="note">Space optimization, keeping only the last two cells, is out of scope here. <a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York</a> covers more table-based DP.</aside>
+
+  <div class="check">
+    <span class="label">Check yourself</span>
+    <p>Shirts can be washed in batches of 1 or 2, so the number of ways to wash n shirts is S(n) = S(n-1) + S(n-2), with S(1) = 1 and S(2) = 2. Write the loop <code>ways_table(n)</code> for n &ge; 1. It must return correct values for n = 1 and n = 2.</p>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>def ways_table(n):
+    if n == 1:
+        return 1
+    table = [0] * (n + 1)
+    table[1] = 1
+    table[2] = 2
+    for i in range(3, n + 1):
+        table[i] = table[i - 1] + table[i - 2]
+    return table[n]</code></pre>
+      <ul>
+        <li>The loop starts at 3, because 1 and 2 are base cases.</li>
+        <li>For n = 1 the table has size 2, so <code>table[2]</code> would fail; the early return prevents that.</li>
+        <li>For n = 2 the loop body never runs, and <code>table[2]</code> returns 2.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="s7">
+  <h2>Misconception: tables are not always filled row by row <span class="section-time">2 min</span></h2>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>The wrong idea: any table is filled row by row, top to bottom. It is tempting because the Fibonacci table is one row, and a loop from small to large works there. The truth: the dependencies of each cell decide the fill order, and the layout of the table does not.</p>
+  </div>
+
+  <p>Example first: finishing laundry. You cannot fold a shirt before it is dry, and you cannot dry it before it is washed. The order is forced by what each step needs, not by how the pile is laid out. A table cell works the same way. A cell <code>T(i,j)</code> can be computed only after every cell its recurrence reads.</p>
+
+  <figure>
+    <svg viewBox="0 0 660 190" role="img" aria-labelledby="fig7-title">
+      <title id="fig7-title">Three 3 by 3 tables. In each, an arrow runs from the cell that is needed to the cell that uses it: from above, from the left, or from the row below.</title>
+      <defs>
+        <marker id="fig7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="50" y="20" width="120" height="120"/>
+        <line x1="90" y1="20" x2="90" y2="140"/><line x1="130" y1="20" x2="130" y2="140"/>
+        <line x1="50" y1="60" x2="170" y2="60"/><line x1="50" y1="100" x2="170" y2="100"/>
+        <rect x="270" y="20" width="120" height="120"/>
+        <line x1="310" y1="20" x2="310" y2="140"/><line x1="350" y1="20" x2="350" y2="140"/>
+        <line x1="270" y1="60" x2="390" y2="60"/><line x1="270" y1="100" x2="390" y2="100"/>
+        <rect x="490" y="20" width="120" height="120"/>
+        <line x1="530" y1="20" x2="530" y2="140"/><line x1="570" y1="20" x2="570" y2="140"/>
+        <line x1="490" y1="60" x2="610" y2="60"/><line x1="490" y1="100" x2="610" y2="100"/>
+        <rect x="90" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <rect x="310" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <rect x="530" y="60" width="40" height="40" style="stroke: var(--accent)" stroke-width="2.5"/>
+        <line x1="110" y1="32" x2="110" y2="57" marker-end="url(#fig7-arrow)"/>
+        <line x1="282" y1="80" x2="307" y2="80" marker-end="url(#fig7-arrow)"/>
+        <line x1="550" y1="128" x2="550" y2="103" marker-end="url(#fig7-arrow)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="110" y="168">A: needs above</text>
+        <text x="330" y="168">B: needs left</text>
+        <text x="550" y="168">C: needs below</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3. The outlined cell is being computed. The arrow points from the cell it needs, which must be filled first.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Table A: the outlined cell needs the one above.
+      <ul>
+        <li>Filling rows top to bottom works.</li>
+        <li>Filling columns left to right also works, because each column is self-contained.</li>
+      </ul>
+    </li>
+    <li>Table B: the outlined cell needs the one to its left.
+      <ul>
+        <li>Filling each row left to right works, and so does column by column.</li>
+        <li>Either order works, because both put the left cell first.</li>
+      </ul>
+    </li>
+    <li>Table C: the outlined cell needs the row below, <code>T(i,j)</code> from <code>T(i+1,j)</code>.
+      <ul>
+        <li>Filling row by row, rows must run from last to first; filling column by column also works, with each column filled bottom to top.</li>
+        <li>Top to bottom fails: it reads a cell that does not exist yet.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p>Erickson makes the same point: choose an evaluation order in which every cell comes after the cells it depends on (<a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson</a>). For <code>T(i,j)</code> depending on <code>T(i+1,j)</code> and <code>T(i,j-1)</code>, the loops run like this. The last row and first column hold base cases.</p>
+
+  <pre><code>for i from n-1 down to 0:
+    for j from 1 to m:
+        T(i,j) = combine(T(i+1,j), T(i,j-1))</code></pre>
+  <pre><code>for i in range(n - 1, -1, -1):
+    for j in range(1, m + 1):
+        T[i][j] = combine(T[i + 1][j], T[i][j - 1])</code></pre>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Each cell <code>T(i,j)</code> needs <code>T(i+1,j)</code> and <code>T(i,j-1)</code>. The last row and first column are already filled. Which fill order is valid?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Top to bottom reads T(i+1,j) before the next row is filled.">Rows first to last, each left to right</button></li>
+      <li><button type="button" data-correct="false" data-why="Within a column, T(i+1,j) lies below and is filled after T(i,j).">Columns left to right, each top to bottom</button></li>
+      <li><button type="button" data-correct="true" data-why="The row below is complete, and the left neighbor is filled earlier in the same row.">Rows last to first, each left to right</button></li>
+      <li><button type="button" data-correct="false" data-why="Right to left fills T(i,j) before its left neighbor T(i,j-1) exists.">Rows last to first, each right to left</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Rows last to first, each left to right. Going upward means T(i+1,j) is complete, and going left to right means T(i,j-1) is complete. The other three orders each fill a cell before one of its two inputs.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s8">
+  <h2>Worked example: grid paths across campus blocks <span class="section-time">4 min</span></h2>
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p>A student walks from the north-west corner to the south-east corner of a campus grid, moving only east or south. Let <code>P(r,c)</code> be the number of paths to block <code>(r,c)</code>, with rows and columns numbered from 0. The recurrence is <code>P(r,c) = P(r-1,c) + P(r,c-1)</code>, with <code>P(0,c) = 1</code> and <code>P(r,0) = 1</code>. The goal is <code>P(3,3)</code>.</p>
+    <ol>
+      <li><strong>Name the base cases.</strong>
+        <ul>
+          <li>Row 0 and column 0 each have exactly one path, a straight line.
+            <ul><li>Reason: these cells lack an up or left neighbour, so the general rule would read outside the grid.</li></ul>
+          </li>
+        </ul>
+      </li>
+      <li><strong>Write the naive version.</strong>
+        <ul>
+          <li>The base cases become an <code>if</code>, and the recurrence becomes two recursive calls.
+            <ul><li>Reason: this is a direct translation, with no storage.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths(r, c):
+    if r == 0 or c == 0: return 1
+    return paths(r-1, c) + paths(r, c-1)</code></pre>
+<pre><code>def paths(r, c):
+    if r == 0 or c == 0:
+        return 1
+    return paths(r-1, c) + paths(r, c-1)</code></pre>
+      </li>
+      <li><strong>Add a 2D memo.</strong>
+        <ul>
+          <li>The subproblem now has two inputs, so the memo key is the pair <code>(r,c)</code>: look up before computing, store before returning.
+            <ul><li>Reason: <code>P(2,2)</code> and <code>P(3,1)</code> both call <code>P(2,1)</code>, so the naive version repeats work.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths_memo(r, c, memo):
+    if r == 0 or c == 0: return 1
+    if (r, c) in memo: return memo[(r, c)]
+    memo[(r, c)] = paths_memo(r-1, c, memo) + paths_memo(r, c-1, memo)
+    return memo[(r, c)]</code></pre>
+<pre><code>def paths_memo(r, c, memo):
+    if r == 0 or c == 0:
+        return 1
+    if (r, c) in memo:
+        return memo[(r, c)]
+    memo[(r, c)] = paths_memo(r-1, c, memo) + paths_memo(r, c-1, memo)
+    return memo[(r, c)]</code></pre>
+      </li>
+      <li><strong>Pick the fill order.</strong>
+        <ul>
+          <li>Fill row by row, left to right.
+            <ul><li>Reason: each cell needs only the cell above and the cell to its left, and both are filled before it.</li></ul>
+          </li>
+          <li>Column by column would also work here.
+            <ul><li>Reason: the dependencies, not a habit, decide the order.</li></ul>
+          </li>
+        </ul>
+<pre><code>paths_table(R, C):
+    t = (R+1) by (C+1) table
+    for r in 0..R:
+        for c in 0..C:
+            if r == 0 or c == 0: t[r][c] = 1
+            else: t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[R][C]</code></pre>
+<pre><code>def paths_table(R, C):
+    t = [[0] * (C + 1) for _ in range(R + 1)]
+    for r in range(R + 1):
+        for c in range(C + 1):
+            if r == 0 or c == 0:
+                t[r][c] = 1
+            else:
+                t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[R][C]</code></pre>
+      </li>
+      <li><strong>Check the table by hand.</strong>
+        <ul>
+          <li>Each interior cell is the sum of the cell above and the cell to the left.
+            <ul><li>Reason: for <code>P(2,2)</code>, the cell above is 3 and the cell to the left is 3, so the value is 6.</li></ul>
+          </li>
+        </ul>
+        <table>
+          <thead><tr><th>r \ c</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><td>2</td><td>1</td><td>3</td><td>6</td><td>10</td></tr>
+            <tr><td>3</td><td>1</td><td>4</td><td>10</td><td>20</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Compare the work done.</strong>
+        <ul>
+          <li>The memo and the table each compute the 9 interior cells <code>(1..3, 1..3)</code> once.
+            <ul><li>Reason: a stored value is reused, so each distinct subproblem costs one addition.</li></ul>
+          </li>
+          <li>Usage: call <code>paths_memo(3, 3, {})</code> with a fresh dictionary, or <code>paths_table(3, 3)</code>.
+            <ul><li>Reason: the memo is an argument, so each top-level call must start with an empty one.</li></ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+    <p>All three versions return <code>P(3,3) = 20</code>. The method is the one in <a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson's dynamic programming notes</a>: one recurrence, three ways to evaluate it. A later lesson covers how to derive such a recurrence from a problem statement.</p>
+  </div>
+</section>
+
+<section id="s9">
+  <h2 id="practice">Practice: faded task <span class="section-time">5 min</span></h2>
+
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Same campus grid as the worked example, with one change: the building at block (1,1) is closed.</p>
+    <ul>
+      <li>Rows and columns are 0-indexed; <code>closed</code> is a set of blocks such as <code>{(1,1)}</code>.
+        <ul>
+          <li>Assume row 0 and column 0 contain no closed block.</li>
+          <li>As in the worked example, <code>paths_table(R, C, closed)</code> takes the largest indices, so the 4x4 grid is <code>paths_table(3, 3, closed)</code>.</li>
+        </ul>
+      </li>
+      <li>Recurrence: P(r,c) = 0 if (r,c) is closed; otherwise 1 if r = 0 or c = 0; otherwise P(r-1,c) + P(r,c-1).</li>
+    </ul>
+    <p>Write <code>paths(r, c, closed)</code>, <code>paths_memo(r, c, closed, memo)</code> and <code>paths_table(R, C, closed)</code>. State the fill order for the table, and give P(3,3) on the 4x4 grid.</p>
+
+    <p><strong>Given first step</strong> (the closed and base cases):</p>
+    <pre><code>paths(r, c, closed):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    ...        # you write the rest</code></pre>
+
+    <details>
+      <summary>Hint 1</summary>
+      <p>Naive: the last line is the recurrence as two recursive calls. Top-down: add the memo lookup after the closed and base cases, and a store before returning.</p>
+      <details>
+        <summary>Hint 2</summary>
+        <p>Bottom-up: P(r,c) needs the cell above and the cell to its left. Which loop order has both ready, and where does the closed check go?</p>
+      </details>
+    </details>
+
+    <details>
+      <summary>Show a solution</summary>
+      <pre><code>def paths(r, c, closed):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    return paths(r - 1, c, closed) + paths(r, c - 1, closed)
+
+def paths_memo(r, c, closed, memo):
+    if (r, c) in closed: return 0
+    if r == 0 or c == 0: return 1
+    if (r, c) in memo: return memo[(r, c)]
+    memo[(r, c)] = (paths_memo(r - 1, c, closed, memo)
+                    + paths_memo(r, c - 1, closed, memo))
+    return memo[(r, c)]
+
+def paths_table(R, C, closed):
+    t = [[0] * (C + 1) for _ in range(R + 1)]
+    for r in range(R + 1):
+        for c in range(C + 1):
+            if (r, c) in closed: t[r][c] = 0
+            elif r == 0 or c == 0: t[r][c] = 1
+            else: t[r][c] = t[r-1][c] + t[r][c-1]
+    return t[R][C]</code></pre>
+      <ul>
+        <li>Fill order: row by row, left to right.
+          <ul><li>Valid because each cell depends only on the cell above and the cell to its left, both filled earlier.</li></ul>
+        </li>
+        <li>4x4 table, rows 0 to 3: <code>1 1 1 1</code>, <code>1 0 1 2</code>, <code>1 1 2 4</code>, <code>1 2 4 8</code>, so P(3,3) = 8.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Optional extensions</span>
+    <ul>
+      <li>For a Fibonacci table <code>fib_table</code>, why is it valid to fill index 2 before index 5?</li>
+      <li>What does <code>paths_memo(1, 3, closed, {})</code> compute that bottom-up over the whole grid also computes, and what does bottom-up compute that top-down does not?
+        <ul><li>Hint: list which cells each version touches.</li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <p>Send your attempts in the chat, including your fill order and your value for P(3,3), and I will check them.</p>
+</section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Translate a recurrence to code directly: each base case becomes an <code>if</code> that returns a known value, and the recursive case becomes the calls that follow.</li>
+        <li>Naive solution: direct recursion. It recomputes the same subproblems, so its cost grows far faster than the number of distinct subproblems.</li>
+        <li>Top-down: before computing, look up the memo; after computing, store the result.</li>
+        <li>Bottom-up: a loop that visits subproblems in dependency order, so every value is ready when it is needed.</li>
+        <li>Fill order is set by dependencies, not by table rows. Top-down starts at the top call but still fills the memo from the base cases upward.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain why top-down memoization fills the memo from the base cases upward, even though the first call is for the largest subproblem.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://courses.grainger.illinois.edu/cs374/sp2018/A/notes/03-dynprog.pdf">Erickson, "Dynamic Programming" notes</a>, the best next step: it moves from Fibonacci memoization to an iterative version, the same path this lesson followed, and then applies it to further problems.</p>
+    <ul>
+      <li><a href="https://cs.dartmouth.edu/~deepc/LecNotes/cs31/lec8.pdf">Dartmouth CS 31, lecture 8</a>: a second treatment of the same technique, useful for comparing explanations.</li>
+      <li><a href="https://www.eecs.yorku.ca/~wangcw/teaching/lectures/2026/W/EECS3101/slides/04-Dynamic-Programming.pdf">York EECS 3101, Dynamic Programming slides</a>: a slide-format summary for quick review.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://www.reddit.com/r/learnprogramming/">r/learnprogramming</a>, ask for a review of your own DP implementation, and state the recurrence you started from.</p>
+    <p>The next lesson turns problem statements into recurrences.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

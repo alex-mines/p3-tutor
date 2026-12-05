@@ -1,0 +1,109 @@
+<section id="s7">
+  <h2>Between sessions: notes as memory <span class="section-time">6 min</span></h2>
+
+  <p>The makerspace assistant must remember each student's training status between visits. This section covers how it does that, and what is worth saving.</p>
+
+  <h3>Example first: the chore chart</h3>
+  <ul>
+    <li>Roommates cannot recall who did the dishes two weeks ago, so the chart on the fridge holds it for them.
+      <ul>
+        <li>Each week someone reads the chart first, does their chore, then updates it.</li>
+        <li>The chart lists assignments and the current rotation. It does not list every conversation about chores.</li>
+      </ul>
+    </li>
+    <li>The assistant needs the same arrangement: a chart that outlasts any one conversation.</li>
+  </ul>
+
+  <h3>The problem: a new session starts empty</h3>
+  <ul>
+    <li>A <dfn>session</dfn> is one conversation, from the student's first message to the last.
+      <ul>
+        <li>The context window (the text the model sees in one call) is built fresh for each session.</li>
+        <li>Nothing from last week's window is in it unless the program puts it there.</li>
+      </ul>
+    </li>
+    <li>So anything the assistant should remember must be written outside the context window and read back when the next session starts.</li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"The model remembers the student from last visit." This is tempting because the replies feel personal and continuous within one session.
+      The model itself keeps nothing between sessions: it only reads what is in front of it. If the training status is not in the window, the assistant cannot know it, however well it knew the student yesterday.</p>
+  </div>
+
+  <h3>The pattern: notes as plain files</h3>
+  <ul>
+    <li><dfn>Notes</dfn> are ordinary files that the model writes and later reads.
+      <ul>
+        <li>Anthropic calls this structured note-taking: the agent writes notes "persisted to memory outside of the context window" and pulls them back in later, giving "persistent memory with minimal overhead" (<a href="https://www.anthropic.com/news/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</li>
+        <li>Its example is an agent playing Pokémon that writes: "for the last 1,234 steps I've been training my Pokémon in Route 1, Pikachu has gained 8 levels toward the target of 10". One short line carries the progress across a reset.</li>
+      </ul>
+    </li>
+    <li>The model does not touch storage itself. It asks for a tool call, and your program runs it, the same loop as in the earlier lesson.
+      <ul>
+        <li>The memory tool documentation says so directly: memory is client-side, "Claude requests file operations, and your application runs them" (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>).</li>
+        <li>The files live in a <code>/memories</code> directory that your program maps to real storage.</li>
+      </ul>
+    </li>
+    <li>The assistant reads first.
+      <ul>
+        <li>The instructions tell the model to view its memory directory before doing anything else, because "your context window might be reset at any moment".</li>
+        <li>For the makerspace: open the student's note at the start of the session, then answer.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>What is worth saving</h3>
+  <table>
+    <thead><tr><th>Save</th><th>Do not save</th></tr></thead>
+    <tbody>
+      <tr><td>Training status: "laser cutter safety done, 3D printer not started"</td><td>The full transcript of the visit</td></tr>
+      <tr><td>Preferences: "prefers morning slots"</td><td>Tool results that expire, such as today's calendar</td></tr>
+      <tr><td>Open items: "needs to book printer training"</td><td>Facts the manuals already hold</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Rule of thumb: save short facts that change what the assistant does next visit.</li>
+    <li>A transcript is long, mostly noise, and refills the window with the clutter the previous sections taught you to avoid.</li>
+  </ul>
+
+  <h3>When to read and when to write</h3>
+  <ul>
+    <li>Read at the start of a session.
+      <ul>
+        <li>The note enters the context window like any other text, so it costs tokens on every later step.</li>
+        <li>Keep each note short for that reason.</li>
+      </ul>
+    </li>
+    <li>Write when something worth keeping changes, such as a finished training, not only at the end.
+      <ul>
+        <li>A session can stop unexpectedly, and an unwritten fact is lost with it.</li>
+        <li>This is the chore chart rule: update it as the chore is done, not weeks later from memory.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box worked">
+    <span class="label">Example note</span>
+    <p>Student note: "Laser safety training done. Printer training not started; student wants it before the project deadline. Prefers morning slots."
+      Three sentences replace a whole visit, and the next session opens with exactly the facts it needs.</p>
+  </div>
+
+  <aside class="note">Decisions for the team, not the model: where the notes are stored, and who may see them. Notes about students are student data, so access needs a deliberate rule. The exact commands the model uses on these files come in a later lesson on building the tools.</aside>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A student returns for a third visit. Which choice names the facts to save at the end of the last session and when to read them?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="A full transcript is long and noisy, and reading it only when asked means the assistant starts blind.">Save the whole transcript; read it only when asked.</button></li>
+      <li><button type="button" data-correct="true" data-why="Training status, preferences and open items are short and change next-visit behavior. Reading at session start means the assistant knows them before answering.">Save status, preferences, open items; read at session start.</button></li>
+      <li><button type="button" data-correct="false" data-why="The model keeps nothing between sessions, so there is nothing to rely on. Reading memory is the program's job, not the model's recollection.">Save nothing; the model will recall the student itself.</button></li>
+      <li><button type="button" data-correct="false" data-why="Calendar results expire, and reading notes at the end is too late to shape the answers.">Save today's calendar results; read at session end.</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The second choice. Save short, lasting facts (training status, preferences, open items) and read them at the start of the session, before answering anything. The transcript and expiring tool results are not worth saving, and the model cannot recall anything by itself.</p>
+    </details>
+  </div>
+</section>

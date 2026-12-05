@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Quiz 2: Writing a recurrence for a DP problem",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A robot vacuum starts in the top-left room of a grid with m rows and n columns and moves one room right or one room down per step. You want the number of distinct routes to the bottom-right room. Which choice of subproblem inputs lets you build a recurrence from smaller subproblems of the same kind?",
+      "options": [
+        {"id": "a", "text": "Only n, the total number of rooms in the whole grid"},
+        {"id": "b", "text": "Only i, the row of the room where the route ends"},
+        {"id": "c", "text": "The pair (i, j), the row and column where the route ends"},
+        {"id": "d", "text": "The triple (i, j, p), the end room plus the moves taken"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Let ways(n) be the number of ways to climb n stairs taking 1 or 2 stairs per step. A student writes the recurrence ways(n) = ways(n-1) + ways(n-2) for every n >= 2. How many base cases must be given, at minimum, so that ways(n) is defined for every n >= 0?",
+      "unit": "base cases"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A vending machine has coins of 1, 4 and 5 cents. Let minCoins(a) be the fewest coins that sum to exactly a cents. Which definition is a correct recurrence with its base case?",
+      "options": [
+        {"id": "a", "text": "minCoins(a) = 1 + min of minCoins(a - c) over coins c <= a; minCoins(0) = 0"},
+        {"id": "b", "text": "minCoins(a) = 1 + minCoins(a - c) for the largest coin c <= a; minCoins(0) = 0"},
+        {"id": "c", "text": "minCoins(a) = the sum of minCoins(a - c) over coins c <= a; minCoins(0) = 0"},
+        {"id": "d", "text": "minCoins(a) = 1 + min of minCoins(a - c) over coins c <= a; minCoins(0) = 1"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "For strings X and Y, let LCS(i, j) be the length of the longest common subsequence of the first i characters of X and the first j characters of Y. What value is the base case LCS(i, 0), for any i?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Chores 1..n are lined up in order, and chore i is worth v_i points. You may not do two consecutive chores. Let best(i) be the maximum points obtainable using only chores 1..i. Which option gives a correct recurrence for i >= 2 with correct base cases?",
+      "options": [
+        {"id": "a", "text": "best(i) = best(i-1) + v_i; best(0) = 0; best(1) = v_1"},
+        {"id": "b", "text": "best(i) = max(best(i-1), best(i-2) + v_i); best(0) = 0; best(1) = v_1"},
+        {"id": "c", "text": "best(i) = max(best(i-1), best(i-2)) + v_i; best(0) = 0; best(1) = v_1"},
+        {"id": "d", "text": "best(i) = max(best(i-1), best(i-2) + v_i); best(0) = 0; best(1) = 0"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "X has 6 characters and Y has 4 characters. With LCS(i, j) defined as the longest common subsequence length of the first i characters of X and the first j characters of Y, how many distinct subproblems LCS(i, j) exist, counting the base cases where i = 0 or j = 0?",
+      "unit": "subproblems"
+    }
+  ]
+}

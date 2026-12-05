@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls; a new session starts with an empty context, so it sees only what the program loads. Option a shows the misconception that the model remembers earlier chats on its own."
+    },
+    {
+      "id": "q2",
+      "answer": 6,
+      "tolerance": 0,
+      "rationale": "Each model call re-sends the whole context, so the manual is sent once per call: 6 times. An answer of 1 treats the context as read once."
+    },
+    {
+      "id": "q3",
+      "answer": "just-in-time retrieval",
+      "accepted": ["retrieval", "just in time retrieval", "just-in-time", "just in time", "on-demand retrieval", "retrieving pages on demand", "retrieval on demand", "just-in-time loading"],
+      "rationale": "Keeping short pointers and loading a page only when needed is just-in-time retrieval."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Fitting in the window does not make it free or reliable: the context is re-read at every step, and recall of details falls as the context grows (context rot)."
+    },
+    {
+      "id": "q5",
+      "answer": "Old tool results such as the full calendar listing, because once the slot is chosen no later step needs them and they only add cost and clutter.",
+      "accepted": ["the calendar listing, because it is no longer needed and wastes space", "a long tool result, because later steps do not need it", "stale tool output, because it crowds the context"],
+      "rationale": "Any finished tool result or unneeded retrieved page, with the reason that later steps no longer need it and it adds cost and clutter. Clearing the student's question or the tool descriptions would be wrong."
+    }
+  ]
+}

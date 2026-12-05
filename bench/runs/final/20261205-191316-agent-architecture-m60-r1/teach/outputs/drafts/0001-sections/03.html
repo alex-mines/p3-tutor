@@ -1,0 +1,101 @@
+  <section id="s3">
+    <h2>Tokens: the unit of size and cost <span class="section-time">4 min</span></h2>
+
+    <p>Every limit and every charge in this lesson is measured in tokens, so you need a quick way to estimate them.</p>
+
+    <ul>
+      <li><strong>Definition</strong>
+        <ul>
+          <li>A <dfn>token</dfn> is the smallest unit of text a language model handles; it can be a word, part of a word, a character or a byte (<a href="https://platform.claude.com/docs/en/about-claude/glossary">Claude glossary</a>).</li>
+          <li>Think of it as a short chunk of text, not as a word.</li>
+        </ul>
+      </li>
+      <li><strong>Why it matters to the makerspace assistant</strong>
+        <ul>
+          <li>The context window, the most text the model can read in one call, is counted in tokens (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</li>
+          <li>Model usage is also billed in tokens, so tokens set both your size limit and your cost per request.</li>
+        </ul>
+      </li>
+      <li><strong>The estimate</strong>
+        <ul>
+          <li>Models before Claude 4.7 average about 3.5 English characters per token.</li>
+          <li>So tokens is roughly characters / 3.5.</li>
+          <li>Claude 4.7 and later use a tokenizer that produces about 30% more tokens for the same text, so multiply by 1.3 for those models.</li>
+        </ul>
+      </li>
+      <li><strong>When to count exactly</strong>
+        <ul>
+          <li>The estimate is for planning only.</li>
+          <li>Where a figure decides a design, use token counting with the model you plan to use; the context-windows page recommends the token counting API. A later lesson covers how to call it.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="box worked">
+      <span class="label">Worked estimates</span>
+      <p>First, a dense manual section of 10,000 characters. How many tokens is it?</p>
+      <ol>
+        <li>Divide by 3.5: 10,000 / 3.5 = 2,857.</li>
+        <li>Round to the nearest 100: about 2,900 tokens.</li>
+        <li>For a newer tokenizer, multiply by 1.3: 2,857 x 1.3 = 3,714, about 3,700 tokens.</li>
+      </ol>
+      <p>Second, a 300-page manual at an assumed 3,000 characters per page.</p>
+      <ol>
+        <li>Characters: 300 x 3,000 = 900,000.</li>
+        <li>Tokens: 900,000 / 3.5 = 257,143, about 257,100.</li>
+        <li>With +30%: 257,143 x 1.3 = 334,286, about 334,300.</li>
+      </ol>
+      <p>Rounding is deliberate: the 3.5 average is itself approximate, so extra digits add no accuracy.</p>
+    </div>
+
+    <p>Size also becomes cost, because text included in a call is counted again on every call.</p>
+    <ul>
+      <li>The 2,900-token section included in each of 5 calls means 5 x 2,900 = 14,500 tokens processed for that one section.</li>
+      <li>Later sections build on this: what you include, and for how many calls, is the budget decision.</li>
+    </ul>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Estimate the tokens for two items, with the 3.5 rule and then the +30% figure.</p>
+      <ul>
+        <li>The booking policy is 2,000 characters.</li>
+        <li>The laser-cutter manual is 80 pages; assume 3,000 characters per page.</li>
+      </ul>
+      <p>Write the arithmetic before you open the answer.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <ul>
+          <li><strong>Booking policy</strong>
+            <ul>
+              <li>2,000 / 3.5 = 571, so about 570 tokens.</li>
+              <li>With +30%: 571 x 1.3 = 743, about 740 tokens.</li>
+            </ul>
+          </li>
+          <li><strong>80-page manual</strong>
+            <ul>
+              <li>80 x 3,000 = 240,000 characters, and 240,000 / 3.5 = 68,571, so about 68,600 tokens.</li>
+              <li>With +30%: 68,571 x 1.3 = 89,143, about 89,100 tokens.</li>
+            </ul>
+          </li>
+          <li><strong>Assumptions and use</strong>
+            <ul>
+              <li>Both figures assume English text and 3,000 characters per page; real pages vary.</li>
+              <li>The policy is small enough to include in every call, while the manual is large enough that its cost matters on every call.</li>
+            </ul>
+          </li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Reverse the estimate</span>
+      <p>A saved conversation log measures 7,000 tokens. Roughly how many characters is that, and about how many 3,000-character pages?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <ul>
+          <li>Multiply instead of dividing: 7,000 x 3.5 = 24,500 characters.</li>
+          <li>24,500 / 3,000 = 8.2, so about 8 pages.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

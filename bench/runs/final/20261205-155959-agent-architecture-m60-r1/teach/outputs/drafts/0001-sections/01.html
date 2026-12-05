@@ -1,0 +1,79 @@
+  <header>
+    <div class="kicker">Lesson 1 &middot; 60 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can decide what the makerspace assistant keeps in context, what it saves between sessions, and how it finds the right page in a long machine manual.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 60 minutes</span>
+      <span>Builds on the agent loop (learning record)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your team is building an assistant that answers from long machine manuals, checks the booking calendar and books equipment time. It must also remember each student's training status between visits, and it must stay inside the sponsor's small model budget.</p>
+      <p>Each of those requirements is a memory decision. This lesson gives you the tools to make them and defend them at your design review.</p>
+    </div>
+  </header>
+
+  <section id="warm-up">
+    <h2>Opening and warm-up <span class="section-time">4 min</span></h2>
+
+    <h3>What this lesson covers</h3>
+    <p>The lesson uses one running example, the makerspace assistant. It is organized around three questions, one for each requirement.</p>
+    <ul>
+      <li><strong>What stays in context?</strong>
+        <ul>
+          <li>Context is the text the model reads on each call.</li>
+          <li>It is limited in size, and every token in it adds to the cost of the call.</li>
+        </ul>
+      </li>
+      <li><strong>What is saved between sessions?</strong>
+        <ul>
+          <li>A new session starts empty, so a student's training status must be written down somewhere.</li>
+          <li>The assistant reads it back at the start of the next visit.</li>
+        </ul>
+      </li>
+      <li><strong>How does it find the right manual page?</strong>
+        <ul>
+          <li>A manual of 80 pages is too long to hold in context for every question.</li>
+          <li>The assistant needs a way to fetch only the few pages that answer the question.</li>
+        </ul>
+      </li>
+    </ul>
+    <p>The order of the lesson is an overview map, then each question in turn, then a worked design and three practice tasks. You can jump between sections from the contents list.</p>
+
+    <h3>A first intuition</h3>
+    <p>Think of a shared-house chore routine.</p>
+    <ul>
+      <li>The list you hold in your head while cleaning the kitchen is context: small, current, and gone when you stop.</li>
+      <li>The chart on the fridge is saved memory: it survives from one week to the next.</li>
+      <li>The appliance manual in the drawer is retrieval: you do not memorize it, you open it to the one page you need.</li>
+    </ul>
+    <p>The assistant needs all three, and the budget limits how much of each it can afford. Section 2 turns this picture into a map.</p>
+
+    <h3>Warm-up: the agent loop</h3>
+    <p>Everything in this lesson sits on the agent loop you already know: the model asks for an action, the program runs it, the result returns, and the cycle repeats. Answer both questions from memory before you open the answers.</p>
+
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>When the model asks to check the booking calendar, what actually runs the calendar check: the model or the program around it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The program runs it. The model only writes text that names the tool and its inputs.</li>
+          <li>Link to today: the result of that run is added to the text the model sees next, so it takes up space in context.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>Is each step of the loop a separate call to the model, or does one call cover the whole request?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>Each step is a separate model call. A request with four tool uses makes at least five calls.</li>
+          <li>Link to today: the model keeps nothing between calls, so the program must hand it everything again each time. That fact drives both the context limit and the cost.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

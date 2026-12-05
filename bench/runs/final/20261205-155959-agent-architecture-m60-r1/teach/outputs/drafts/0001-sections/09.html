@@ -1,0 +1,77 @@
+<section id="s9">
+  <h2>Worked example: designing memory for the makerspace assistant <span class="section-time">6 min</span></h2>
+
+  <p>This section applies the three memory decisions to one request, across two sessions. It reuses the terms from sections 2 to 8 and adds no new ideas.</p>
+
+  <aside class="note">Every tool and record below is a design choice of your team, not a fact about a real system. Assumed: a calendar tool with check and book actions, a training-record tool that returns a student's certifications, a manual-search tool, and a notes folder the assistant can read and write. Change any of them and the table at the end changes with it.</aside>
+
+  <div class="box worked">
+    <span class="label">Worked example</span>
+    <p><strong>Session 1:</strong> a student, Sam, writes: "Book me the laser cutter; I think I still need training." <strong>Session 2</strong>, a week later: "Book the laser cutter for Saturday afternoon." Design what is kept, saved and fetched.</p>
+    <ol>
+      <li>
+        <strong>List the facts.</strong> Write every fact the two sessions touch, before deciding where any lives. Reason: the placement rule differs per fact, so none should be skipped.
+        <ul>
+          <li>Sam's current request, and Sam's student ID.</li>
+          <li>Sam's training status, held in the training record.</li>
+          <li>The tool result from the calendar check.</li>
+          <li>The 80-page laser manual.</li>
+          <li>Sam's preference for afternoon slots, and the training slot Sam agrees to take.</li>
+          <li>The full transcript of session 1.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Assign each fact to context, notes or retrieval.</strong> Ask three questions in order.
+        <ul>
+          <li>Is it needed by the model in this call? Then it is context.</li>
+          <li>Must it outlive this session? Then it is a note.</li>
+          <li>Is it too large to hold, but small pieces of it answer questions? Then it is retrieval.</li>
+        </ul>
+        Result: the request and ID are context. The training status is fetched from the record each session (the record is the authority, so it is not copied into notes as truth). The calendar result is context for a few steps, then dropped. The manual is retrieval, with each piece labelled with machine and section. The preference and the pending training slot are notes. The transcript is none of the three: do not save it.
+      </li>
+      <li>
+        <strong>Trace the window at each step of session 1.</strong> The model sees only what the program sends, and the history is resent each step, so each line below is a full call.
+        <ul>
+          <li><em>Step 1:</em> instructions, tool descriptions, Sam's request. The model asks for the training record.</li>
+          <li><em>Step 2:</em> all of step 1, plus the record: laser safety course not completed. The model asks for the next training slots.</li>
+          <li><em>Step 3:</em> all of step 2, plus the calendar result: a slot on Thursday at 4 pm. The model replies, offering Thursday.</li>
+          <li><em>Step 4:</em> Sam accepts. The window holds the above plus the acceptance. The model books the slot.</li>
+        </ul>
+        Reason: the window grows by one result per step, so cost per call rises. Once the slot is booked, the raw calendar result is not needed, and your team can drop it (section 6). The laser manual never entered the window, because no question required it.
+      </li>
+      <li>
+        <strong>Write the end-of-session note.</strong> The session ends and the window is discarded. Before that, the assistant saves only what a later session cannot rebuild from a tool. Reason: a note is plain text read back at the start, so short and labelled beats complete. Example file, <code>notes/sam.txt</code>:
+<pre><code>Student: Sam (ID 4471)
+Preference: afternoon slots
+Open item: laser safety training booked Thu 4 pm.
+  Status unverified; check the record before booking the laser.
+Last updated: session 1
+</code></pre>
+        Left out on purpose: the transcript, the calendar output, and the training status itself, since the record can be asked again.
+      </li>
+      <li>
+        <strong>Show session 2's start.</strong> The window begins empty. The program, not the model, reads <code>notes/sam.txt</code> first and puts it into the window with the instructions, tool descriptions and the new request. The model reads "open item: training Thursday", so its first action is the training-record check, not a booking. The record now shows the course completed, so it checks the calendar for Saturday afternoon, books, and stops. Reason: a note is a claim written last week, and the record is the current fact; the note tells the model what to verify. If the record still showed no training, the manual would be searched only if Sam asked a question about the machine.
+      </li>
+    </ol>
+  </div>
+
+  <h3>The output: a one-page memory design table</h3>
+  <p>This is what you would bring to a design review. Each row is one fact, where it lives and the reason.</p>
+
+  <table>
+    <thead>
+      <tr><th>Fact</th><th>Where it lives</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Today's request, student ID</td><td>Context</td><td>Needed in every call of this session.</td></tr>
+      <tr><td>Training status</td><td>Fetched from the record each session</td><td>The record is the authority and can change between visits.</td></tr>
+      <tr><td>Calendar check result</td><td>Context, then dropped</td><td>Useful for a few steps; keeping it only adds tokens.</td></tr>
+      <tr><td>80-page laser manual</td><td>Retrieval</td><td>Too long to hold; only a few passages answer a question.</td></tr>
+      <tr><td>Afternoon preference</td><td>Note</td><td>Cannot be rebuilt from a tool and is cheap to store.</td></tr>
+      <tr><td>Pending training slot</td><td>Note, marked unverified</td><td>Bridges the sessions and tells the model what to check.</td></tr>
+      <tr><td>Session 1 transcript</td><td>Not kept</td><td>Costly to resend and the notes hold what matters.</td></tr>
+    </tbody>
+  </table>
+
+  <p>Notice that no fact sits in two places. Duplicates drift apart, and that is how a stale note beats the live record. How the notes are written through tools, and how search is built, belong to later lessons.</p>
+</section>

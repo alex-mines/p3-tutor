@@ -1,0 +1,45 @@
+  <section id="worked">
+    <h2>Worked example: one visit, step by step <span class="section-time">1 min</span></h2>
+    <p>Each step is labeled by what happens to the information: kept in context, saved outside it, or dropped.</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Request: "Book me the laser cutter Friday; what is the focus setting for 3 mm acrylic?"</p>
+      <ol>
+        <li><strong>Load saved status.</strong>
+          <ul>
+            <li>Kept: instructions, tool descriptions, the request, and the note "laser cutter: certified".</li>
+            <li>Saved: the note stays in storage outside the context.</li>
+          </ul>
+        </li>
+        <li><strong>Check the calendar.</strong>
+          <ul>
+            <li>Kept: the call <code>check_calendar(laser cutter, Friday)</code> and its result, "14:00 free".</li>
+            <li>Dropped: nothing yet.</li>
+          </ul>
+        </li>
+        <li><strong>Retrieve one passage.</strong>
+          <ul>
+            <li>Kept: the result of <code>search_manuals</code>, one passage: [passage text].</li>
+            <li>Dropped: the rest of the manual, never loaded.</li>
+          </ul>
+        </li>
+        <li><strong>Answer and book.</strong>
+          <ul>
+            <li>Kept: the answer, taken from the passage, and the <code>book_slot</code> confirmation.</li>
+            <li>Dropped: the passage, once the answer is given.</li>
+          </ul>
+        </li>
+        <li><strong>Save the note.</strong>
+          <ul>
+            <li>Saved: "laser cutter: certified; booked Friday 14:00".</li>
+            <li>Dropped: the whole conversation, when the session ends.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <p>Result: the context stays small, and only one fact survives the visit.</p>
+    <ul>
+      <li>Only the updated note crosses to the next session.</li>
+      <li>The next visit starts again from step 1.</li>
+    </ul>
+  </section>

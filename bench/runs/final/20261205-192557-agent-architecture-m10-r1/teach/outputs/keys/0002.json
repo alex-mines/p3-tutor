@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each loop step is a separate call and the program sends the whole context again: instructions, tool descriptions, the conversation and all tool results so far. Option a shows the belief that the model remembers earlier steps by itself."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The context is wiped when a session ends, so a fact needed next visit must be saved outside it and loaded into the new context. Option a shows the belief that the window persists across sessions; option c, that the model learns from the chat."
+    },
+    {
+      "id": "q3",
+      "answer": "the manual is re-sent and counted as tokens on every one of the ten model calls, not once",
+      "accepted": [
+        "it is sent in every call so you pay for its tokens ten times",
+        "the manual's tokens are included in every model call of the loop",
+        "every step re-sends the whole context including the manual, so its tokens are paid for again each step",
+        "the extra tokens are repeated on each of the ten calls"
+      ],
+      "rationale": "Each step is a separate model call that carries the whole context, so the manual's tokens are counted again on every call. An answer that says only 'it is long' misses the repetition across steps."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Retrieval adds only the relevant passages, keeping the context small and focused. 2,000 pages is far beyond the roughly 500 pages Anthropic suggests can be included whole. Option b ignores size, cost and recall; option c ignores that the manuals are not in training."
+    },
+    {
+      "id": "q5",
+      "answer": "more tokens cost more on every step, and the model recalls information less accurately as the context fills (context rot)",
+      "accepted": [
+        "it costs more because every token is re-sent each step",
+        "the model recalls less accurately as the context grows",
+        "a crowded context makes the model less reliable at using what is in it",
+        "context rot",
+        "it raises the cost of every call and the relevant detail gets buried"
+      ],
+      "rationale": "Either reason is fully correct: the cost of re-sending a large context on every step, or context rot, where recall of information in the context degrades as tokens grow. Saying a larger window 'uses everything well' shows the misconception."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<section id="s6">
+  <h2>Between steps and between sessions <span class="section-time">4 min</span></h2>
+
+  <p>Start with an example. On Monday a student asks the assistant to book the laser cutter and mentions that they finished the laser-cutter training. On Thursday the same student returns and asks about material thickness.</p>
+
+  <ul>
+    <li>Monday, within the session:
+      <ul>
+        <li>The program keeps a message list and resends all of it on every call.</li>
+        <li>The assistant can therefore use the training remark in step 3 of Monday's conversation.</li>
+      </ul>
+    </li>
+    <li>Thursday, a new session:
+      <ul>
+        <li>The program starts with an empty message list.</li>
+        <li>Unless the program saved something on Monday, the assistant has no record that this student exists.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The same split in Python</h3>
+  <p>You already know this distinction from scripts. A variable lives only while the process runs; a file on disk survives it.</p>
+
+<pre><code>import json
+
+messages = [{"role": "user", "content": "I finished laser training."}]  # gone when the script exits
+
+with open("student_42.json", "w") as f:       # still there on Thursday
+    json.dump({"laser_cutter_trained": True}, f)</code></pre>
+
+  <ul>
+    <li>The message list is the memory <em>within</em> a session, as established in section 4: the program holds it and resends it (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</li>
+    <li>Memory <em>between</em> sessions is a file, database or similar store that your program writes and reads.
+      <ul>
+        <li>The memory tool documentation states it directly: "Memory lives entirely in your application" (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>).</li>
+        <li>Anthropic describes the same pattern as notes persisted outside the window and pulled back in later (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">effective context engineering</a>).</li>
+      </ul>
+    </li>
+    <li>Design consequence: for each fact, decide whether it dies with the session or must be saved. Section 7 covers what a saved note looks like.</li>
+  </ul>
+
+  <h3>Walking Thursday through, step by step</h3>
+  <ol>
+    <li>Without saving, the program builds the first call from instructions, tool descriptions and Thursday's question only. The training remark is absent, so the assistant must ask again.</li>
+    <li>With saving, the program reads <code>student_42.json</code> at session start and places that one line into the first call. The assistant then proceeds directly to the thickness answer.</li>
+    <li>After any change, such as a newly completed training, the program writes the file again. Otherwise the next session reads stale data.</li>
+  </ol>
+  <ul>
+    <li>Saved text costs tokens on every call that includes it, so save short facts, not whole transcripts.
+      <ul>
+        <li>One line of status costs a few tokens; Monday's full transcript might cost thousands.</li>
+        <li>This matters under your small model budget.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p>"The assistant learns from my chats, so it will know me next time."</p>
+    <ul>
+      <li>This is tempting because a good reply feels like understanding. Within one session the assistant does use earlier messages, but only because the program resends them.</li>
+      <li>The model's weights do not change during a conversation. A new session starts blank unless your program loads saved text into it.</li>
+    </ul>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Four facts come out of Monday's session. Thursday's assistant should skip the safety-training questions for this student. Which fact must the program save?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The last question is only useful inside the session that asked it. Thursday's request will bring its own question.">The last question the student asked</button></li>
+      <li><button type="button" data-correct="false" data-why="The booking itself belongs in the calendar tool's data. It is not something the assistant needs to remember from chat.">The time slot the student chose</button></li>
+      <li><button type="button" data-correct="true" data-why="Training status is a durable fact that changes the next session's behaviour, and nothing else stores it for the assistant.">The student's laser-cutter training status</button></li>
+      <li><button type="button" data-correct="false" data-why="The name only identifies the student. The program can obtain it again at the start of each session, so it need not come from saved chat.">The name the student gave today</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The training status must be saved. The last question lives in the message list and may be dropped, the booking lives in the calendar, and the name can be re-supplied at login.</p>
+    </details>
+  </div>
+</section>

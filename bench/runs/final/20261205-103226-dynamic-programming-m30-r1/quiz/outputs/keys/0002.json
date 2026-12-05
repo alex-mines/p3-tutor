@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "paths(i, j) = paths(i-1, j) + paths(i, j-1) needs the end room as the input. Only n or only i cannot name the room; carrying the full route makes every subproblem unique and defeats reuse."
+    },
+    {
+      "id": "q2",
+      "answer": 7,
+      "tolerance": 0,
+      "rationale": "The last step is 1, 2 or 3 stairs, so ways(n) = ways(n-1) + ways(n-2) + ways(n-3). Then ways(1) = 1, ways(2) = 2, ways(3) = 4, ways(4) = 7. An answer of 5 comes from the two-step Fibonacci recurrence."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Try every coin as the last coin, take the best, add 1 for that coin; zero cents needs zero coins. Option b is greedy and fails for 8 cents (4+4 beats 5+1+1+1), c sums instead of minimizing, d has the wrong base value."
+    },
+    {
+      "id": "q4",
+      "answer": "1 + LCS(i-1, j-1)",
+      "accepted": ["LCS(i-1, j-1) + 1", "1 + LCS(i-1,j-1)", "LCS(i-1,j-1) + 1", "1+LCS(i-1,j-1)", "LCS(i-1,j-1)+1", "LCS(i, j) = 1 + LCS(i-1, j-1)", "LCS(i,j) = 1 + LCS(i-1,j-1)"],
+      "rationale": "A matching last character extends the best common subsequence of both shortened prefixes by one. Answers like max(LCS(i-1, j), LCS(i, j-1)) are the mismatch case."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Either skip chore i (best(i-1)) or do it and skip chore i-1 (best(i-2) + v_i), then take the max. Option a ignores the no-consecutive rule, c adds v_i even when chore i is skipped, d gives best(1) = 0, which is wrong when v_1 > 0."
+    },
+    {
+      "id": "q6",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "Turning 5 characters into the empty string takes 5 deletions, so D(i, 0) = i. An answer of 0 copies the LCS base case instead of counting the required edits."
+    }
+  ]
+}

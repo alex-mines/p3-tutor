@@ -1,0 +1,57 @@
+<section id="s3">
+  <h2>Memory between steps and between sessions <span class="section-time">2 min</span></h2>
+  <p>A <dfn>session</dfn> is one visit: from the student's first message to the end of the conversation. Context is wiped when it ends, so anything to be remembered must be written outside it and loaded back in.</p>
+
+  <ul>
+    <li>Within a session, every turn accumulates in the context window (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).
+      <ul>
+        <li><dfn>Compaction</dfn> handles a full window: take the conversation, summarize it, and reinitiate a new window with the summary (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">effective context engineering</a>).</li>
+      </ul>
+    </li>
+    <li>Across sessions, the agent uses <dfn>structured note-taking</dfn>: it regularly writes notes persisted outside the context window, such as a to-do list or a <code>NOTES.md</code> file (same source).
+      <ul>
+        <li>The notes are loaded back into the next session's context.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr><th></th><th>Within a session</th><th>Across sessions</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Lives in</td><td>The context window</td><td>A file or database</td></tr>
+      <tr><td>When full or finished</td><td>Summarized, or lost at the end</td><td>Stays until overwritten</td></tr>
+      <tr><td>Makerspace example</td><td>The chat so far</td><td>Saved record: "laser cutter: certified; 3D printer: not trained"</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>Rule: save facts, not whole conversations.
+      <ul>
+        <li>A short record costs few tokens to reload, and it stays accurate.</li>
+      </ul>
+    </li>
+    <li>Sort each item three ways: keep (needed this session), save (needed next visit), drop (needed by neither).
+      <ul>
+        <li>Example: a student says they study mechanical engineering and asks about the drill press. The major is saved, the drill press question is kept for this visit, and the greeting is dropped.</li>
+        <li>On the next visit, the assistant loads the record first, so the student never repeats it.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A student writes: "Call me Sam, and send booking confirmations after 10 pm only." What should the assistant do with it?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Keeping it only in context loses it when the session ends, so Sam must repeat it next visit.">Keep it in context only, and let it vanish</button></li>
+      <li><button type="button" data-correct="true" data-why="A name and a preference are short facts that matter on the next visit, so they belong in the saved record.">Save both facts to the student's record</button></li>
+      <li><button type="button" data-correct="false" data-why="Saving the whole chat is costly to reload and buries the two facts that matter.">Save the entire chat so nothing is lost</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Save both facts to the student's record. They are short and needed next visit; the rest of the chat can be dropped.</p>
+    </details>
+  </div>
+</section>
