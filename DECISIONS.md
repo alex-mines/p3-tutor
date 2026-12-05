@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I plan to remove the lesson-quality-reviewer because the length issue it was targeting improved most from changes in c3 split not from this change. In c2, the reviewer raised the ratio 0.585 to 0.771, but it fell back to 0.67 by the full run, and in c3, the planner's word budgets and the section writers' script counts took it from 0.634 all the way up to 1.077 by the end. I hypothesize that the length ratio will remain in the 0.9-1.1 range even after removing the lesson quality reviewer, that the labels will match the plan better, and other performance will remain constant and that it will use a few hundred thousand fewer tokens, within run-to-run noise.
 
 ---
 
