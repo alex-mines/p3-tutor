@@ -1,0 +1,402 @@
+{
+  "session": "20261206-030504-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-06T03:05:04Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261119-200606-agent-architecture-m30-r1",
+        "20261204-231009-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261119-201133-agent-architecture-m30-r2",
+        "20261205-034015-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "I like the conciseness and the bolded section in the bullets helps the learner with where to go next without wasting time.",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:07:05Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:07:59Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "More hierarchical",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:11Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:20Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:26Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:31Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:36Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:41Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:08:55Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-06T03:09:13Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:09:20Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-06T03:09:25Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-06T03:09:32Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 12
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.000488,
+    "could_tell": {
+      "yes": 11,
+      "pairs": 12,
+      "share": 0.9167
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "tutor-p01",
+          "reason": "I like the conciseness and the bolded section in the bullets helps the learner with where to go next without wasting time."
+        },
+        {
+          "pair_id": "003",
+          "item": "tutor-p03",
+          "reason": "More hierarchical"
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 10,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.3333
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          1.0,
+          0.5
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          91041,
+          58675,
+          102403,
+          229387,
+          102173,
+          140675,
+          60167,
+          58826,
+          140993,
+          197048,
+          102667,
+          143995
+        ],
+        "output": [
+          1109,
+          870,
+          1619,
+          3284,
+          1649,
+          2277,
+          1030,
+          1025,
+          2015,
+          3257,
+          1931,
+          2588
+        ],
+        "minutes": [
+          0.18,
+          0.14,
+          0.24,
+          0.39,
+          0.25,
+          0.34,
+          0.17,
+          0.23,
+          0.33,
+          0.46,
+          0.29,
+          0.39
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.089452,
+          0.078144,
+          0.11564,
+          0.153261,
+          0.114978,
+          0.128532,
+          0.085177,
+          0.079717,
+          0.127152,
+          0.147882,
+          0.118471,
+          0.13853
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          61226,
+          61158,
+          177803,
+          177598,
+          61244,
+          136167,
+          61336,
+          61059,
+          177211,
+          177239,
+          61670,
+          61418
+        ],
+        "output": [
+          1156,
+          1070,
+          2044,
+          2027,
+          1279,
+          1568,
+          1235,
+          1004,
+          1748,
+          1858,
+          1651,
+          1547
+        ],
+        "minutes": [
+          0.17,
+          0.17,
+          0.28,
+          0.28,
+          0.19,
+          0.22,
+          0.18,
+          0.16,
+          0.27,
+          0.28,
+          0.23,
+          0.24
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.101269,
+          0.100426,
+          0.136982,
+          0.136415,
+          0.102118,
+          0.119456,
+          0.102183,
+          0.099572,
+          0.132401,
+          0.133641,
+          0.106022,
+          0.104624
+        ]
+      }
+    }
+  }
+}
