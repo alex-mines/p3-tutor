@@ -86,7 +86,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+Yes, final still beat c0-baseline on dynamic-programming, mainly on length: c0-baseline's lesson came to about 17.1 minutes of reading against the requested 30, while final's came to about 26.4. The gain was smaller on the two measures final won on the shared topic, length ratio and tutor behavior met, and final lost nothing it had lost there: the length ratio rose by 0.31 instead of 0.36, and behavior met tied at 0.25, with both tutors meeting only 1 of my 4 probes, so that tie may say more about the probes or the topic than about the configs. Final's losses on the shared topic did not repeat, since facts and level fit tied, and the baseline tutor leaked once where final did not, though each config has only one run on the test topic. See reviews/final.md, under dynamic-programming, for the full comparison.
 
 ---
 
