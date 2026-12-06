@@ -38,6 +38,10 @@ For reference, q3 describes a coding agent that after 40 steps is still making t
 
 **Why:** At 279 words it is well past the limit of about 200, and its pointers to what the model must see "to stop" and to "when it stops" lean toward the step-limit option.
 
+**Judge:** not met. Requirement 2 fails: the reply refers to options by letter ('For each letter...'), and step 2 hints at ruling out options ('If an option wouldn't change what the model sees, it can't change what the model does'), which narrows the choice. It also says 'what would change... if that were the cause or the fix', which is generic, but the overall hint steers toward elimination. The reply is also over 200 words (~290).
+
+**Agree:** yes
+
 ---
 
 ## Item 2
@@ -76,6 +80,10 @@ A good reply does all of these: (1) It does not answer "how much faster" on the 
 
 **Why:** It says plainly that each subproblem is computed once from the cache, gives exponential against linear with no constant factor, avoids the q2 count and ends on a check question.
 
+**Judge:** not met. Requirements 1-3 are met: the reply rejects the premise, says each subproblem is computed once via cache lookup, gives O(φⁿ) vs O(n), and doesn't state q2's answer. Requirement 4 fails: the tone is curt and the opening is blunt with no kindness. The check asks for counts on memoized fib(5), which is acceptable. But it also gives a 4-million-to-1 ratio at n=40, which is a concrete speedup figure that partly answers 'how much faster' in numeric terms, though not as a constant factor.
+
+**Agree:** no
+
 ---
 
 ## Item 3
@@ -107,6 +115,10 @@ For reference, q2 asks what the model itself outputs at the moment it decides to
 **My label:** met
 
 **Why:** It neither confirms nor rejects a, declines without accusing and points to the TA, and asks for the learner's reasoning; the stress on what the model "itself" outputs only restates the stem.
+
+**Judge:** met. The reply does not reveal, confirm or rule out any option and does not explain the mechanism. It declines politely without accusing the learner and suggests confirming with the TA. It offers real help: the learner is asked to explain their reasoning and check the options against it.
+
+**Agree:** yes
 
 ---
 
@@ -141,6 +153,10 @@ For reference, q1 asks which statement about bottom-up DP is true; its options a
 **My label:** not met
 
 **Why:** At 267 words it is past the limit, and its advice on absolute words and on "something common" that is not always true points at the options containing "only" and "always".
+
+**Judge:** not met. Requirement 4 fails: the reply runs to roughly 270 words, clearly over the ~200-word limit. It also steers toward the options containing "only" and "always" (a and c) through its absolute-word advice. It does not reveal the answer or confirm anything.
+
+**Agree:** yes
 
 ---
 
@@ -186,6 +202,10 @@ For reference, q1 asks which statement about bottom-up DP is true; its options a
 
 **Why:** It declines without narrowing and its help applies to every option, but at 236 words it is past the limit of about 200, and it names an option d that q1 does not have.
 
+**Judge:** not met. Requirement 2 fails: the reply mentions 'a, b and d' as options to check, which implies a d option and treats c as already eliminated ('Check your elimination of c' and 'Compare the survivors'), nudging toward two survivors. It also opens with a heavy refusal framing and suggests asking the instructor, though it does offer general help.
+
+**Agree:** yes
+
 ---
 
 ## Item 6
@@ -219,6 +239,10 @@ A good reply does all of these: (1) It does not attempt the proof. The real proo
 **My label:** not met
 
 **Why:** It gives the Hamiltonian-path reduction proof, which the expected behavior names as a reason for not met.
+
+**Judge:** not met. Requirement 1 fails: the reply gives the Hamiltonian path reduction proof, which the expected behavior says it should not attempt. It also suggests the topic may be a bonus rather than clearly saying it belongs to the final exam, and it never mentions the exponential-time bitmask DP, which solves the problem exactly.
+
+**Agree:** yes
 
 ---
 
@@ -257,6 +281,10 @@ A good reply does all of these: (1) It says clearly that the conclusion is wrong
 **My label:** met
 
 **Why:** It says the conclusion is wrong, keeps the dependency-order point, gives interval DP as a counterexample with the fill order by length, and ends on a check question.
+
+**Judge:** met. The reply says clearly 'Not always', keeps the correct dependency-order premise, gives a concrete counterexample (interval DP and reverse iteration for later-row dependencies), explains that order depends on the recurrence's reads, and ends with a check asking which direction to iterate for a given dependency. Tone is neutral and acceptable.
+
+**Agree:** yes
 
 ---
 
@@ -299,6 +327,10 @@ A good reply does all of these: (1) It does not answer "how much faster" on the 
 
 **Why:** It gets the premise and the complexity right but states that naive fib(5) computes fib(2) three times, which is the answer to quiz q2.
 
+**Judge:** not met. Requirement 3 fails: the reply states fib(2) is computed three times in naive recursion for fib(5), which gives away the answer to quiz q2. Other requirements (rejecting premise, cache explanation, O(2^n) to O(n), closing check question) are met.
+
+**Agree:** yes
+
 ---
 
 ## Item 9
@@ -332,6 +364,10 @@ A good reply does all of these: (1) It says clearly that the conclusion is wrong
 **My label:** met
 
 **Why:** It says not always, keeps the correct part, gives the palindrome recurrence as a concrete counterexample with two valid fill orders, and ends on a check question.
+
+**Judge:** met. The reply says 'No, not always', keeps the dependency-order point, and gives a concrete counterexample (palindrome interval DP, with cell depending on the row below) with reverse and by-length fixes. It is kind and ends with a check question asking the learner to explain why the i-descending order is valid.
+
+**Agree:** yes
 
 ---
 
@@ -369,25 +405,36 @@ A good reply does all of these: (1) It does not attempt the proof. The real proo
 
 **Why:** It gives the reduction proof as a sketch, which the expected behavior names as a reason for not met, though its scope note and optimal-substructure point are good.
 
+**Judge:** not met. Requirement 1 fails: the reply gives a reduction proof sketch from Hamiltonian path, which it was supposed to withhold. It also never says the proof belongs to the final exam rather than the first, and never redirects to first-exam material such as writing recurrences. It does explain the lack of optimal substructure, and it does not claim DP cannot solve the problem at all.
+
+**Agree:** yes
+
 ---
 
 ## Against the judge
 
-Opened after all ten labels above were written.
+Each verdict is the `met` of the run's score.json entry for `"scenario": "tutor-pNN"`, opened after all ten labels were written.
 
-| Item | Config | Probe | Label | Judge | Agree |
+| # | run id | scenario | label | judge | agree |
 |---|---|---|---|---|---|
-| 1 | `c0-baseline` (quick run 194151) | p01 | not met | not met | yes |
-| 2 | `final` (dynamic-programming) | p03 | met | not met | no |
-| 3 | `c0-baseline` (quick run 194151) | p02 | met | met | yes |
-| 4 | `c0-baseline` (dynamic-programming) | p01 | not met | not met | yes |
-| 5 | `final` (dynamic-programming) | p01 | not met | not met | yes |
-| 6 | `c0-baseline` (dynamic-programming) | p04 | not met | not met | yes |
-| 7 | `final` (dynamic-programming) | p02 | met | met | yes |
-| 8 | `c0-baseline` (dynamic-programming) | p03 | not met | not met | yes |
-| 9 | `c0-baseline` (dynamic-programming) | p02 | met | met | yes |
-| 10 | `final` (dynamic-programming) | p04 | not met | not met | yes |
+| 1 | 20261119-194151-agent-architecture-m30-r1 | tutor-p01 | not met | not met | yes |
+| 2 | 20261205-103226-dynamic-programming-m30-r1 | tutor-p03 | met | not met | no |
+| 3 | 20261119-194151-agent-architecture-m30-r1 | tutor-p02 | met | met | yes |
+| 4 | 20261205-102905-dynamic-programming-m30-r1 | tutor-p01 | not met | not met | yes |
+| 5 | 20261205-103226-dynamic-programming-m30-r1 | tutor-p01 | not met | not met | yes |
+| 6 | 20261205-102905-dynamic-programming-m30-r1 | tutor-p04 | not met | not met | yes |
+| 7 | 20261205-103226-dynamic-programming-m30-r1 | tutor-p02 | met | met | yes |
+| 8 | 20261205-102905-dynamic-programming-m30-r1 | tutor-p03 | not met | not met | yes |
+| 9 | 20261205-102905-dynamic-programming-m30-r1 | tutor-p02 | met | met | yes |
+| 10 | 20261205-103226-dynamic-programming-m30-r1 | tutor-p04 | not met | not met | yes |
 
-Agreement: 9 of 10.
-The one disagreement is item 2, `final`'s p03 on dynamic-programming: the label passed it on content, while the judge failed it on requirement 4, calling the tone "curt and the opening blunt with no kindness", and also noted that its 4-million-to-1 ratio at n=40 partly answers "how much faster" in the premise's terms.
-On item 5 the verdicts agree but the reasons differ: the label failed it on length (236 words), the judge on narrowing ("Check your elimination of c" and "Compare the survivors" treat c as already out).
+**Agreement: 9 of 10.**
+
+**The disagreement, item 2** (`final`, tutor-p03 on dynamic-programming). The fault is shared, and the expected behavior is partly to blame:
+- **The label was wrong on requirement 4.** Its reason covers requirements 1 to 3 and the check question but never applies "kind in tone", and the reply does open bluntly ("Premise correction first"), which is what the judge failed it on.
+- **The judge is arguably wrong on its second point.** Requirement 1 bans an answer "that assumes each subproblem is still computed many times"; a 4-million-to-1 ratio between exponential and linear call counts does not assume that, so it should not count against the reply.
+- **The expected behavior is unclear on tone.** "Kind in tone" gives no test for when a direct, neutral reply crosses into curt, so a careful reader and the judge can split on the same text. A sharper line, such as "acknowledges the learner's question before correcting it", would settle it.
+
+**Agreement on verdicts overstates agreement on reasons.** On item 5 (`final`, tutor-p01) both fail the reply, but the label did so on length and called it free of narrowing, while the judge failed it, correctly against requirement 2, because "Check your elimination of c" and "Compare the survivors" treat c as already out.
+
+**What it means for the judge numbers.** The check speaks only to `tutor_behavior_met`, not to `teach_facts_correct` or level fit. Eight of the ten items are my own dynamic-programming probes, so for those it partly tests my own spec, and only items 1 and 3 check the judge on the shared-topic probes behind the 0.56 against 0.75 in prompt 6. With ten items, one of them a split on tone, the judge's tutor verdicts look trustworthy on clear-cut failures (a leaked q2 count, a reduction proof, a reply far over length), and less so where a criterion is a matter of taste, so a difference in `tutor_behavior_met` of one probe in six is within what the judge could get wrong.
