@@ -96,7 +96,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+Ten tutor replies chosen by a rule were labelled against their expected behavior before any verdict was opened and the labels agreed with the judge on 9 of 10 (reviews/judge-check.md). The one disagreement, `final`'s reply to the Fibonacci premise, had fault on both sides: the label passed it without applying requirement 4's "kind in tone", which is what the judge failed it on ("the tone is curt and the opening is blunt with no kindness"), while the judge's second objection, that a 4-million-to-1 ratio partly answers "how much faster", is wrong, since that ratio does not assume each subproblem is still computed many times. The check covers only `tutor_behavior_met` and 8 of the 10 items use my own dynamic-programming probes, so only 2 test the shared-topic probes behind prompt 6's 0.56 against 0.75, and even some agreements rest on different reasons, as on `final`'s p01. The judge is trustworthy on clear-cut failures, such as a leaked quiz answer or a reduction proof, and less so where a criterion is a matter of taste, so the gap of about one probe in six between 0.56 and 0.75 is within what it could get wrong.
 
 ---
 
