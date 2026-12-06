@@ -232,9 +232,10 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### dynamic-programming
 
-TODO
+The final config made a better lesson on dynamic-programming than the baseline. It improved the length ratio from 0.568 to 0.880 while tying on facts, misconceptions, level fit and dead links. Final is significantly more expensive, with teach going from 0.89M to 6.05M tokens, but it is worth the cost to come much closer to the requested 30 minutes (26.4 against 17.1). The run ids are c0-baseline/20261205-102905-dynamic-programming-m30-r1 and final/20261205-103226-dynamic-programming-m30-r1. When compared with agent-architecture, final won on length both times, by a smaller margin here, and level fit tied here where it lost a point there. The new failure was minor with a relabel that put 435 words under a 2-minute label.
+Quiz tied for both with key agreement / ambiguous / wrong key being 1.00 / 0 / 0 for both. Grade was also a tie with verdict agreement / misconception hit / false wrong being 1.00 / 1.00 / 0 for both. The final tutor won over the baseline tutor as it went from 1 leaks in the baseline to no leaks in the final. Additionally the tutor tied on expected behavior met with 0.25.
 
 ### TODO: your second test topic's id
 
