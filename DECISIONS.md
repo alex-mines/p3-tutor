@@ -66,6 +66,8 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I plan to remove the lesson-quality-reviewer because the length issue it was targeting improved most from changes in c3 split not from this change. In c2, the reviewer raised the ratio 0.585 to 0.771, but it fell back to 0.67 by the full run, and in c3, the planner's word budgets and the section writers' script counts took it from 0.634 all the way up to 1.077 by the end. I hypothesize that the length ratio will remain in the 0.9-1.1 range even after removing the lesson quality reviewer, that the labels will match the plan better, and other performance will remain constant and that it will use a few hundred thousand fewer tokens, within run-to-run noise.
 
+The one teach run without the reviewer held its length and kept its facts, at a length ratio of 1.084 against final's 0.99 (0.96 to 1.02) and facts of 1.00 against 0.92, and it cost a little less: 5.79M teach tokens against 6.18M (5.99M to 6.36M), 7.98 minutes against 9.5, and 14 subagents against 17. That matches my prediction on length and tokens, but not on the labels: they summed to 30 minutes, yet three of the nine sections carry different minutes from the plan, whose own labels added up to 33. One run lets me claim that final does not need the lesson-quality reviewer to reach its length, since the planner and section writers did that on their own here. It does not let me claim the saving is real, since the ablation's tokens fall just below final's range from two runs, or that quality held, since the run was teach-only, so the quiz, grade and tutor jobs went unmeasured, and it was never compared blind.
+
 ---
 
 ## 6. Your blind picks against your open reviews
