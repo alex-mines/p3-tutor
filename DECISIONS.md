@@ -55,7 +55,7 @@ The lesson did not get better by my own ratings, which stayed at 5, 4, 4 and 4, 
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+`final` kept all 14 components I built and dropped none, because my rule was to keep a component if its with-and-without round showed it fixed what I added it for, or if something else needed it, as the guard that blocks `keys/` needs the grader and the 598E five-skill requirement needs learning-record. The change that did not pay off was the lesson-quality reviewer in c2-review: I expected one revision pass to bring the lesson within 15% of the requested length, and it did raise the length ratio from 0.585 to 0.77, but its word estimates ran 20 to 40 percent high, and the ratio fell back to 0.634 by Round 5. I moved the fix out of the reviewer: in c3-split the planner set word budgets, the section writers writing against them took the ratio from 0.634 to 0.869, the biggest single move, and a script that counts visible words the way the bench does took it to 0.927, with the c3-split full run reaching 1.077. The reviewer passed my rule on its own round, but I kept it mainly because it was frozen into `final` before the ablation, and that ablation, in prompt 5, reached its length without it, so it is the component I would cut first.
 
 ---
 
