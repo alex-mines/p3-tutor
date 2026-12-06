@@ -76,7 +76,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+Blind, final won every non-tie pick: teach 2 to 0, quiz 1 to 0 with 1 tie, grade 24 to 0 and tutor 12 to 0. The picks agreed with my open review on teach, where my review found the length on target and a blind reason said "the length estimate seems more accurate", and on the quiz, where a 1 to 0 tally with one tie matched ratings that were mostly 4s and the same weaknesses as before. On grade they agreed with my review, which credited the feedback's rating-first bullets, but went further than the bench, which scored grading the same for both configs, and since I could tell which config made which in 38 of the 40 pairs and my reasons name format, as in "the numeric rating tells me how far off it is and the bullet points are useful for being easy to read", the grade tally shows presentation, not better grading. The tutor tally overstates a smaller real gain: the bench has expected behavior met at 0.56 for c0-baseline against 0.75 for final, with no leaks in either, and my review noted that final met all six probes on one run but only 3 of 6 on the other.
 
 ---
 
