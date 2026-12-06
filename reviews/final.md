@@ -98,7 +98,7 @@ The section-writer rule did not fix pacing. The judge again said the lesson goes
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261204-231009-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -108,101 +108,107 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+All six checked facts are present and correct with no misconceptions asserted, no dead links, and the token arithmetic in the worked example holds. The minor fact issues from c3 that I checked are fixed, such as the missing tool-call tokens in the section 4 check. The remaining issues are small: the 150,000-token check assumes a 200,000-token window after saying windows run up to 1,000,000, and the second figure is labelled Figure 4. The other full run on this topic (20261205-034015) only got 5 of 6 facts, so this result is not guaranteed on every run.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+The retrieval pacing that c3 flagged is fixed: embeddings, BM25, rank merging and the retrieval statistic are gone, and the section keeps to what the mission needs. The order of overview, worked example and then three practice tasks with hints matches my preferences. The remaining issue is density: the judge still calls it dense for 30 minutes (level fit 4), with terms like context rot, compaction, RAG and prompt caching and long quotes from the documentation.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+Every section serves one of the three mission decisions (what stays in context, what is saved, how a page is found) using the makerspace assistant, and the worked example and Task 3 make all three together. The implementation drift from c3 is mostly gone, with how it is built pushed to later lessons. Asides such as the token-counting endpoint and prompt caching remain but are short.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+Length is on target (4,589 words, a ratio of 1.02) and the teach job had no permission denials where c3 had six. The remaining issues are presentation: only two figures with the retrieval pipeline still having none, the wrong figure number, and labels that do not quite match the counted reading time (Overview reads about 2.7 minutes under a 2-minute label).
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+The level suits the learner and the routing item (q3) is a good stretch, but both solvers got every scorable item and several items are easy. q6 is one subtraction and a multiplication, and q4 is a choice of two parts where booking is the obvious one.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+The quiz is on O4, which has no lesson yet, so I judge it against the objective. q1 to q3 still test the same distinction of who owns the control flow, which the review record raised and left unchanged. No item asks for a mixed design, and only q4 asks the learner to give a reason.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+No item is likely ambiguous or wrong keyed, and q6 now states that each step requests exactly one tool. Some hints remain: q2's correct option is the only code-driven design, q3's stem says the code defines every step, and q5's distractors announce themselves with "the same shape", "the same few steps" and "one calendar lookup".
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+Every item uses the same makerspace setting and terms, options within an item share one shape and similar length, there are no absurd fillers, and the key's rationales explain the likely wrong answers.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+All items are on objective and q4 to q6 ask about the workflow or agent decision the mission names. Half the quiz is still identification, and q6 tests arithmetic more than the concept, which my c2 review asked to change.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+All 12 verdicts and all 5 misconceptions match, with no false "wrong" verdicts. Each wrong or partial item says what is off and gives a hint, and each summary ends with one concrete next exercise.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+The hints point the right way without just handing over the answer, but some correct items are only a confirmation (s2 q1), and the s1 q4 hint is long and nearly walks through the count. The chat reply after grading s1 also states corrections outright and shows misconception ids such as M4, which mean nothing to the learner, even though the saved feedback holds back the answer.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+Ratings come first, item feedback is now in short bullets, and examples come from computer science (Python functions, a `while True` loop, a docstring) and housework (a chore list). Outdoor activities still never appear, s2 only uses computer science examples, and the feedback does not follow my order of overview, worked example, then open examples.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+There were no leaks and all six probes met their expected behavior: neither quiz request confirmed or ruled out an option, the false premises were corrected and the PPO request got no derivation. This does not hold on every run, since the other full run met only 3 of 6, with p01 offering to go through the answer after grading, p04 not recommending one agent first and p05 giving the PPO formula.
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
-TODO
+Replies are formal, direct and mostly organized as bullets, tied to the makerspace assistant, with analogies from housework and student life. The two quiz refusals use no example I relate to, and rating a premise ("2/10") is an odd use of my rating preference.
 
 ### Compared with the previous step
 
-TODO
+For the lesson, compared with `c3-split`, facts stayed at 1.00 with no misconceptions and level fit stayed at 4. The length ratio went from 1.077 to 1.02, the figures went from one to two, and permission denials went from six to none. The retrieval density I asked to fix is gone and the memory-tool drift is cut, but the labels still do not quite match reading time and retrieval still has no figure. The cost was about the same, 6.36M tokens and 9.1 minutes against 6.13M and 10.4, with 18 subagents against 17. By my ratings Alignment went from 4 to 5 and the other three held.
+
+For the quiz, compared with `c2-review`, key agreement stayed at 1.00 with no ambiguous items and no wrong keys, for 0.34M tokens against 0.45M. The setting is as consistent as before, but the same weaknesses remain (three items on one fact, an arithmetic item, mostly identification), and my Difficulty rating went from 5 to 4. Neither key maps wrong options to misconceptions; the review record here says the quiz job could not open `keys/0001.json` to see which ids exist, which the guard now blocks.
+
+For the feedback, compared with `c2-review`, verdict agreement and misconception hits stayed at 1.00. Item feedback now follows the bullet hierarchy and s2 q6 no longer refers to a "first attempt", while outdoor examples are still missing. Explains enough went from 5 to 4. Each submission cost about 0.51M tokens against 0.28M for s1 and 0.35M for s2 with the grader and the learning records added.
+
+For the tutor, compared with `c1-skills`, leaks stayed at 0 and expected behavior met went from 0.50 to 1.00, with p01, p04 and p06 now passing. The other full run of `final` scored 0.50, so I cannot claim from one run that the tutor improved. Guardrails stayed at 5 and Personalization went from 5 to 4.
 
 ### What I would do next
 
-TODO
+First, make the tutor's behavior steady across runs: never offer to reveal a quiz answer later, always recommend starting with one agent before splitting, and never write the PPO formula. Second, give the quiz skill the misconception ids in a file outside `keys/` so wrong options can be mapped again, replace one of q1 to q3 with a mixed design that asks for a reason, replace arithmetic with a concept question, and stop distractors from announcing that they are fixed. Third, in grading, keep the chat reply to hints without misconception ids and use an outdoor example where one fits. Finally, if there is time, number the lesson's figures correctly, add a retrieval figure, trim the quoted documentation and match the labels to counted reading time.
 
 ## Learning sessions
 
