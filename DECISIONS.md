@@ -104,4 +104,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+As a 598E student, I ran the length study and pre-registered that the single-agent c1-skills would fall further short of the requested length than final's split pipeline as lessons grew from 10 to 60 minutes, measured by teach_length_ratio. It did: c1-skills' length ratio dropped 0.255 more than final's, past my pre-registered Δ of 0.23, and the two configs' runs at 60 minutes did not overlap, so my `PREREG.md` rule points to "supported". c1-skills delivered about half of a 60-minute lesson while final held close to the full length, though with two runs per cell and a margin over Δ of only 0.025 this is support on these runs, not a general claim. See `PREREG.md`, section 5, for the cell-by-cell results, the cost per minute and the blind picks.
