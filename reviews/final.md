@@ -214,11 +214,11 @@ First, make the tutor's behavior steady across runs: never offer to reveal a qui
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/8/26
 
-**Topic:** TODO
+**Topic:** dynamic-programming edit distance traceback
 
-TODO
+I requested a 10 minute lesson on traceback for the edit distance problem with the explanation that I had an upcoming programming assignment where I would be required to implement it and I wanted to make sure I fully understood the concept. The lesson provided by the tutor did a good job meeting the requested length of 10 minutes and covered the topic well. I then took the quiz it designed alongside the lesson which did good reviewing the topics of the lesson and the tutor did well explaining the question I got wrong so I could correct my mistake. I wouldn't change anything about it.
 
 ### Session 2
 
