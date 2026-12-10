@@ -1,0 +1,38 @@
+  <section id="s1">
+    <h2>A cell's value names the move that produced it <span class="section-time">2 min</span></h2>
+    <p>Traceback starts at the bottom-right cell and repeatedly steps to a neighbor whose value, plus the cost of one move, equals the current cell's value. Convention: source X runs down the rows, target Y across the columns, and <code>D[i][j]</code> is the distance between the first i characters of X and the first j of Y (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, SLP3 ch. 2</a>).</p>
+    <ul>
+      <li>Check three neighbors, with unit costs and match cost 0.
+        <ul>
+          <li>Up, <code>D[i-1][j]</code>, explains the cell if it plus 1 equals the cell. The move is delete X[i].</li>
+          <li>Left, <code>D[i][j-1]</code>, explains the cell if it plus 1 equals the cell. The move is insert Y[j].</li>
+          <li>Diagonal, <code>D[i-1][j-1]</code>, explains the cell if it plus 0 (characters equal) or plus 1 (characters differ) equals the cell. The move is match or substitute.</li>
+        </ul>
+      </li>
+      <li>A neighbor that explains the cell is a backpointer: the cell you came from when you filled it in.</li>
+    </ul>
+    <div class="box worked">
+      <span class="label">Example: the last cell of horse to ros</span>
+      <p>The final cell is <code>D[e][s]</code> = 3, comparing <code>e</code> with <code>s</code>, which differ.</p>
+      <ul>
+        <li>Up is <code>D[s][s]</code> = 2, and 2 + 1 = 3. It explains the cell, so the last operation is delete <code>e</code>.</li>
+        <li>Left is <code>D[e][o]</code> = 4, and 4 + 1 = 5. It does not explain the cell.</li>
+        <li>Diagonal is <code>D[s][o]</code> = 3, and 3 + 1 = 4. It does not explain the cell.</li>
+      </ul>
+    </div>
+    <p>Only one neighbor passes here. Cells where several pass are covered later in the lesson.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the same table, cell <code>D[s][s]</code> = 2 compares <code>s</code> with <code>s</code>. Its up neighbor <code>D[r][s]</code> is 2, its left neighbor <code>D[s][o]</code> is 3, and its diagonal <code>D[r][o]</code> is 2. Which move produced it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Up is 2, and 2 + 1 = 3, not 2. Up does not explain this cell.">Delete the source s</button></li>
+        <li><button type="button" data-correct="true" data-why="Diagonal is 2, the characters are equal so the cost is 0, and 2 + 0 = 2.">Match s with s</button></li>
+        <li><button type="button" data-correct="false" data-why="Left is 3, and 3 + 1 = 4, not 2. Left does not explain this cell.">Insert the target s</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Match. Only the diagonal explains the cell: 2 + 0 = 2. Up gives 3 and left gives 4, so neither equals 2.</p>
+      </details>
+    </div>
+  </section>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: edit-distance traceback</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6;
+            --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; font-size: 17px; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 1rem; } h2 { font-size: 1.15rem; margin: 1.5rem 0 0.4rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; } pre { padding: 0.8rem; overflow-x: auto; } pre code { padding: 0; background: none; }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --muted: #444; --accent: #000; --code-bg: #f2f2f2; } body { font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Edit-distance traceback</h1>
+  <p>From <a href="../lessons/0001-edit-distance-traceback.html">lesson 0001</a>. Source X down the rows, target Y across; unit costs (insert, delete, substitute 1; match 0).</p>
+
+  <h2>Move rule at cell D[i][j]</h2>
+  <table>
+    <thead><tr><th>Neighbor</th><th>Explains the cell when</th><th>Move</th><th>Alignment column</th></tr></thead>
+    <tbody>
+      <tr><td>Diagonal D[i-1][j-1]</td><td>+0 if X[i]=Y[j], +1 otherwise, equals D[i][j]</td><td>M or S</td><td>X[i] over Y[j]</td></tr>
+      <tr><td>Up D[i-1][j]</td><td>+1 equals D[i][j]</td><td>D (delete X[i])</td><td>X[i] over -</td></tr>
+      <tr><td>Left D[i][j-1]</td><td>+1 equals D[i][j]</td><td>I (insert Y[j])</td><td>- over Y[j]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Procedure</h2>
+  <ol>
+    <li>Start at D[n][m]; stop at D[0][0] (on row 0 only left moves remain, on column 0 only up moves).</li>
+    <li>At each cell, step to a neighbor that explains it; with ties, apply a fixed tie-break order.</li>
+    <li>Reverse the collected moves: that is the forward edit script.</li>
+    <li>Check: number of S + I + D moves equals D[n][m].</li>
+  </ol>
+
+  <h2>Re-deriving traceback (Python)</h2>
+<pre><code>i, j, ops = len(a), len(b), []
+while i &gt; 0 or j &gt; 0:
+    if i &gt; 0 and j &gt; 0 and D[i][j] == D[i-1][j-1] + (a[i-1] != b[j-1]):
+        ops.append("M" if a[i-1] == b[j-1] else "S"); i -= 1; j -= 1
+    elif i &gt; 0 and D[i][j] == D[i-1][j] + 1:
+        ops.append("D"); i -= 1
+    else:
+        ops.append("I"); j -= 1
+ops.reverse()</code></pre>
+
+  <h2>Traps and costs</h2>
+  <ul>
+    <li>Test neighbor + move cost, not smallest neighbor value.</li>
+    <li>Ties mean several optimal alignments, all of cost D[n][m].</li>
+    <li>Fill O(nm) time and space; traceback O(n+m) steps; keep the full table or backpointers.</li>
+  </ul>
+  <p>Source: Jurafsky &amp; Martin, <a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">SLP3 ch. 2, sec. 2.8</a>; <a href="https://stanford.edu/class/cs124/lec/med25.pdf">Stanford CS124 slides</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="box mission">
+      <span class="label">Why this matters</span>
+      <p>The distance says how far apart two strings are, not which edits to make. Renaming <code>notes_final</code> to <code>notes_v2</code> is the case: a diff tool must show the edits themselves. The <a href="https://stanford.edu/class/cs124/lec/med25.pdf">CS124 slides</a> say we often need to align each character of the two strings. Reading that alignment off the filled table, as an edit script, is the traceback, and it is today's skill. </p>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Source <code>X</code> (length n) runs down the rows, target <code>Y</code> (length m) across the columns. Which cell holds the distance, and what do the three neighbors of <code>D[i][j]</code> stand for?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The distance is <code>D[n][m]</code>, the bottom-right cell (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, section 2.8</a>).</li>
+          <li>Above, <code>D[i-1][j]</code> plus 1: delete <code>X[i]</code>. Left, <code>D[i][j-1]</code> plus 1: insert <code>Y[j]</code>. Diagonal, <code>D[i-1][j-1]</code> plus 0 or 1: match or substitute.</li>
+          <li>Traceback asks which neighbor produced the minimum.</li>
+        </ul>
+      </details>
+    </div>
+  </section>

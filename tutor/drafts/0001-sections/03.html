@@ -1,0 +1,34 @@
+<section id="s2">
+    <h2>Worked example: horse to ros, step by step <span class="section-time">2 min</span></h2>
+    <p>Trace <code>horse</code> to <code>ros</code> from the verified table. At each cell, find the neighbor whose value plus move cost equals the cell, and step there. Up means delete a source character, left means insert a target character, and diagonal means match or substitute. Start at the final cell (e,s) and stop at the origin (#,#).</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <ol>
+        <li>(e,s)=3, e&ne;s: up is 2+1=3, so Delete e. Left (4+1) and diagonal (3+1) fail.</li>
+        <li>(s,s)=2, s=s: diagonal is 2+0=2, so Match s.</li>
+        <li>(r,o)=2, r&ne;o: up is 1+1=2, so Delete r. Diagonal and left both give 3.</li>
+        <li>(o,o)=1, o=o: diagonal is 1+0=1, so Match o.</li>
+        <li>(h,r)=1, h&ne;r: diagonal is 0+1=1, so Substitute h&rarr;r. This reaches (#,#).</li>
+      </ol>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 320" role="img" aria-labelledby="fig-trace-title">
+        <title id="fig-trace-title">Edit-distance table for horse to ros with the traceback path from the bottom-right cell 3 to the top-left cell 0 highlighted.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1"><rect x="140" y="52" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="230" y="52" width="90" height="42"/><rect x="320" y="52" width="90" height="42"/><rect x="410" y="52" width="90" height="42"/><rect x="140" y="94" width="90" height="42"/><rect x="230" y="94" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="320" y="94" width="90" height="42"/><rect x="410" y="94" width="90" height="42"/><rect x="140" y="136" width="90" height="42"/><rect x="230" y="136" width="90" height="42"/><rect x="320" y="136" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="410" y="136" width="90" height="42"/><rect x="140" y="178" width="90" height="42"/><rect x="230" y="178" width="90" height="42"/><rect x="320" y="178" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="410" y="178" width="90" height="42"/><rect x="140" y="220" width="90" height="42"/><rect x="230" y="220" width="90" height="42"/><rect x="320" y="220" width="90" height="42"/><rect x="410" y="220" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="140" y="262" width="90" height="42"/><rect x="230" y="262" width="90" height="42"/><rect x="320" y="262" width="90" height="42"/><rect x="410" y="262" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/></g>
+        <polyline points="185.0,73.0 275.0,115.0 365.0,157.0 365.0,199.0 455.0,241.0 455.0,283.0" fill="none" style="stroke: var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle"><text x="185.0" y="38" style="fill: var(--muted)">#</text><text x="275.0" y="38" style="fill: var(--muted)">r</text><text x="365.0" y="38" style="fill: var(--muted)">o</text><text x="455.0" y="38" style="fill: var(--muted)">s</text><text x="110" y="80" style="fill: var(--muted)">#</text><text x="110" y="122" style="fill: var(--muted)">h</text><text x="110" y="164" style="fill: var(--muted)">o</text><text x="110" y="206" style="fill: var(--muted)">r</text><text x="110" y="248" style="fill: var(--muted)">s</text><text x="110" y="290" style="fill: var(--muted)">e</text><text x="185.0" y="80" font-weight="700">0</text><text x="275.0" y="80">1</text><text x="365.0" y="80">2</text><text x="455.0" y="80">3</text><text x="185.0" y="122">1</text><text x="275.0" y="122" font-weight="700">1</text><text x="365.0" y="122">2</text><text x="455.0" y="122">3</text><text x="185.0" y="164">2</text><text x="275.0" y="164">2</text><text x="365.0" y="164" font-weight="700">1</text><text x="455.0" y="164">2</text><text x="185.0" y="206">3</text><text x="275.0" y="206">2</text><text x="365.0" y="206" font-weight="700">2</text><text x="455.0" y="206">2</text><text x="185.0" y="248">4</text><text x="275.0" y="248">3</text><text x="365.0" y="248">3</text><text x="455.0" y="248" font-weight="700">2</text><text x="185.0" y="290">5</text><text x="275.0" y="290">4</text><text x="365.0" y="290">4</text><text x="455.0" y="290" font-weight="700">3</text></g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18"><text x="520" y="120">horse</text><text x="520" y="148">ro-s-</text><text x="520" y="190" style="fill: var(--accent)">S M D M D</text></g>
+      </svg>
+      <figcaption>Figure 1. The path leaves 3 at the bottom right and reaches 0 at the origin. Vertical steps are deletions, diagonal steps are matches or substitutions, and the right-hand text shows the resulting alignment.</figcaption>
+    </figure>
+    <ul>
+      <li>Steps were collected backward as D M D M S, so reverse them to read the script forward: S M D M D.
+        <ul><li>Applied in order: horse &rarr; rorse (h&rarr;r) &rarr; rose (delete r) &rarr; ros (delete e).</li></ul>
+      </li>
+      <li>The count confirms the table.
+        <ul><li>Every cell on the path has exactly one value-consistent predecessor here, so the path is forced.</li>
+          <li>Non-match moves are 1 S + 2 D = 3, equal to D[5][3].</li></ul>
+      </li>
+      <li>Each vertical step puts a gap in the bottom string, which gives <code>ro-s-</code> under <code>horse</code> (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky and Martin, SLP3 sec. 2.8</a>).</li>
+    </ul>
+  </section>

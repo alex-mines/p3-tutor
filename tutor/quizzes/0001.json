@@ -1,0 +1,56 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Edit-distance traceback",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Unit-cost edit distance (insert, delete and substitute cost 1; a match costs 0), source along the rows and target along the columns. During traceback you reach a cell D[i][j] = 2 whose characters are equal (X[i] = Y[j]). Its up neighbor D[i-1][j] = 2, its left neighbor D[i][j-1] = 2, and its diagonal neighbor D[i-1][j-1] = 2. Which step does the traceback take from this cell?",
+      "options": [
+        {"id": "a", "text": "Only up, a deletion"},
+        {"id": "b", "text": "All three, a tie"},
+        {"id": "c", "text": "Only diagonal, a match"},
+        {"id": "d", "text": "Only left, an insertion"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An edit-distance table is filled for a source string of length 7 and a target string of length 4. What is the largest possible number of moves a traceback can take from D[7][4] back to D[0][0]?",
+      "unit": "moves"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Unit-cost edit distance from source 'flaw' (rows) to target 'lawn' (columns). The filled table, rows top to bottom (#, f, l, a, w), columns left to right (#, l, a, w, n), is: # row 0 1 2 3 4; f row 1 1 2 3 4; l row 2 1 2 3 4; a row 3 2 1 2 3; w row 4 3 2 1 2. Trace back from the bottom-right cell and give the forward edit script (first edit first) as a string of the letters M (match), S (substitute), I (insert) and D (delete), with no spaces."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A traceback starting at D[n][m] records its moves in the order it takes them: I, M, S, D. What is the edit script in forward order, first edit first?",
+      "options": [
+        {"id": "a", "text": "I, M, S, D"},
+        {"id": "b", "text": "S, D, I, M"},
+        {"id": "c", "text": "D, S, M, I"},
+        {"id": "d", "text": "D, M, S, I"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Two implementations fill the same edit-distance table correctly, then trace back using different fixed tie-break orders (one prefers diagonal moves first, the other prefers up moves first). Their output alignments differ. Which statement is true?",
+      "options": [
+        {"id": "a", "text": "One implementation must be wrong"},
+        {"id": "b", "text": "The diagonal-first one costs less"},
+        {"id": "c", "text": "The longer alignment costs more"},
+        {"id": "d", "text": "Both alignments have equal cost"}
+      ]
+    }
+  ]
+}

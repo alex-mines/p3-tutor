@@ -1,0 +1,39 @@
+<section id="practice">
+  <h2>Your turn: sunday to saturday <span class="section-time">2 min</span></h2>
+  <div class="check">
+    <span class="label">Your turn</span>
+    <p>Trace this filled table (unit costs, "sunday" down the rows, "saturday" across the columns) from the bottom-right cell to the top-left, then write the alignment.</p>
+    <table>
+      <thead>
+        <tr><th></th><th>#</th><th>s</th><th>a</th><th>t</th><th>u</th><th>r</th><th>d</th><th>a</th><th>y</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+        <tr><th>s</th><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+        <tr><th>u</th><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th>n</th><td>3</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th>d</th><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>a</th><td>5</td><td>4</td><td>4</td><td>3</td><td>4</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+        <tr><th>y</th><td>6</td><td>5</td><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Given: the corner cell is 3 and y = y. The diagonal neighbor is 3 + 0 = 3, so match y and step to (a, a).</li>
+      <li>Yours: continue to (#, #), naming each move, then write the two aligned strings.</li>
+    </ul>
+    <p>Paste your alignment in the chat for a 1-10 rating and feedback; the page cannot rate it.</p>
+    <details>
+      <summary>Hint</summary>
+      <ul>
+        <li>Three matches come first. Then (n, r) is a mismatch cell, so test the diagonal with substitution cost 1.</li>
+        <li>In row s, moves stay in the same row, which Jurafsky and Martin call insertion (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">SLP3, section 2.8</a>).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Show a solution</summary>
+      <p>Distance 3. Backward: match y, a, d; substitute n to r; match u; insert t; insert a; match s. The alignment:</p>
+      <pre><code>s--unday
+saturday</code></pre>
+    </details>
+  </div>
+</section>

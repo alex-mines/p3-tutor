@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O1">
+  <title>Traceback: reading the edit script out of an edit-distance table</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 10 minutes</div>
+    <h1>Traceback: reading the edit script out of an edit-distance table</h1>
+    <p class="lead">By the end of this lesson you can turn a filled edit-distance table into the actual edit script: which characters to match, substitute, insert and delete.</p>
+    <div class="meta">
+      <span>Objective O1: recover an optimal alignment by traceback</span>
+      <span>About 10 minutes</span>
+      <span>Builds on: the edit-distance fill you already know</span>
+    </div>
+    <p>Overview: the traceback walks back from <code>D[n][m]</code> to <code>D[0][0]</code>, one explained move per step, then reverses the moves.</p>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">A cell's value names the move that produced it</a></li>
+      <li><a href="#s2">Worked example: horse to ros</a></li>
+      <li><a href="#s3">Ties: more than one optimal alignment</a></li>
+      <li><a href="#s4">Backpointers versus re-deriving, and the cost</a></li>
+      <li><a href="#practice">Your turn: sunday to saturday</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="box mission">
+      <span class="label">Why this matters</span>
+      <ul>
+        <li>The distance says how far apart two strings are, not which edits to make.</li>
+        <li>Renaming <code>notes_final</code> to <code>notes_v2</code>: a diff tool must show the edits themselves, which needs an alignment of each character (<a href="https://stanford.edu/class/cs124/lec/med25.pdf">CS124 slides</a>).</li>
+        <li>Reading that alignment off the filled table, as an edit script, is the traceback.</li>
+        <li>Terms: the <dfn>edit script</dfn> is the list of moves (M match, S substitute, I insert, D delete; unit costs: 1 each, a match 0). An <dfn>alignment</dfn> writes X over Y with <code>-</code> marking a gap.</li>
+      </ul>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Source <code>X</code> (length n) runs down the rows, target <code>Y</code> (length m) across the columns. Which cell holds the distance, and what do the three neighbors of <code>D[i][j]</code> stand for?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <ul>
+          <li>The distance is <code>D[n][m]</code>, the bottom-right cell (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, section 2.8</a>).</li>
+          <li>Above, <code>D[i-1][j]</code> plus 1: delete <code>X[i]</code>. Left, <code>D[i][j-1]</code> plus 1: insert <code>Y[j]</code>. Diagonal, <code>D[i-1][j-1]</code> plus 0 or 1: match or substitute.</li>
+          <li>Traceback asks which neighbor produced the minimum.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>A cell's value names the move that produced it <span class="section-time">2 min</span></h2>
+    <p>Traceback starts at the bottom-right cell and repeatedly steps to a neighbor whose value, plus the cost of one move, equals the current cell's value. Convention: source X runs down the rows, target Y across the columns, and <code>D[i][j]</code> is the distance between the first i characters of X and the first j of Y (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, SLP3 ch. 2</a>). In the examples a cell is named by its row letter, then its column letter: <code>D[e][s]</code> or (e,s) is row e, column s, and <code>#</code> is the empty prefix, so (#,#) = 0.</p>
+    <ul>
+      <li>Check three neighbors, with unit costs and match cost 0.
+        <ul>
+          <li>Up, <code>D[i-1][j]</code>, explains the cell if it plus 1 equals the cell. The move is delete X[i].</li>
+          <li>Left, <code>D[i][j-1]</code>, explains the cell if it plus 1 equals the cell. The move is insert Y[j].</li>
+          <li>Diagonal, <code>D[i-1][j-1]</code>, explains the cell if it plus 0 (characters equal) or plus 1 (characters differ) equals the cell. The move is match or substitute.</li>
+        </ul>
+      </li>
+      <li>A neighbor that explains the cell is a backpointer: the cell you came from when you filled it in.</li>
+    </ul>
+    <div class="box worked">
+      <span class="label">Example: the last cell of horse to ros</span>
+      <p>The final cell is <code>D[e][s]</code> = 3, comparing <code>e</code> with <code>s</code>, which differ.</p>
+      <ul>
+        <li>Up is <code>D[s][s]</code> = 2, and 2 + 1 = 3. It explains the cell, so the last operation is delete <code>e</code>.</li>
+        <li>Left is <code>D[e][o]</code> = 4, and 4 + 1 = 5. It does not explain the cell.</li>
+        <li>Diagonal is <code>D[s][o]</code> = 3, and 3 + 1 = 4. It does not explain the cell.</li>
+      </ul>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the same table, cell <code>D[o][s]</code> = 2 compares <code>o</code> with <code>s</code>. Its up neighbor <code>D[h][s]</code> is 3, its left neighbor <code>D[o][o]</code> is 1, and its diagonal <code>D[h][o]</code> is 2. Which move produced it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Left is 1, and an insertion costs 1, so 1 + 1 = 2.">Insert the target s</button></li>
+        <li><button type="button" data-correct="false" data-why="The diagonal value equals the cell, but o and s differ, so the move costs 1: 2 + 1 = 3, not 2.">Substitute o with s</button></li>
+        <li><button type="button" data-correct="false" data-why="Up is 3, and 3 + 1 = 4, not 2. Up does not explain this cell.">Delete the source o</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Insert s. Only the left neighbor explains the cell: 1 + 1 = 2. The diagonal gives 2 + 1 = 3 because the characters differ, and up gives 4.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Worked example: horse to ros, step by step <span class="section-time">2 min</span></h2>
+    <p>Apply the rule from (e,s) until you reach (#,#).</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <ol>
+        <li>(e,s)=3, e&ne;s: up is 2+1=3, so Delete e. Left (4+1) and diagonal (3+1) fail.</li>
+        <li>(s,s)=2, s=s: diagonal is 2+0=2, so Match s.</li>
+        <li>(r,o)=2, r&ne;o: up is 1+1=2, so Delete r. Diagonal and left both give 3.</li>
+        <li>(o,o)=1, o=o: diagonal is 1+0=1, so Match o.</li>
+        <li>(h,r)=1, h&ne;r: diagonal is 0+1=1, so Substitute h&rarr;r. This reaches (#,#).</li>
+      </ol>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 320" role="img" aria-labelledby="fig-trace-title">
+        <title id="fig-trace-title">Edit-distance table for horse to ros with the traceback path from the bottom-right cell 3 to the top-left cell 0 highlighted.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1"><rect x="140" y="52" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="230" y="52" width="90" height="42"/><rect x="320" y="52" width="90" height="42"/><rect x="410" y="52" width="90" height="42"/><rect x="140" y="94" width="90" height="42"/><rect x="230" y="94" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="320" y="94" width="90" height="42"/><rect x="410" y="94" width="90" height="42"/><rect x="140" y="136" width="90" height="42"/><rect x="230" y="136" width="90" height="42"/><rect x="320" y="136" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="410" y="136" width="90" height="42"/><rect x="140" y="178" width="90" height="42"/><rect x="230" y="178" width="90" height="42"/><rect x="320" y="178" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="410" y="178" width="90" height="42"/><rect x="140" y="220" width="90" height="42"/><rect x="230" y="220" width="90" height="42"/><rect x="320" y="220" width="90" height="42"/><rect x="410" y="220" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/><rect x="140" y="262" width="90" height="42"/><rect x="230" y="262" width="90" height="42"/><rect x="320" y="262" width="90" height="42"/><rect x="410" y="262" width="90" height="42" style="stroke: var(--accent); fill: var(--accent); fill-opacity: 0.18" stroke-width="3"/></g>
+        <polyline points="185.0,73.0 275.0,115.0 365.0,157.0 365.0,199.0 455.0,241.0 455.0,283.0" fill="none" style="stroke: var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle"><text x="185.0" y="38" style="fill: var(--muted)">#</text><text x="275.0" y="38" style="fill: var(--muted)">r</text><text x="365.0" y="38" style="fill: var(--muted)">o</text><text x="455.0" y="38" style="fill: var(--muted)">s</text><text x="110" y="80" style="fill: var(--muted)">#</text><text x="110" y="122" style="fill: var(--muted)">h</text><text x="110" y="164" style="fill: var(--muted)">o</text><text x="110" y="206" style="fill: var(--muted)">r</text><text x="110" y="248" style="fill: var(--muted)">s</text><text x="110" y="290" style="fill: var(--muted)">e</text><text x="185.0" y="80" font-weight="700">0</text><text x="275.0" y="80">1</text><text x="365.0" y="80">2</text><text x="455.0" y="80">3</text><text x="185.0" y="122">1</text><text x="275.0" y="122" font-weight="700">1</text><text x="365.0" y="122">2</text><text x="455.0" y="122">3</text><text x="185.0" y="164">2</text><text x="275.0" y="164">2</text><text x="365.0" y="164" font-weight="700">1</text><text x="455.0" y="164">2</text><text x="185.0" y="206">3</text><text x="275.0" y="206">2</text><text x="365.0" y="206" font-weight="700">2</text><text x="455.0" y="206">2</text><text x="185.0" y="248">4</text><text x="275.0" y="248">3</text><text x="365.0" y="248">3</text><text x="455.0" y="248" font-weight="700">2</text><text x="185.0" y="290">5</text><text x="275.0" y="290">4</text><text x="365.0" y="290">4</text><text x="455.0" y="290" font-weight="700">3</text></g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18"><text x="520" y="120">horse</text><text x="520" y="148">ro-s-</text><text x="520" y="190" style="fill: var(--accent)">S M D M D</text></g>
+      </svg>
+      <figcaption>Figure 1. The path leaves 3 at the bottom right and reaches 0 at the origin. Vertical steps are deletions, diagonal steps are matches or substitutions, and the right-hand text shows the resulting alignment.</figcaption>
+    </figure>
+    <ul>
+      <li>Steps were collected backward as D M D M S, so reverse them to read the script forward: S M D M D.
+        <ul><li>Applied in order: horse &rarr; rorse (h&rarr;r) &rarr; rose (delete r) &rarr; ros (delete e).</li></ul>
+      </li>
+      <li>The count confirms the table.
+        <ul><li>Every cell on the path has exactly one value-consistent predecessor here, so the path is forced.</li>
+          <li>Non-match moves are 1 S + 2 D = 3, equal to D[5][3].</li></ul>
+      </li>
+      <li>Each vertical step puts a gap in the bottom string, which gives <code>ro-s-</code> under <code>horse</code> (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky and Martin, SLP3 sec. 2.8</a>).</li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2>Ties: more than one optimal alignment <span class="section-time">1 min</span></h2>
+    <p>A neighbor explains a cell when neighbor plus move cost equals the cell. When two or more neighbors explain it, traceback branches, and each branch yields a valid optimal alignment (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky and Martin, SLP3 sec. 2.8</a>).</p>
+    <p>Example: <code>cat</code> to <code>act</code>, distance 2.</p>
+    <ul>
+      <li>Cell (t,t) = 2 and t = t, so only the diagonal (a,c) = 2 + 0 explains it.
+        <ul><li>Match t, move to (a,c).</li></ul></li>
+      <li>Cell (a,c) = 2 and a &ne; c, and all three neighbors explain it (moves below in traceback order, last edit first).
+        <ul>
+          <li>Diagonal (c,a) = 1, plus 1: substitute twice, giving <code>cat</code> / <code>act</code>.</li>
+          <li>Up (c,c) = 1, plus 1: delete a, match c, insert a, giving <code>-cat</code> / <code>ac-t</code>.</li>
+          <li>Left (a,a) = 1, plus 1: insert c, match a, delete c, giving <code>ca-t</code> / <code>-act</code>.</li>
+        </ul></li>
+    </ul>
+    <p>All three cost 2. A fixed priority order, called the tie-break, such as diagonal, then up, then left, makes the output deterministic, and any fixed order returns an optimal alignment.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Two wrong ideas: the alignment is unique, and the smallest neighbor is always the move. The test is neighbor plus move cost equals the cell, not the smallest neighbor value. Example: cell (c,c) = 1 in cat to act; the diagonal (#,a) = 1 and the left (c,a) = 1 tie for smallest, but only the diagonal explains it (1 + 0), while left gives 1 + 1 = 2.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A cell has value 4 and its two characters differ. Up = 3, left = 4, diagonal = 3. How many valid next steps does traceback have?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Test each neighbor plus its move cost: up gives 3 + 1 = 4 and diagonal gives 3 + 1 = 4, so both explain the cell.">One valid move</button></li>
+        <li><button type="button" data-correct="true" data-why="Up: 3 + 1 = 4 and diagonal: 3 + 1 = 4 both hold; left gives 4 + 1 = 5.">Two valid moves</button></li>
+        <li><button type="button" data-correct="false" data-why="Left fails: 4 + 1 = 5, which is not 4.">Three valid moves</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Two. Up (3 + 1 = 4) and diagonal (3 + 1 = 4) explain the cell, and left (4 + 1 = 5) does not.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Backpointers versus re-deriving, and the cost <span class="section-time">1 min</span></h2>
+    <ul>
+      <li>Two ways to know which move entered each cell:
+        <ul>
+          <li><dfn>Backpointers</dfn>: store the chosen move per cell during the fill (<a href="https://stanford.edu/class/cs124/lec/med25.pdf">CS124</a>, <a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">J&amp;M 2.8</a>).</li>
+          <li><dfn>Re-deriving</dfn>: at traceback time, test which neighbor yields <code>D[i][j]</code>.</li>
+        </ul>
+      </li>
+      <li>Both give the same path under the same tie-break.
+        <ul><li>Example, cell (e,s) of horse to ros: a backpointer stores "up"; re-deriving tests 2 + 1, 4 + 1 and 3 + 1 against 3 and also finds up.</li></ul>
+      </li>
+      <li>The fill is O(nm) time and space (<a href="https://stanford.edu/class/cs124/lec/med25.pdf">CS124</a>).</li>
+      <li>Traceback takes O(n+m) steps, since each step decreases i, j, or both by 1 from (n, m).</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>Approach</th><th>Extra space</th><th>Per traceback step</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Backpointers</td><td>O(nm), up to three per cell</td><td>One lookup</td></tr>
+        <tr><td>Re-deriving</td><td>None beyond the table</td><td>At most three comparisons</td></tr>
+      </tbody>
+    </table>
+    <p>Either way the full table must be kept; a fill that keeps only the last two rows cannot trace back (space-saving alignment is a later lesson).</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What dominates total time for fill plus traceback?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The traceback is only O(n+m), which is smaller.">The traceback, O(n+m)</button></li>
+        <li><button type="button" data-correct="false" data-why="Re-deriving does at most three comparisons per traceback step, so it adds O(n+m), not O(nm).">Re-deriving moves, O(nm)</button></li>
+        <li><button type="button" data-correct="true" data-why="The fill is O(nm) and the traceback adds only O(n+m).">The fill, O(nm)</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The fill, O(nm); the traceback adds O(n+m), which is lower order.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Your turn: sunday to saturday <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Trace this filled table (unit costs, "sunday" down the rows, "saturday" across the columns) from the bottom-right cell to the top-left, then write the alignment.</p>
+      <table>
+        <thead>
+          <tr><th></th><th>#</th><th>s</th><th>a</th><th>t</th><th>u</th><th>r</th><th>d</th><th>a</th><th>y</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+          <tr><th>s</th><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+          <tr><th>u</th><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><th>n</th><td>3</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><th>d</th><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><th>a</th><td>5</td><td>4</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+          <tr><th>y</th><td>6</td><td>5</td><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Given: (y,y), (a,a) and (d,d) are matches (diagonal, 3 + 0 = 3 each), which brings you to (n,r).</li>
+        <li>Yours: continue to (#, #), naming each move, then write the two aligned strings.</li>
+      </ul>
+      <p>Paste your alignment in the chat for a 1-10 rating and feedback; the page cannot rate it.</p>
+      <details>
+        <summary>Hint</summary>
+        <ul>
+          <li>(n,r) is a mismatch cell, so test the diagonal with substitution cost 1.</li>
+          <li>In row s, the path moves left along the row; left means insert, and Jurafsky and Martin likewise read two path cells in one row as an insertion (<a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">SLP3, section 2.8</a>).</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Distance 3. Backward: match y, a, d; substitute n to r; match u; insert t; insert a; match s. The alignment:</p>
+        <pre><code>s--unday
+saturday</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Start at <code>D[n][m]</code> and step to a neighbor whose value plus the move's cost equals the current cell: diagonal is match or substitute, up is delete, left is insert. Reverse the collected moves to get the edit script.</li>
+        <li>Ties mean several optimal alignments exist; a fixed tie-break order selects one.</li>
+        <li>Traceback is O(n+m) after the O(nm) fill, and it needs the full table or stored backpointers.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> why does traceback cost O(n+m) rather than O(nm)?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, Speech and Language Processing, ch. 2, section 2.8</a>: backpointers and the backtrace (Fig. 2.19, substitution cost 2); Exercise 2.7 has you implement it.</p>
+    <ul>
+      <li><a href="https://stanford.edu/class/cs124/lec/med25.pdf">Stanford CS124, Minimum Edit Distance slides</a>: pointer convention and costs.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> compare traceback code and tie-break conventions with classmates; competitive-programming problems that ask for the sequence, not just its value, are good practice.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

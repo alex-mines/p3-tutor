@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Rating: 2/10. You picked the tie option, which treats every neighbor with the minimum value as a valid step. Neighbor value alone is not the test: check whether neighbor value plus the cost of the move into this cell equals D[i][j]. Apply that test to each of the three neighbors, remembering that a match costs 0 and the other moves cost 1."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. 11 is right, and your split into 7 deletions and 4 insertions is the correct reasoning: each move reduces i, j, or both by one, so the longest path uses single-axis moves only. This also shows traceback length is linear in n + m, which sets up the cost comparison with the O(nm) fill."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. DMMMI is the correct forward script, so you traced the table and reversed the recorded moves. The same reversal applies in your implementation: collect moves during traceback, then reverse before output."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Traceback runs from the last edit to the first, so reversing the recorded list gives the forward script. Consistent with your q3 answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10. Tie-breaks only select among alignments that all cost D[n][m], so differing outputs do not indicate a bug. In tests, compare alignment cost and validity rather than exact alignment strings."
+    }
+  ],
+  "summary": "Overall 8/10: 4 of 5 correct. You have the traceback output side down: reversal, path length bound, and tie-break equivalence. The gap is q1, the per-cell test for which moves are valid. Next step: redo q1 by checking neighbor + move cost for each of the three neighbors, then re-read the tie-handling section of lesson 0001 and write the condition as code before you implement traceback."
+}

@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Rating: 2/10.\n- What your answer assumed: three neighbors with the same value are three valid steps.\n- Hint: what does the lesson's move rule add to each neighbor before comparing it with the cell? Redo that comparison for all three neighbors and count how many match.\n- Analogy: a past meal-plan balance explains today's balance only if that day's charge accounts for the difference."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- 11 is right, and 7 deletions plus 4 insertions is the correct reason: each move lowers i, j or both by one.\n- This is why traceback is O(n+m), against the O(nm) fill."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- DMMMI is the correct forward script: you traced the table and reversed the recorded moves.\n- In your implementation, collect moves during traceback, then reverse once before output."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Traceback runs from the last edit to the first, so reversing the recorded list gives the forward script.\n- Consistent with your q3 answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Rating: 10/10.\n- Tie-breaks only choose among alignments that all cost D[n][m], so differing outputs are not a bug.\n- For your project's tests, check an alignment's cost and validity rather than an exact string."
+    }
+  ],
+  "summary": "Overall 8/10: 4 of 5 correct.\n- Solid: reversal, the path-length bound and tie-break equivalence (q2-q5).\n- Gap: deciding which moves are valid at a single cell (q1).\n- Next step: write a short function valid_moves(D, i, j, x, y) that returns the valid neighbors of a cell, run it on the q1 cell, and bring back its output."
+}

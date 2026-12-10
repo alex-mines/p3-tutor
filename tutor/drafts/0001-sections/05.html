@@ -1,0 +1,37 @@
+<section id="s4">
+  <h2>Backpointers versus re-deriving, and the cost <span class="section-time">1 min</span></h2>
+  <ul>
+    <li>Two ways to know which move entered each cell:
+      <ul>
+        <li><dfn>Backpointers</dfn>: store the chosen move per cell during the fill (<a href="https://stanford.edu/class/cs124/lec/med25.pdf">CS124</a>, <a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">J&amp;M 2.8</a>).</li>
+        <li><dfn>Re-deriving</dfn>: at traceback time, test which neighbor yields <code>D[i][j]</code>.</li>
+      </ul>
+    </li>
+    <li>Both give the same path under the same tie-break.</li>
+    <li>Traceback takes O(n+m) steps, since each step decreases i, j, or both by 1 from (n, m).</li>
+  </ul>
+  <table>
+    <thead>
+      <tr><th>Approach</th><th>Extra space</th><th>Per traceback step</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Backpointers</td><td>O(nm), up to three per cell</td><td>One lookup</td></tr>
+      <tr><td>Re-deriving</td><td>None beyond the table</td><td>At most three comparisons</td></tr>
+    </tbody>
+  </table>
+  <p>Either way the full table must be kept; a rolling two-row fill cannot trace back.</p>
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>What dominates total time for fill plus traceback?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The traceback is only O(n+m), which is smaller.">The traceback, O(n+m)</button></li>
+      <li><button type="button" data-correct="false" data-why="Backpointers change space and per-step work, not the fill's time.">Backpointer storage, O(nm) extra time</button></li>
+      <li><button type="button" data-correct="true" data-why="The fill is O(nm) and the traceback adds only O(n+m).">The fill, O(nm)</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>The fill, O(nm); the traceback adds O(n+m), which is lower order.</p>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Start at <code>D[n][m]</code> and step to a neighbor whose value plus the move's cost equals the current cell: diagonal is match or substitute, up is delete, left is insert. Reverse the collected moves to get the edit script.</li>
+        <li>Ties mean several optimal alignments exist; a fixed tie-break order selects one.</li>
+        <li>Traceback is O(n+m) after the O(nm) fill, and it needs the full table or stored backpointers.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> why does traceback cost O(n+m) rather than O(nm)?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://web.stanford.edu/~jurafsky/slp3/old_jan25/2.pdf">Jurafsky &amp; Martin, Speech and Language Processing, ch. 2, section 2.8</a>, covers backpointers and the backtrace (Fig. 2.19). Its figure uses substitution cost 2, so its values differ from this lesson's. Exercise 2.7 asks you to implement the backtrace.</p>
+    <ul>
+      <li><a href="https://stanford.edu/class/cs124/lec/med25.pdf">Stanford CS124, Minimum Edit Distance slides</a>: pointer convention and costs.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://codeforces.com/blog/entry/143122">Codeforces problem blogs</a> include reconstruction problems that ask for the sequence, not just its value. Compare tie-break conventions with classmates.</p>
+  </section>
